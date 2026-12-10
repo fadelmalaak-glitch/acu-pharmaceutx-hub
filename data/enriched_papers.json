@@ -1,0 +1,447 @@
+{
+  "PHX-001": {
+    "post_id": "PHX-001",
+    "title": "Artificial intelligence-guided green and circular nanotechnology: designing sustainable, biodegradable, and bioresponsive nanocarriers for next-generation precision drug delivery",
+    "verified_title": "Artificial intelligence-guided green and circular nanotechnology: designing sustainable, biodegradable, and bioresponsive nanocarriers for next-generation precision drug delivery.",
+    "journal": "International Journal of Pharmaceutics",
+    "year": "2026",
+    "pub_date": "1/10/2026",
+    "impact_factor": "6",
+    "quartile": "Q1",
+    "doi": "10.1016/j.ijpharm.2026.127490",
+    "canonical_url": "https://doi.org/10.1016/j.ijpharm.2026.127490",
+    "pmid": "42822704",
+    "joint_paper": true,
+    "department_authors_count": 2,
+    "acu_authors": [
+      {
+        "name": "Fady A. Malaak",
+        "degree": "Ph.D./Lecturer",
+        "prefix": "Dr.",
+        "role": "Lecturer",
+        "titled_name": "Dr. Fady A. Malaak",
+        "surname": "Malaak"
+      },
+      {
+        "name": "Nabil A. Shoman",
+        "degree": "Ph.D./Associate Professor",
+        "prefix": "Assoc. Prof.",
+        "role": "Associate Professor",
+        "titled_name": "Assoc. Prof. Nabil A. Shoman",
+        "surname": "Shoman"
+      }
+    ],
+    "all_authors": [
+      "Nabil A Shoman",
+      "Menna M Abdellatif",
+      "Rawan Fitaihi",
+      "Alanoud M Altalal",
+      "Fady A Malaak"
+    ],
+    "article_category": "Review Article",
+    "keywords": [
+      "Artificial intelligence",
+      "Biodegradable nanocarriers",
+      "Circular economy",
+      "Green nanomedicine",
+      "Life cycle assessment",
+      "Multi-objective optimization",
+      "Nanoparticle-Based Drug Delivery",
+      "Advanced Drug Delivery Systems",
+      "RNA Interference and Gene Delivery"
+    ],
+    "verified_abstract": "The convergence of artificial intelligence (AI), green chemistry, and nanocarrier-based drug delivery is reshaping pharmaceutical research toward a more sustainable and precision-oriented paradigm. Conventional nanoparticle design strategies have traditionally prioritized biological efficacy while largely overlooking environmental sustainability, circular manufacturing, and life-cycle accountability, thereby challenging translational pipelines increasingly faced with regulatory, economic, and ecological concerns. This review evaluates how AI methodologies, including machine learning (ML), reinforcement learning (RL), generative modeling, and Bayesian optimization (BO), can guide the rational development of biodegradable and bioresponsive nanocarriers within green chemistry and circular economy (CE) frameworks. We examine current AI applications in nanocarrier engineering, assess green synthesis strategies for biodegradable polymeric and lipid-based systems, analyze bioresponsive release mechanisms, and evaluate life cycle assessment (LCA) methodologies adapted for nanomedicine manufacturing and deployment. We further examine the integration of CE principles into nanocarrier manufacturing and discuss translational case studies, including mRNA lipid nanoparticles (LNPs), poly(lactic-co-glycolic acid- poly(ethylene glycol) (PLGA-PEG) targeted systems, and exosome-based platforms, to highlight both technological advances and unresolved translational challenges. Five major structural barriers are identified: (i) the absence of standardized multimodal nanoformulation datasets for AI training; (ii) limited integration of LCA into multi-objective optimization frameworks; (iii) unclear regulatory pathways for AI-designed nanomedicines; (iv) protein corona-mediated failures in in vivo prediction; and (v) underdeveloped circular manufacturing infrastructures. We also critically discuss key challenges related to reproducibility, scalability, regulatory harmonization, and environmental fate assessment. Finally, we propose a prioritized research roadmap to support the sustainable clinical translation, scalable manufacturing, and long-term regulatory integration of next-generation nanomedicines.",
+    "abstract_source": "pubmed",
+    "abstract_verified": true,
+    "cited_by_count": 0,
+    "is_open_access": false,
+    "open_access_url": "https://doi.org/10.1016/j.ijpharm.2026.127490",
+    "publisher": "Elsevier BV",
+    "sources_used": [
+      "openalex",
+      "crossref",
+      "pubmed"
+    ],
+    "fetched_at": "2026-12-06T13:48:09.018822+00:00"
+  },
+  "PHX-002": {
+    "post_id": "PHX-002",
+    "title": "Breath-activated nanomedicine: Ambrisentan-loaded chitosomes for pulmonary arterial hypertension",
+    "verified_title": "Breath-activated nanomedicine: Ambrisentan-loaded chitosomes for pulmonary arterial hypertension.",
+    "journal": "International Journal of Pharmaceutics",
+    "year": "2026",
+    "pub_date": "26-Jan",
+    "impact_factor": "6",
+    "quartile": "Q1",
+    "doi": "10.1016/j.ijpharm.2025.126370",
+    "canonical_url": "https://doi.org/10.1016/j.ijpharm.2025.126370",
+    "pmid": "41218731",
+    "joint_paper": false,
+    "department_authors_count": 1,
+    "acu_authors": [
+      {
+        "name": "Moustafa Said Ibrahim Ali",
+        "degree": "Ph.D./Lecturer",
+        "prefix": "Dr.",
+        "role": "Lecturer",
+        "titled_name": "Dr. Moustafa Said Ibrahim Ali",
+        "surname": "Ali"
+      }
+    ],
+    "all_authors": [
+      "Moustafa S Ali",
+      "Mona Elhabak",
+      "Shaimaa S Ibrahim",
+      "Enas Elmowafy",
+      "Faten Farouk",
+      "Rihab Osman"
+    ],
+    "article_category": "Original Research",
+    "keywords": [
+      "Ambrisentan",
+      "Chitosan-coated liposomes",
+      "Dry powder inhaler",
+      "Nano spray drying",
+      "Pulmonary arterial hypertension",
+      "Targeted pulmonary delivery",
+      "Inhalation and Respiratory Drug Delivery",
+      "Advanced Drug Delivery Systems",
+      "Nanoparticle-Based Drug Delivery"
+    ],
+    "verified_abstract": "Pulmonary arterial hypertension (PAH) is a life-threatening condition that detrimentally affects patient's quality of life. PAH is commonly managed by oral endothelin receptor antagonists like ambrisentan (AMB). However, due to untargeted delivery, AMB oral administration is associated with peripheral oedema among other systemic side effects. Hence, our study aimed to develop an inhalable nano-in-micro dry powder of AMB to achieve targeted pulmonary delivery and minimize systemic exposure. AMB was encapsulated in liposomes and subsequently coated with chitosan to preserve liposomal integrity during drying process. The developed AMB-loaded chitosan-coated liposomes (Ambri-Chitosomes) were incorporated into lactose-leucine based microspheres via nano spray drying to produce inhalable dry powders. The formulations were evaluated for particle size, drug encapsulation, morphology, Fourier-transform infrared spectroscopy, dynamic scanning calorimetry, aerodynamic performance, in vitro release, cytotoxicity, and in vivo pharmacokinetics. Chitosan coating was found to be crucial to liposomal stability, preventing fusion during drying and reconstitution. The optimized Ambri-Chitosomes exhibited uniform particle size (∼190 nm upon reconstitution), suitable mass mean aerodynamic diameter (∼1.9 µm) and favorable dispersibility. In vitro release showed sustained drug release over 48 h, while cytotoxicity confirmed the biocompatibility of the formulation on A549 cells. Pharmacokinetic analysis in rats demonstrated significantly higher pulmonary drug accumulation and retention with inhaled Ambri-Chitosomes compared to oral AMB, alongside interestingly reduced systemic exposure. These results indicate that Ambri-Chitosomes can serve as a safe and effective inhalable delivery system for targeted PAH therapy.",
+    "abstract_source": "pubmed",
+    "abstract_verified": true,
+    "cited_by_count": 3,
+    "is_open_access": false,
+    "open_access_url": "https://doi.org/10.1016/j.ijpharm.2025.126370",
+    "publisher": "Elsevier BV",
+    "sources_used": [
+      "openalex",
+      "crossref",
+      "pubmed"
+    ],
+    "fetched_at": "2026-12-06T13:48:10.443669+00:00"
+  },
+  "PHX-003": {
+    "post_id": "PHX-003",
+    "title": "Zein-hybrid invasomal sponges as a platform for drug repurposing from migraine to cancer treatment: formulation, optimization, in vitro and in vivo studies",
+    "verified_title": "Zein-hybrid invasomal sponges as a platform for drug repurposing from migraine to cancer treatment: formulation, optimization, in vitro and in vivo studies",
+    "journal": "RSC Pharmaceutics",
+    "year": "2026",
+    "pub_date": "13/10/2026",
+    "impact_factor": "5.5",
+    "quartile": "Q1",
+    "doi": "10.1039/d6pm00285d",
+    "canonical_url": "https://doi.org/10.1039/d6pm00285d",
+    "pmid": "",
+    "joint_paper": false,
+    "department_authors_count": 1,
+    "acu_authors": [
+      {
+        "name": "Hala Nehad Elshagea",
+        "degree": "Ph.D./Lecturer",
+        "prefix": "Dr.",
+        "role": "Lecturer",
+        "titled_name": "Dr. Hala Nehad Elshagea",
+        "surname": "Elshagea"
+      }
+    ],
+    "all_authors": [
+      "Radwa M. A. Abd-Elal",
+      "Rofida Albash",
+      "Hala N. ElShagea",
+      "Diaa Ragab",
+      "Shaimaa G. Ibrahim",
+      "Asmaa Hassan Abd-El-Hamid",
+      "Mira Magdy William",
+      "Noha F. Hassan"
+    ],
+    "article_category": "Original Research",
+    "keywords": [
+      "Nanoparticle-Based Drug Delivery",
+      "Advanced Drug Delivery Systems",
+      "Drug Solubulity and Delivery Systems"
+    ],
+    "verified_abstract": "A zein-hybridized invasomal nanosponge was developed for oral delivery of zolmitriptan to attenuate colorectal cancer, inducing tumor suppression through simultaneous activation of apoptosis and ferroptosis signaling pathways.",
+    "abstract_source": "openalex",
+    "abstract_verified": true,
+    "cited_by_count": 1,
+    "is_open_access": true,
+    "open_access_url": "https://pubs.rsc.org/pm/article-pdf/doi/10.1039/d6pm00285d/14952296/d6pm00285d.pdf",
+    "publisher": "Royal Society of Chemistry (RSC)",
+    "sources_used": [
+      "openalex",
+      "crossref"
+    ],
+    "fetched_at": "2026-12-06T13:48:11.561624+00:00"
+  },
+  "PHX-004": {
+    "post_id": "PHX-004",
+    "title": "A new era in neuropharmacology: assessing the efficacy and safety of novel anti-amyloid and non-amyloid drug targets for Alzheimer's disease",
+    "verified_title": "A new era in neuropharmacology: assessing the efficacy and safety of novel anti-amyloid and non-amyloid drug targets for Alzheimer's disease.",
+    "journal": "Journal of Neurology",
+    "year": "2026",
+    "pub_date": "5/5/2026",
+    "impact_factor": "5.4",
+    "quartile": "Q1",
+    "doi": "10.1007/s00415-026-13829-7",
+    "canonical_url": "https://doi.org/10.1007/s00415-026-13829-7",
+    "pmid": "42084750",
+    "joint_paper": true,
+    "department_authors_count": 2,
+    "acu_authors": [
+      {
+        "name": "Fady A. Malaak",
+        "degree": "Ph.D./Lecturer",
+        "prefix": "Dr.",
+        "role": "Lecturer",
+        "titled_name": "Dr. Fady A. Malaak",
+        "surname": "Malaak"
+      },
+      {
+        "name": "Nabil A. Shoman",
+        "degree": "Ph.D./Associate Professor",
+        "prefix": "Assoc. Prof.",
+        "role": "Associate Professor",
+        "titled_name": "Assoc. Prof. Nabil A. Shoman",
+        "surname": "Shoman"
+      }
+    ],
+    "all_authors": [
+      "Mohamed M Hafez",
+      "Haidy A Abbas",
+      "Nabil A Shoman",
+      "Ayman A Soubh",
+      "Omnia Aly",
+      "Mohamed F Sallam",
+      "Mahmoud Seliem",
+      "Fady A Malaak"
+    ],
+    "article_category": "Review Article",
+    "keywords": [
+      "Alzheimer’s disease",
+      "Anti-amyloid monoclonal antibodies",
+      "Biomarkers",
+      "Neuroinflammation",
+      "Precision neuropharmacology",
+      "Tau-centric therapies",
+      "Alzheimer's disease research and treatments",
+      "Dementia and Cognitive Impairment Research",
+      "Neuroinflammation and Neurodegeneration Mechanisms"
+    ],
+    "verified_abstract": "BACKGROUND: Alzheimer disease (AD) is the most common cause of dementia in the world with the prevalence expected to increase threefold to 152.8 million people by 2050. The current medications provide a short-term ameliorative effect, and this requires development of disease-modifying treatments, which address the biological pathogenesis. METHODS: This review assesses the changing neuropharmacological environment offering a critical analysis of anti-amyloid monoclonal antibodies and investigates the so-called expanding frontier of non-amyloid targets. It also examines the approaches of clinical trials and the trend of biomarker-based patient selection and precision medicine. RESULTS: Although β-site APP-cleaving enzyme 1 (BACE1) and secretase inhibitors did not achieve success in clinical trials because of mechanism-based toxicity and cognitive impairment, new monoclonal antibodies such as lecanemab and donanemab have shown high amyloid plaque clearance and reduced cognitive deterioration. Nevertheless, the treatments are associated with amyloid-related imaging abnormalities (ARIA). In addition to amyloid, studies are focusing on tau hyperphosphorylation, neuroinflammation through triggering receptor on myeloid cells 2 (TREM2) and NLR family pyrin domain containing 3 (NLRP3) and growth factor-mediated synaptic plasticity through brain-derived neurotrophic factor (BDNF). CONCLUSIONS: AD treatment has entered the new era that demands a paradigm shift from monotherapies to multi-target cocktails. The future lies in precision neuropharmacology, where genetic stratification and individual biomarker analysis are used to provide the correct treatment at the most appropriate biological stage.",
+    "abstract_source": "pubmed",
+    "abstract_verified": true,
+    "cited_by_count": 3,
+    "is_open_access": true,
+    "open_access_url": "https://link.springer.com/content/pdf/10.1007/s00415-026-13829-7.pdf",
+    "publisher": "Springer Science and Business Media LLC",
+    "sources_used": [
+      "openalex",
+      "crossref",
+      "pubmed"
+    ],
+    "fetched_at": "2026-12-06T13:48:12.908057+00:00"
+  },
+  "PHX-018": {
+    "post_id": "PHX-018",
+    "title": "Enhancing the bioavailability and targeting of etoposide as a potential small cell Lung Cancer treatment",
+    "verified_title": "Enhancing the bioavailability and targeting of etoposide as a potential small cell Lung Cancer treatment.",
+    "journal": "Journal of Pharmaceutical Sciences",
+    "year": "2025",
+    "pub_date": "25-May",
+    "impact_factor": "3.97",
+    "quartile": "Q2",
+    "doi": "10.1016/j.xphs.2025.103853",
+    "canonical_url": "https://doi.org/10.1016/j.xphs.2025.103853",
+    "pmid": "40456363",
+    "joint_paper": true,
+    "department_authors_count": 2,
+    "acu_authors": [
+      {
+        "name": "Amal Saber Mohamed Abu El-Enin",
+        "degree": "Ph.D./Professor",
+        "prefix": "Prof.",
+        "role": "Professor of Pharmaceutics",
+        "titled_name": "Prof. Amal Saber Mohamed Abu El-Enin",
+        "surname": "El-Enin",
+        "orcid": "0000-0002-6072-564X"
+      },
+      {
+        "name": "Shaimaa Hassan AbdElaziz",
+        "degree": "Pharmaceutics Faculty (ACU)",
+        "prefix": "Dr.",
+        "role": "Lecturer / Assistant Lecturer of Pharmaceutics",
+        "titled_name": "Dr. Shaimaa Hassan AbdElaziz",
+        "surname": "AbdElaziz",
+        "orcid": ""
+      }
+    ],
+    "all_authors": [
+      "Amal S M Abu El-Enin",
+      "Shaimaa Hassan AbdElaziz",
+      "Amr Gamal Fouad",
+      "Ahmed H E Hassan",
+      "Eun Joo Roh",
+      "Fatma I Abo El-Ela",
+      "Heba F Salem"
+    ],
+    "article_category": "Original Research",
+    "keywords": [
+      "Bioavailability",
+      "Etoposide",
+      "Proniosomes",
+      "Small cell lung cancer",
+      "Targeting",
+      "Inhalation and Respiratory Drug Delivery",
+      "Advanced Drug Delivery Systems",
+      "Drug Solubulity and Delivery Systems"
+    ],
+    "verified_abstract": "Etoposide (ETP) is a topoisomerase II enzyme inhibitor with excellent activity against small cell lung cancer (SCLC). However, the low aqueous solubility, short half-life, and nonspecific toxicities of ETP limit its bioavailability and efficacy. Hence, a nebulized formulation of ETP-loaded proniosomes (ELP) was developed to enhance the sustainability, bioavailability, targeting, and efficacy of ETP as a potential therapy for SCLC. Various ELP formulations were fabricated using the Box-Behnken design and then assessed in vitro to determine the optimized ELP formulation. The optimized ELP formulation was subsequently assessed for its cytotoxicity, pharmacokinetics, biodistribution, and toxicity investigations. ELP formulation had a surfactant with HLB of 6.84, a ratio of cholesterol/surfactant of 1.52, and a ratio of surfactant/lactose of 4.01 was chosen as an optimized formulation. In comparison to free ETP, the optimized ELP formulation increased the sustainability of ETP by 2.55-fold and showed to induce substantial apoptosis in the A-549 lung cancer cell line. The optimized ELP formulation markedly increased the bioavailability of ETP by 6.71-fold and boosted its targeting capability. The nebulized administration of the optimized ELP formulation did not induce toxicity in healthy animals. Nebulized administration of the optimized ELP formulation could be a safe and potential therapy for SCLC.",
+    "abstract_source": "pubmed",
+    "abstract_verified": true,
+    "cited_by_count": 2,
+    "is_open_access": false,
+    "open_access_url": "https://doi.org/10.1016/j.xphs.2025.103853",
+    "publisher": "Elsevier BV",
+    "sources_used": [
+      "openalex",
+      "crossref",
+      "pubmed"
+    ],
+    "fetched_at": "2026-12-10T16:38:18.214013+00:00"
+  },
+  "PHX-031": {
+    "post_id": "PHX-031",
+    "title": "Fabrication and optimization of itraconazole-loaded zein-based nanoparticles in coated capsules as a promising colon-targeting approach pursuing opportunistic fungal infections",
+    "verified_title": "Fabrication and optimization of itraconazole-loaded zein-based nanoparticles in coated capsules as a promising colon-targeting approach pursuing opportunistic fungal infections.",
+    "journal": "Drug Delivery and Translational Research",
+    "year": "2023",
+    "pub_date": "2023",
+    "impact_factor": "6.9",
+    "quartile": "Q1",
+    "doi": "10.1007/s13346-023-01365-0",
+    "canonical_url": "https://doi.org/10.1007/s13346-023-01365-0",
+    "pmid": "37270444",
+    "joint_paper": true,
+    "department_authors_count": 2,
+    "acu_authors": [
+      {
+        "name": "Shery Adel",
+        "degree": "Pharmaceutics Faculty (ACU)",
+        "prefix": "Dr.",
+        "role": "Lecturer / Assistant Lecturer of Pharmaceutics",
+        "titled_name": "Dr. Shery Adel",
+        "surname": "Adel",
+        "orcid": "0009-0001-1849-4892"
+      },
+      {
+        "name": "Reem Ragaey Ibrahim",
+        "degree": "Ph.D./Associate Professor",
+        "prefix": "Assoc. Prof.",
+        "role": "Associate Professor of Pharmaceutics",
+        "titled_name": "Assoc. Prof. Reem Ragaey Ibrahim",
+        "surname": "Ibrahim",
+        "orcid": "0000-0002-2389-6511"
+      }
+    ],
+    "all_authors": [
+      "Shery Adel",
+      "Rania H Fahmy",
+      "Ibrahim Elsayed",
+      "Magdy I Mohamed",
+      "Reem R Ibrahim"
+    ],
+    "article_category": "Original Research",
+    "keywords": [
+      "Central composite face-centered design (CCFD)",
+      "Colon fungal infections",
+      "Colon targeting",
+      "Itraconazole",
+      "Zein nanoparticles",
+      "Advanced Drug Delivery Systems",
+      "Nanoparticle-Based Drug Delivery",
+      "Drug Solubulity and Delivery Systems"
+    ],
+    "verified_abstract": "Itraconazole (ITZ), a broad-spectrum antifungal drug, was formulated into colon-targeting system aiming to treat opportunistic colonic fungal infections that commonly infect chronic inflammatory bowel diseases (IBD) patients due to immunosuppressive therapy. Antisolvent precipitation technique was employed to formulate ITZ-loaded zein nanoparticles (ITZ-ZNPs) using various zein: drug and aqueous:organic phase ratios. Central composite face-centered design (CCFD) was used for statistical analysis and optimization. The optimized formulation was composed of 5.5:1 zein:drug ratio and 9.5:1 aqueous:organic phase ratio with its observed particle size, polydispersity index, zeta potential, and entrapment efficiency of 208 ± 4.29 nm, 0.35 ± 0.04, 35.7 ± 1.65 mV, and 66.78 ± 3.89%, respectively. ITZ-ZNPs were imaged by TEM that revealed spherical core-shell structure, and DSC proved ITZ transformation from crystalline to amorphous form. FT-IR showed coupling of zein NH group with ITZ carbonyl group without affecting ITZ antifungal activity as confirmed by antifungal activity test that showed enhanced activity of ITZ-ZNPs over the pure drug. Histopathological examination and cytotoxicity tests ensured biosafety and tolerance of ITZ-ZNPs to the colon tissue. The optimized formulation was then loaded into Eudragit S100-coated capsules and both in vitro release and in vivo X-ray imaging confirmed the success of such coated capsules in protecting ITZ from the release in stomach and intestine while targeting ITZ to the colon. The study proved that ITZ-ZNPs is promising and safe nanoparticulate system that can protect ITZ throughout the GIT and targeting its release to the colon with effectual focused local action for the treatment of colon fungal infections.",
+    "abstract_source": "pubmed",
+    "abstract_verified": true,
+    "cited_by_count": 26,
+    "is_open_access": true,
+    "open_access_url": "https://link.springer.com/content/pdf/10.1007/s13346-023-01365-0.pdf",
+    "publisher": "Springer Science and Business Media LLC",
+    "sources_used": [
+      "openalex",
+      "crossref",
+      "pubmed"
+    ],
+    "fetched_at": "2026-12-10T16:38:19.559726+00:00"
+  },
+  "PHX-034": {
+    "post_id": "PHX-034",
+    "title": "Exploiting itraconazole-loaded nanomixed micelles in coated capsules as efficient colon-targeted delivery system for improved antifungal and potential anticancer efficacy",
+    "verified_title": "Exploiting itraconazole-loaded nanomixed micelles in coated capsules as efficient colon-targeted delivery system for improved antifungal and potential anticancer efficacy.",
+    "journal": "Pharmaceutical Development and Technology",
+    "year": "2023",
+    "pub_date": "2023",
+    "impact_factor": "2.9",
+    "quartile": "Q2",
+    "doi": "10.1080/10837450.2023.2195486",
+    "canonical_url": "https://doi.org/10.1080/10837450.2023.2195486",
+    "pmid": "36987794",
+    "joint_paper": true,
+    "department_authors_count": 2,
+    "acu_authors": [
+      {
+        "name": "Shery Adel",
+        "degree": "Pharmaceutics Faculty (ACU)",
+        "prefix": "Dr.",
+        "role": "Lecturer / Assistant Lecturer of Pharmaceutics",
+        "titled_name": "Dr. Shery Adel",
+        "surname": "Adel",
+        "orcid": "0009-0001-1849-4892"
+      },
+      {
+        "name": "Reem Ragaey Ibrahim",
+        "degree": "Ph.D./Associate Professor",
+        "prefix": "Assoc. Prof.",
+        "role": "Associate Professor of Pharmaceutics",
+        "titled_name": "Assoc. Prof. Reem Ragaey Ibrahim",
+        "surname": "Ibrahim",
+        "orcid": "0000-0002-2389-6511"
+      }
+    ],
+    "all_authors": [
+      "Shery Adel",
+      "Rania Hassan Fahmy",
+      "Ibrahim Elsayed",
+      "Magdy Ibrahim Mohamed",
+      "Reem R Ibrahim"
+    ],
+    "article_category": "Original Research",
+    "keywords": [
+      "Cremophor EL",
+      "Itraconazole",
+      "colon cancer",
+      "colon fungal infections",
+      "colon-targeting",
+      "nanomixed micelles",
+      "Drug Solubulity and Delivery Systems",
+      "Advanced Drug Delivery Systems",
+      "Nanoparticle-Based Drug Delivery"
+    ],
+    "verified_abstract": "Chronic Inflammatory bowel diseases are usually accompanied by opportunistic colonic fungal infections. Itraconazole (ITZ), is a highly lipophilic broad-spectrum antifungal drug that is superiorly effective against several fungal species. Box-Behnken design was adopted to design ITZ-nanomixed micelles (ITZ-NMMs), aiming to enhance ITZ solubility, using various concentrations of Pluronic® L121, Cremophor EL, and with either sodium-deoxycholate or Pluronic® F68 through thin film hydration technique. Optimized formula composed of 90 % Pl-L121, 9.1% Cremophor EL, 3.127 % ITZ concentration and SDC as the hydrophilic surfactant and its particle size, Polydispersity index, zeta potential, entrapment efficiency, and release extent after 3 h were found to be 17.82 ± 0.189 nm, 0.26 ± 0.014, -6.72 ± 0.725 mV, 66 ± 7.4%, and 96.3 ± 7.22%, respectively. In vitro ITZ release study implied the ability of optimal ITZ-NMMs to enhance ITZ solubility in comparison to ITZ suspension. Also, augmented anti-fungal and anti-cancer activities were proven as ITZ-NMMs IC50 was 16.5 times that of pure ITZ. Afterwards, lyophilized optimal ITZ-NMMs formula was loaded into Eudragit S100-coated capsules where in vitro release and in vivo X-ray imaging ensured protection of ITZ release in either the stomach or intestine and targeting it to the colon. Such results suggested promising ITZ-NMMs system, capable of enhancing ITZ solubility in the intended target site, therefore, can be used not only in the treatment of colon fungal infections but also augments colon cancer therapy.",
+    "abstract_source": "pubmed",
+    "abstract_verified": true,
+    "cited_by_count": 3,
+    "is_open_access": false,
+    "open_access_url": "https://doi.org/10.1080/10837450.2023.2195486",
+    "publisher": "Informa UK Limited",
+    "sources_used": [
+      "openalex",
+      "crossref",
+      "pubmed"
+    ],
+    "fetched_at": "2026-12-10T16:38:20.874549+00:00"
+  }
+}

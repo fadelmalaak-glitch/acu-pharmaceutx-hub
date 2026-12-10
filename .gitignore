@@ -1,0 +1,36 @@
+# Secrets & local environment
+.env
+.env.local
+.env.*.local
+*.pem
+*.key
+credentials.json
+token.json
+
+# Python virtual environment & caches
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# OS & editor files
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
+
+# Runtime logs & state
+logs/
+*.log
+output/publish_audit.jsonl
+output/comment_audit.jsonl
+output/processed_comments.json
+
+# Keep generated previews/images tracked only if desired; uncomment below to ignore outputs
+# output/images/*.png
+# output/review_preview.html

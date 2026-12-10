@@ -1,0 +1,21 @@
+{
+  "_comment": "Facebook-only Composio MCP configuration for ACU PharmaceutX Hub (https://www.facebook.com/acu.pharmaceutx.hub.2026/). Click 'Connect account' on your open Composio Facebook tab, then paste your Composio Consumer API Key into COMPOSIO_API_KEY in .env (never commit secrets).",
+  "mcpServers": {
+    "composio-acu-pharmaceutx-facebook": {
+      "serverUrl": "https://connect.composio.dev/mcp",
+      "headers": {
+        "x-consumer-api-key": "${COMPOSIO_API_KEY}"
+      },
+      "disabled": false,
+      "metadata": {
+        "purpose": "Official OAuth connector for ACU PharmaceutX Hub Facebook Page (https://www.facebook.com/acu.pharmaceutx.hub.2026/) and optional Google Sheets editorial tracker.",
+        "facebookPageUrl": "https://www.facebook.com/acu.pharmaceutx.hub.2026/",
+        "composioWorkspace": "fadel.malaak_workspace",
+        "toolkits": [
+          "facebook",
+          "googlesheets"
+        ]
+      }
+    }
+  }
+}

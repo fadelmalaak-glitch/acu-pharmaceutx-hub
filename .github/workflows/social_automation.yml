@@ -1,0 +1,141 @@
+name: ACU PharmaceutX Hub — Facebook Automation
+
+on:
+  schedule:
+    # Twice-weekly Facebook publishing aligned with acu_pharmaceutics_queue.csv (Mon & Thu)
+    # 08:00 UTC = 10:00 Africa/Cairo (EET) / 11:00 Africa/Cairo (EEST)
+    # Randomized 7-38 min anti-bot jitter is applied inside src/publish_posts.py.
+    - cron: "0 8 * * 1,4"
+
+    # Safe Facebook comment polling every 4 hours at :17 past the hour (never on-the-hour)
+    - cron: "17 */4 * * *"
+
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: "Run mode"
+        required: true
+        default: "dry_run"
+        type: choice
+        options:
+          - dry_run
+          - publish
+          - comments
+
+permissions:
+  contents: write
+
+concurrency:
+  group: acu-pharmaceutx-facebook
+  cancel-in-progress: false
+
+jobs:
+  publish_facebook_posts:
+    name: Publish Approved Facebook Posts (Max 1/run, 2/week)
+    if: >-
+      (github.event_name == 'schedule' && github.event.schedule == '0 8 * * 1,4') ||
+      (github.event_name == 'workflow_dispatch' && (inputs.mode == 'publish' || inputs.mode == 'dry_run'))
+    runs-on: ubuntu-latest
+    timeout-minutes: 55
+    env:
+      FACEBOOK_PAGE_URL: https://www.facebook.com/acu.pharmaceutx.hub.2026/
+      FACEBOOK_PAGE_HANDLE: acu.pharmaceutx.hub.2026
+      TIMEZONE: Africa/Cairo
+      ALLOWED_PUBLISH_WEEKDAYS: Mon,Thu
+      MAX_POSTS_PER_WEEK: "2"
+      MAX_POSTS_PER_PLATFORM_PER_RUN: "1"
+      JITTER_MIN_MINUTES: "7"
+      JITTER_MAX_MINUTES: "38"
+      GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+      COMPOSIO_MCP_URL: ${{ secrets.COMPOSIO_MCP_URL }}
+      COMPOSIO_API_KEY: ${{ secrets.COMPOSIO_API_KEY }}
+      COMPOSIO_ENTITY_ID: ${{ secrets.COMPOSIO_ENTITY_ID }}
+      META_PAGE_ID: ${{ secrets.META_PAGE_ID }}
+      META_PAGE_ACCESS_TOKEN: ${{ secrets.META_PAGE_ACCESS_TOKEN }}
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install Python dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+
+      - name: Run official Facebook publisher (strict APPROVED gate)
+        run: |
+          if [ "${{ inputs.mode }}" = "dry_run" ]; then
+            python src/publish_posts.py --dry-run
+          else
+            python src/publish_posts.py
+          fi
+
+      - name: Commit updated FB_Post_ID, CSV & Excel schedule
+        if: inputs.mode != 'dry_run'
+        run: |
+          git config user.name "ACU PharmaceutX Bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add acu_pharmaceutics_queue.csv acu_pharmaceutics_queue.xlsx
+          if ! git diff --cached --quiet; then
+            git commit -m "chore(publish): record published Facebook post ID and status"
+            git push
+          fi
+
+  poll_facebook_comments:
+    name: Safe Facebook Comment Classifier & Faculty Escalation
+    if: >-
+      (github.event_name == 'schedule' && github.event.schedule == '17 */4 * * *') ||
+      (github.event_name == 'workflow_dispatch' && (inputs.mode == 'comments' || inputs.mode == 'dry_run'))
+    runs-on: ubuntu-latest
+    timeout-minutes: 55
+    env:
+      FACEBOOK_PAGE_URL: https://www.facebook.com/acu.pharmaceutx.hub.2026/
+      TIMEZONE: Africa/Cairo
+      COMMENT_DELAY_MIN_MINUTES: "15"
+      COMMENT_DELAY_MAX_MINUTES: "45"
+      GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+      COMPOSIO_MCP_URL: ${{ secrets.COMPOSIO_MCP_URL }}
+      COMPOSIO_API_KEY: ${{ secrets.COMPOSIO_API_KEY }}
+      META_PAGE_ACCESS_TOKEN: ${{ secrets.META_PAGE_ACCESS_TOKEN }}
+      ESCALATION_EMAIL_TO: ${{ secrets.ESCALATION_EMAIL_TO }}
+      SMTP_HOST: ${{ secrets.SMTP_HOST }}
+      SMTP_PORT: ${{ secrets.SMTP_PORT }}
+      SMTP_USER: ${{ secrets.SMTP_USER }}
+      SMTP_PASS: ${{ secrets.SMTP_PASS }}
+      SMTP_FROM: ${{ secrets.SMTP_FROM }}
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install Python dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+
+      - name: Run safe Facebook comment handler
+        run: |
+          if [ "${{ inputs.mode }}" = "dry_run" ]; then
+            python src/handle_comments.py --dry-run
+          else
+            python src/handle_comments.py
+          fi
+
+      - name: Commit updated faculty review queue
+        if: inputs.mode != 'dry_run'
+        run: |
+          git config user.name "ACU PharmaceutX Bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add output/faculty_review_queue.md
+          if ! git diff --cached --quiet; then
+            git commit -m "chore(comments): update Facebook faculty review escalation queue"
+            git push
+          fi

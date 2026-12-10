@@ -1,0 +1,668 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ACU PharmaceutX Hub — Facebook Editorial Review Dashboard</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  :root {
+    --emerald: #0A3B2D;
+    --emerald-deep: #06281E;
+    --gold: #C59B43;
+    --gold-tint: #F6F0E1;
+    --bg: #F0F2F5;
+    --card: #FFFFFF;
+    --ink: #182420;
+    --muted: #566862;
+    --border: #DCE2DF;
+    --fb-blue: #1877F2;
+  }
+  body {
+    font-family: "Segoe UI", -apple-system, BlinkMacSystemFont, Roboto, Arial, sans-serif;
+    background: var(--bg);
+    color: var(--ink);
+    line-height: 1.5;
+  }
+  .top-hero {
+    background: linear-gradient(135deg, var(--emerald-deep) 0%, var(--emerald) 100%);
+    color: #fff;
+    border-bottom: 4px solid var(--gold);
+  }
+  .hero-inner {
+    max-width: 1320px;
+    margin: 0 auto;
+    padding: 24px 28px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+    flex-wrap: wrap;
+  }
+  .brand-lockup { display: flex; align-items: center; gap: 16px; }
+  .brand-lockup img {
+    width: 64px; height: 64px; border-radius: 12px; background: #FAF9F5;
+    padding: 4px; object-fit: contain; border: 1.5px solid var(--gold);
+  }
+  .brand-lockup h1 { font-family: Georgia, serif; font-size: 25px; font-weight: 700; }
+  .brand-lockup p { font-size: 13px; color: #DFC077; margin-top: 3px; }
+  .brand-lockup a { color: #FFFFFF; text-decoration: underline; }
+  .stats-row { display: flex; gap: 12px; flex-wrap: wrap; }
+  .kpi {
+    background: rgba(255,255,255,0.09); border: 1px solid rgba(197,155,67,0.45);
+    border-radius: 10px; padding: 10px 16px; min-width: 112px;
+  }
+  .kpi .num { font-size: 22px; font-weight: 700; color: #fff; line-height: 1.1; }
+  .kpi .lbl { font-size: 11px; text-transform: uppercase; letter-spacing: 0.1em; color: #DFC077; margin-top: 3px; }
+  .banner-strip { max-width: 1320px; margin: 18px auto 0; padding: 0 28px; }
+  .banner-strip img {
+    width: 100%; max-height: 200px; object-fit: cover; border-radius: 14px;
+    border: 1px solid var(--border); box-shadow: 0 6px 20px rgba(10,59,45,0.08);
+  }
+  .toolbar {
+    max-width: 1320px; margin: 18px auto 0; padding: 0 28px;
+    display: flex; align-items: center; justify-content: space-between; gap: 14px; flex-wrap: wrap;
+  }
+  .filters { display: flex; gap: 8px; flex-wrap: wrap; }
+  .filter-btn {
+    border: 1px solid var(--border); background: #fff; color: var(--ink);
+    padding: 8px 15px; border-radius: 999px; font-size: 13px; font-weight: 600; cursor: pointer;
+  }
+  .filter-btn.active { background: var(--emerald); color: #fff; border-color: var(--emerald); }
+  .note-box {
+    font-size: 13px; color: var(--muted); background: var(--gold-tint);
+    border: 1px solid rgba(197,155,67,0.45); padding: 8px 14px; border-radius: 8px;
+  }
+  .feed-grid {
+    max-width: 1320px;
+    margin: 22px auto 36px;
+    padding: 0 28px;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 26px;
+    align-items: start;
+  }
+  @media (max-width: 980px) { .feed-grid { grid-template-columns: 1fr; } }
+  .fb-card {
+    background: #fff;
+    border: 1px solid #DADDE1;
+    border-radius: 14px;
+    overflow: hidden;
+    box-shadow: 0 6px 20px rgba(10,59,45,0.06);
+  }
+  .platform-bar {
+    padding: 10px 16px;
+    background: #EDF3FE;
+    color: var(--fb-blue);
+    border-bottom: 1px solid #D4E2FA;
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .pill {
+    font-size: 11.5px; font-weight: 700; padding: 3px 9px; border-radius: 999px;
+    border: 1px solid var(--border); background: #fff; color: var(--emerald);
+    text-transform: none; letter-spacing: 0;
+  }
+  .status-PENDING_APPROVAL { background: #FFF4DC; border-color: #E3B652; color: #7C5407; }
+  .status-APPROVED { background: #E3F6EC; border-color: #34A86B; color: #0B5D32; }
+  .status-PUBLISHED { background: #E4EFFB; border-color: #4D90E8; color: #124A8F; }
+  .lint-pass { background: #E3F6EC; border-color: #34A86B; color: #0B5D32; }
+  .lint-warn { background: #FDECEB; border-color: #E06B64; color: #9C241D; }
+  .social-header { padding: 14px 16px 10px; display: flex; align-items: center; gap: 12px; }
+  .avatar {
+    width: 46px; height: 46px; border-radius: 50%; border: 1.5px solid var(--gold);
+    background: #FAF9F5; padding: 3px; object-fit: contain;
+  }
+  .acct-name { font-size: 15px; font-weight: 700; color: #050505; }
+  .acct-sub { font-size: 12.5px; color: #65676B; }
+  .caption {
+    padding: 6px 16px 14px;
+    font-size: 14.5px;
+    color: #050505;
+    white-space: pre-wrap;
+    word-break: break-word;
+  }
+  .media-wrap {
+    background: #ECEEEB;
+    border-top: 1px solid #E4E6EB;
+    border-bottom: 1px solid #E4E6EB;
+  }
+  .media-wrap img { width: 100%; height: auto; display: block; }
+  .social-actions {
+    padding: 10px 16px;
+    display: flex;
+    justify-content: space-around;
+    font-size: 13.5px;
+    font-weight: 600;
+    color: #65676B;
+  }
+  .source-details {
+    padding: 12px 16px 15px;
+    border-top: 1px solid #E4E6EB;
+    background: #FAFBF9;
+    font-size: 13px;
+    color: var(--muted);
+  }
+  .source-details summary { cursor: pointer; font-weight: 700; color: var(--emerald); }
+  .faculty-section {
+    max-width: 1320px;
+    margin: 0 auto 60px;
+    padding: 0 28px;
+  }
+  .faculty-card {
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 20px 24px;
+  }
+  .faculty-card h2 { font-family: Georgia, serif; font-size: 20px; color: var(--emerald); margin-bottom: 12px; }
+  table { width: 100%; border-collapse: collapse; font-size: 13.5px; }
+  th { background: var(--emerald); color: #fff; text-align: left; padding: 10px 12px; }
+  td { border-bottom: 1px solid var(--border); padding: 9px 12px; vertical-align: top; }
+  tr:nth-child(even) td { background: #FAFBF9; }
+  .confirm-badge { background: #FFF4DC; color: #7C5407; font-weight: 700; padding: 2px 7px; border-radius: 6px; font-size: 11.5px; }
+  a { color: var(--emerald); }
+</style>
+</head>
+<body>
+  <header class="top-hero">
+    <div class="hero-inner">
+      <div class="brand-lockup">
+        <img src="../brand/logo_pharmaceutx_hub.png" alt="ACU PharmaceutX Hub">
+        <div>
+          <h1>ACU PharmaceutX Hub — Facebook Editorial Review</h1>
+          <p>Facebook Page: <a href="https://www.facebook.com/acu.pharmaceutx.hub.2026/" target="_blank" rel="noopener">https://www.facebook.com/acu.pharmaceutx.hub.2026/</a> &bull; Pharmaceutics Dept., ACU</p>
+        </div>
+      </div>
+      <div class="stats-row">
+        <div class="kpi"><div class="num">68</div><div class="lbl">Queue Papers</div></div>
+        <div class="kpi"><div class="num">7</div><div class="lbl">In Preview</div></div>
+        <div class="kpi"><div class="num">7</div><div class="lbl">Pending Review</div></div>
+        <div class="kpi"><div class="num">0</div><div class="lbl">Approved</div></div>
+        <div class="kpi"><div class="num">100%</div><div class="lbl">Voice Lint Pass</div></div>
+      </div>
+    </div>
+  </header>
+
+  
+  <div class="banner-strip"><img src="../brand/banner_pharmaceutx_hub.png" alt="ACU PharmaceutX Hub Banner"></div>
+  
+
+  <div class="toolbar">
+    <div class="filters">
+      <button class="filter-btn active" onclick="filterPosts('ALL', this)">All Previewed (7)</button>
+      <button class="filter-btn" onclick="filterPosts('PENDING_APPROVAL', this)">Pending Approval</button>
+      <button class="filter-btn" onclick="filterPosts('APPROVED', this)">Approved</button>
+      <button class="filter-btn" onclick="filterPosts('PUBLISHED', this)">Published</button>
+    </div>
+    <div class="note-box">
+      <strong>Human Approval Gate:</strong> Set <code>Approval_Status = APPROVED</code> in <code>acu_pharmaceutics_queue.csv</code> to authorize Facebook publishing. Generated 2026-12-10 19:44 EET.
+    </div>
+  </div>
+
+  <main class="feed-grid">
+    
+    <article class="fb-card" data-status="PENDING_APPROVAL">
+      <div class="platform-bar">
+        <span>Facebook Post &bull; PHX-001 &bull; 124 words</span>
+        <div style="display:flex;gap:6px;align-items:center;">
+          <span class="pill status-PENDING_APPROVAL">PENDING_APPROVAL</span>
+          
+          <span class="pill lint-pass">Voice Lint: PASS</span>
+          
+        </div>
+      </div>
+
+      <div class="social-header">
+        <img class="avatar" src="../brand/logo_pharmaceutx_hub.png" alt="ACU">
+        <div>
+          <div class="acct-name">ACU PharmaceutX Hub</div>
+          <div class="acct-sub">Planned 12/7/2026 &bull; International Journal of Pharmaceutics (2026, Q1) &bull; Joint Paper</div>
+        </div>
+      </div>
+
+      <div class="caption">Dr. Fady A. Malaak and Assoc. Prof. Nabil A. Shoman from our Department of Pharmaceutics and Pharmaceutical Technology recently published a comprehensive review in the International Journal of Pharmaceutics (2026). Their work explores how artificial intelligence and green chemistry intersect to shape sustainable nanocarrier design for precision drug delivery.
+
+The review examines machine learning, Bayesian optimization, and generative modeling applied to biodegradable polymeric and lipid-based systems. It evaluates bioresponsive release mechanisms alongside life cycle assessment methodologies for nanomedicine manufacturing, while addressing five major structural barriers ranging from standardized dataset gaps to in vivo protein corona challenges and scalable circular manufacturing infrastructures.
+
+Colleagues and students are warmly invited to read the full review for deeper insights into next-generation pharmaceutical engineering: https://doi.org/10.1016/j.ijpharm.2026.127490
+
+#ACUPharmaceutXHub #ACUPharmacy #Pharmaceutics #DrugDelivery</div>
+
+      
+      <div class="media-wrap"><img src="images/PHX-001_facebook.png" alt="PHX-001 Facebook 1080x1080 card"></div>
+      
+
+      <div class="social-actions">
+        <span>Like</span><span>Comment</span><span>Share</span>
+      </div>
+
+      <details class="source-details">
+        <summary>Verified Metadata &amp; Abstract (pubmed)</summary>
+        <p style="margin-top:8px;"><strong>ACU Author(s):</strong> Dr. Fady A. Malaak (Assistant Professor / Lecturer of Pharmaceutics), Assoc. Prof. Nabil A. Shoman (Associate Professor of Pharmaceutics)</p>
+        <p style="margin-top:4px;"><strong>DOI / Link:</strong> <a href="https://doi.org/10.1016/j.ijpharm.2026.127490" target="_blank" rel="noopener">https://doi.org/10.1016/j.ijpharm.2026.127490</a></p>
+        
+        <p style="margin-top:6px;"><strong>Verified Abstract:</strong> The convergence of artificial intelligence (AI), green chemistry, and nanocarrier-based drug delivery is reshaping pharmaceutical research toward a more sustainable and precision-oriented paradigm. Conventional nanoparticle design strategies have traditionally prioritized biological efficacy while largely overlooking environmental sustainability, circular manufacturing, and life-cycle accountability, thereby challenging translational pipelines increasingly faced with regulatory, economic, and ecological concerns. This review evaluates how AI methodologies, including machine learning (ML), reinforcement learning (RL), generative modeling, and Bayesian optimization (BO), can guide the rational development of biodegradable and bioresponsive nanocarriers within green chemistry and circular economy (CE) frameworks. We examine current AI applications in nanocarrier engineering, assess green synthesis strategies for biodegradable polymeric and lipid-based systems, analyze bioresponsive release mechanisms, and evaluate life cycle assessment (LCA) methodologies adapted for nanomedicine manufacturing and deployment. We further examine the integration of CE principles into nanocarrier manufacturing and discuss translational case studies, including mRNA lipid nanoparticles (LNPs), poly(lactic-co-glycolic acid- poly(ethylene glycol) (PLGA-PEG) targeted systems, and exosome-based platforms, to highlight both technological advances and unresolved translational challenges. Five major structural barriers are identified: (i) the absence of standardized multimodal nanoformulation datasets for AI training; (ii) limited integration of LCA into multi-objective optimization frameworks; (iii) unclear regulatory pathways for AI-designed nanomedicines; (iv) protein corona-mediated failures in in vivo prediction; and (v) underdeveloped circular manufacturing infrastructures. We also critically discuss key challenges related to reproducibility, scalability, regulatory harmonization, and environmental fate assessment. Finally, we propose a prioritized research roadmap to support the sustainable clinical translation, scalable manufacturing, and long-term regulatory integration of next-generation nanomedicines.</p>
+      </details>
+    </article>
+    
+    <article class="fb-card" data-status="PENDING_APPROVAL">
+      <div class="platform-bar">
+        <span>Facebook Post &bull; PHX-002 &bull; 132 words</span>
+        <div style="display:flex;gap:6px;align-items:center;">
+          <span class="pill status-PENDING_APPROVAL">PENDING_APPROVAL</span>
+          
+          <span class="pill lint-pass">Voice Lint: PASS</span>
+          
+        </div>
+      </div>
+
+      <div class="social-header">
+        <img class="avatar" src="../brand/logo_pharmaceutx_hub.png" alt="ACU">
+        <div>
+          <div class="acct-name">ACU PharmaceutX Hub</div>
+          <div class="acct-sub">Planned 12/10/2026 &bull; International Journal of Pharmaceutics (2026, Q1) </div>
+        </div>
+      </div>
+
+      <div class="caption">Dr. Moustafa Said Ibrahim Ali, Assistant Professor of Pharmaceutics at Ahram Canadian University, recently published new research in the International Journal of Pharmaceutics examining targeted inhalation delivery for pulmonary arterial hypertension.
+
+Oral administration of endothelin receptor antagonists like ambrisentan often results in untargeted systemic exposure and peripheral side effects. To address this formulation challenge, the study investigates an inhalable dry powder system encapsulating ambrisentan in chitosan-coated liposomes, referred to as Ambri-Chitosomes. Using nano spray drying with lactose and leucine, the researchers successfully produced stable micro-particles designed for deep lung deposition. Preclinical evaluations demonstrated sustained in vitro drug release, excellent biocompatibility on A549 cell lines, and significantly higher pulmonary accumulation with reduced systemic exposure in rats compared to oral administration.
+
+Read the full study published in 2026: https://doi.org/10.1016/j.ijpharm.2025.126370 🔬
+
+#ACUPharmaceutXHub #ACUPharmacy #Pharmaceutics #DrugDelivery</div>
+
+      
+      <div class="media-wrap"><img src="images/PHX-002_facebook.png" alt="PHX-002 Facebook 1080x1080 card"></div>
+      
+
+      <div class="social-actions">
+        <span>Like</span><span>Comment</span><span>Share</span>
+      </div>
+
+      <details class="source-details">
+        <summary>Verified Metadata &amp; Abstract (pubmed)</summary>
+        <p style="margin-top:8px;"><strong>ACU Author(s):</strong> Dr. Moustafa Said Ibrahim Ali (Assistant Professor / Lecturer of Pharmaceutics)</p>
+        <p style="margin-top:4px;"><strong>DOI / Link:</strong> <a href="https://doi.org/10.1016/j.ijpharm.2025.126370" target="_blank" rel="noopener">https://doi.org/10.1016/j.ijpharm.2025.126370</a></p>
+        
+        <p style="margin-top:6px;"><strong>Verified Abstract:</strong> Pulmonary arterial hypertension (PAH) is a life-threatening condition that detrimentally affects patient&#39;s quality of life. PAH is commonly managed by oral endothelin receptor antagonists like ambrisentan (AMB). However, due to untargeted delivery, AMB oral administration is associated with peripheral oedema among other systemic side effects. Hence, our study aimed to develop an inhalable nano-in-micro dry powder of AMB to achieve targeted pulmonary delivery and minimize systemic exposure. AMB was encapsulated in liposomes and subsequently coated with chitosan to preserve liposomal integrity during drying process. The developed AMB-loaded chitosan-coated liposomes (Ambri-Chitosomes) were incorporated into lactose-leucine based microspheres via nano spray drying to produce inhalable dry powders. The formulations were evaluated for particle size, drug encapsulation, morphology, Fourier-transform infrared spectroscopy, dynamic scanning calorimetry, aerodynamic performance, in vitro release, cytotoxicity, and in vivo pharmacokinetics. Chitosan coating was found to be crucial to liposomal stability, preventing fusion during drying and reconstitution. The optimized Ambri-Chitosomes exhibited uniform particle size (∼190 nm upon reconstitution), suitable mass mean aerodynamic diameter (∼1.9 µm) and favorable dispersibility. In vitro release showed sustained drug release over 48 h, while cytotoxicity confirmed the biocompatibility of the formulation on A549 cells. Pharmacokinetic analysis in rats demonstrated significantly higher pulmonary drug accumulation and retention with inhaled Ambri-Chitosomes compared to oral AMB, alongside interestingly reduced systemic exposure. These results indicate that Ambri-Chitosomes can serve as a safe and effective inhalable delivery system for targeted PAH therapy.</p>
+      </details>
+    </article>
+    
+    <article class="fb-card" data-status="PENDING_APPROVAL">
+      <div class="platform-bar">
+        <span>Facebook Post &bull; PHX-003 &bull; 97 words</span>
+        <div style="display:flex;gap:6px;align-items:center;">
+          <span class="pill status-PENDING_APPROVAL">PENDING_APPROVAL</span>
+          
+          <span class="pill lint-pass">Voice Lint: PASS</span>
+          
+        </div>
+      </div>
+
+      <div class="social-header">
+        <img class="avatar" src="../brand/logo_pharmaceutx_hub.png" alt="ACU">
+        <div>
+          <div class="acct-name">ACU PharmaceutX Hub</div>
+          <div class="acct-sub">Planned 12/14/2026 &bull; RSC Pharmaceutics (2026, Q1) </div>
+        </div>
+      </div>
+
+      <div class="caption">Dr. Hala Nehad Elshagea, Lecturer of Pharmaceutics, recently published original research in RSC Pharmaceutics exploring an advanced formulation strategy for targeted drug delivery. 
+
+The study describes the design of zein-hybridized invasomal nanosponge systems engineered for the oral administration of zolmitriptan. By repurposing this therapeutic agent to focus on colorectal cancer models, the investigation evaluates how the nanocarrier system influences tumor suppression through the activation of both apoptosis and ferroptosis signaling pathways. 
+
+Colleagues and students interested in examining the experimental parameters and findings can access the complete study via the official DOI link: https://doi.org/10.1039/d6pm00285d.
+
+#ACUPharmaceutXHub #ACUPharmacy #Pharmaceutics #DrugDelivery</div>
+
+      
+      <div class="media-wrap"><img src="images/PHX-003_facebook.png" alt="PHX-003 Facebook 1080x1080 card"></div>
+      
+
+      <div class="social-actions">
+        <span>Like</span><span>Comment</span><span>Share</span>
+      </div>
+
+      <details class="source-details">
+        <summary>Verified Metadata &amp; Abstract (openalex)</summary>
+        <p style="margin-top:8px;"><strong>ACU Author(s):</strong> Dr. Hala Nehad Elshagea (Lecturer of Pharmaceutics)</p>
+        <p style="margin-top:4px;"><strong>DOI / Link:</strong> <a href="https://doi.org/10.1039/d6pm00285d" target="_blank" rel="noopener">https://doi.org/10.1039/d6pm00285d</a></p>
+        
+        <p style="margin-top:6px;"><strong>Verified Abstract:</strong> A zein-hybridized invasomal nanosponge was developed for oral delivery of zolmitriptan to attenuate colorectal cancer, inducing tumor suppression through simultaneous activation of apoptosis and ferroptosis signaling pathways.</p>
+      </details>
+    </article>
+    
+    <article class="fb-card" data-status="PENDING_APPROVAL">
+      <div class="platform-bar">
+        <span>Facebook Post &bull; PHX-004 &bull; 91 words</span>
+        <div style="display:flex;gap:6px;align-items:center;">
+          <span class="pill status-PENDING_APPROVAL">PENDING_APPROVAL</span>
+          
+          <span class="pill lint-pass">Voice Lint: PASS</span>
+          
+        </div>
+      </div>
+
+      <div class="social-header">
+        <img class="avatar" src="../brand/logo_pharmaceutx_hub.png" alt="ACU">
+        <div>
+          <div class="acct-name">ACU PharmaceutX Hub</div>
+          <div class="acct-sub">Planned 12/17/2026 &bull; Journal of Neurology (2026, Q1) &bull; Joint Paper</div>
+        </div>
+      </div>
+
+      <div class="caption">Dr. Fady A. Malaak and Assoc. Prof. Nabil A. Shoman from the Department of Pharmaceutics and Pharmaceutical Technology have published a comprehensive review in the Journal of Neurology examining neuropharmacological strategies for Alzheimer&#39;s disease.
+
+As dementia prevalence rises globally, current research evaluates both anti-amyloid monoclonal antibodies like lecanemab and non-amyloid pathways involving tau phosphorylation, neuroinflammation, and synaptic plasticity. This work provides students and researchers with a critical perspective on clinical trial approaches, biomarker-based patient selection, and the transition toward multi-target drug combinations.
+
+Read the full review: https://doi.org/10.1007/s00415-026-13829-7
+
+#ACUPharmaceutXHub #ACUPharmacy #Pharmaceutics #DrugDelivery</div>
+
+      
+      <div class="media-wrap"><img src="images/PHX-004_facebook.png" alt="PHX-004 Facebook 1080x1080 card"></div>
+      
+
+      <div class="social-actions">
+        <span>Like</span><span>Comment</span><span>Share</span>
+      </div>
+
+      <details class="source-details">
+        <summary>Verified Metadata &amp; Abstract (pubmed)</summary>
+        <p style="margin-top:8px;"><strong>ACU Author(s):</strong> Dr. Fady A. Malaak (Assistant Professor / Lecturer of Pharmaceutics), Assoc. Prof. Nabil A. Shoman (Associate Professor of Pharmaceutics)</p>
+        <p style="margin-top:4px;"><strong>DOI / Link:</strong> <a href="https://doi.org/10.1007/s00415-026-13829-7" target="_blank" rel="noopener">https://doi.org/10.1007/s00415-026-13829-7</a></p>
+        
+        <p style="margin-top:6px;"><strong>Verified Abstract:</strong> BACKGROUND: Alzheimer disease (AD) is the most common cause of dementia in the world with the prevalence expected to increase threefold to 152.8 million people by 2050. The current medications provide a short-term ameliorative effect, and this requires development of disease-modifying treatments, which address the biological pathogenesis. METHODS: This review assesses the changing neuropharmacological environment offering a critical analysis of anti-amyloid monoclonal antibodies and investigates the so-called expanding frontier of non-amyloid targets. It also examines the approaches of clinical trials and the trend of biomarker-based patient selection and precision medicine. RESULTS: Although β-site APP-cleaving enzyme 1 (BACE1) and secretase inhibitors did not achieve success in clinical trials because of mechanism-based toxicity and cognitive impairment, new monoclonal antibodies such as lecanemab and donanemab have shown high amyloid plaque clearance and reduced cognitive deterioration. Nevertheless, the treatments are associated with amyloid-related imaging abnormalities (ARIA). In addition to amyloid, studies are focusing on tau hyperphosphorylation, neuroinflammation through triggering receptor on myeloid cells 2 (TREM2) and NLR family pyrin domain containing 3 (NLRP3) and growth factor-mediated synaptic plasticity through brain-derived neurotrophic factor (BDNF). CONCLUSIONS: AD treatment has entered the new era that demands a paradigm shift from monotherapies to multi-target cocktails. The future lies in precision neuropharmacology, where genetic stratification and individual biomarker analysis are used to provide the correct treatment at the most appropriate biological stage.</p>
+      </details>
+    </article>
+    
+    <article class="fb-card" data-status="PENDING_APPROVAL">
+      <div class="platform-bar">
+        <span>Facebook Post &bull; PHX-018 &bull; 131 words</span>
+        <div style="display:flex;gap:6px;align-items:center;">
+          <span class="pill status-PENDING_APPROVAL">PENDING_APPROVAL</span>
+          
+          <span class="pill lint-pass">Voice Lint: PASS</span>
+          
+        </div>
+      </div>
+
+      <div class="social-header">
+        <img class="avatar" src="../brand/logo_pharmaceutx_hub.png" alt="ACU">
+        <div>
+          <div class="acct-name">ACU PharmaceutX Hub</div>
+          <div class="acct-sub">Planned 2/4/2027 &bull; Journal of Pharmaceutical Sciences (2025, Q2) &bull; Joint Paper</div>
+        </div>
+      </div>
+
+      <div class="caption">Prof. Amal Saber Mohamed Abu El-Enin and Dr. Shaimaa Hassan AbdElaziz from our Department of Pharmaceutics and Pharmaceutical Technology recently published their original research in the Journal of Pharmaceutical Sciences (2025). Their study investigates a nebulized formulation of etoposide-loaded proniosomes designed to overcome the low aqueous solubility and short half-life of etoposide in small cell lung cancer models.
+
+Using a Box-Behnken design to optimize the system, the authors evaluated the formulation through in vitro characterization, cytotoxicity assays on A-549 lung cancer cells, and pharmacokinetic assessments in animal models. The optimized proniosome formulation demonstrated increased drug sustainability, enhanced bioavailability, and targeted delivery potential without inducing toxicity in healthy animals during preclinical evaluations.
+
+We invite our pharmacy students, colleagues, and research community to read the complete article at https://doi.org/10.1016/j.xphs.2025.103853.
+
+#ACUPharmaceutXHub #ACUPharmacy #Pharmaceutics #DrugDelivery</div>
+
+      
+      <div class="media-wrap"><img src="images/PHX-018_facebook.png" alt="PHX-018 Facebook 1080x1080 card"></div>
+      
+
+      <div class="social-actions">
+        <span>Like</span><span>Comment</span><span>Share</span>
+      </div>
+
+      <details class="source-details">
+        <summary>Verified Metadata &amp; Abstract (pubmed)</summary>
+        <p style="margin-top:8px;"><strong>ACU Author(s):</strong> Prof. Amal Saber Mohamed Abu El-Enin (Professor of Pharmaceutics), Dr. Shaimaa Hassan AbdElaziz (Lecturer / Assistant Lecturer of Pharmaceutics)</p>
+        <p style="margin-top:4px;"><strong>DOI / Link:</strong> <a href="https://doi.org/10.1016/j.xphs.2025.103853" target="_blank" rel="noopener">https://doi.org/10.1016/j.xphs.2025.103853</a></p>
+        
+        <p style="margin-top:6px;"><strong>Verified Abstract:</strong> Etoposide (ETP) is a topoisomerase II enzyme inhibitor with excellent activity against small cell lung cancer (SCLC). However, the low aqueous solubility, short half-life, and nonspecific toxicities of ETP limit its bioavailability and efficacy. Hence, a nebulized formulation of ETP-loaded proniosomes (ELP) was developed to enhance the sustainability, bioavailability, targeting, and efficacy of ETP as a potential therapy for SCLC. Various ELP formulations were fabricated using the Box-Behnken design and then assessed in vitro to determine the optimized ELP formulation. The optimized ELP formulation was subsequently assessed for its cytotoxicity, pharmacokinetics, biodistribution, and toxicity investigations. ELP formulation had a surfactant with HLB of 6.84, a ratio of cholesterol/surfactant of 1.52, and a ratio of surfactant/lactose of 4.01 was chosen as an optimized formulation. In comparison to free ETP, the optimized ELP formulation increased the sustainability of ETP by 2.55-fold and showed to induce substantial apoptosis in the A-549 lung cancer cell line. The optimized ELP formulation markedly increased the bioavailability of ETP by 6.71-fold and boosted its targeting capability. The nebulized administration of the optimized ELP formulation did not induce toxicity in healthy animals. Nebulized administration of the optimized ELP formulation could be a safe and potential therapy for SCLC.</p>
+      </details>
+    </article>
+    
+    <article class="fb-card" data-status="PENDING_APPROVAL">
+      <div class="platform-bar">
+        <span>Facebook Post &bull; PHX-031 &bull; 130 words</span>
+        <div style="display:flex;gap:6px;align-items:center;">
+          <span class="pill status-PENDING_APPROVAL">PENDING_APPROVAL</span>
+          
+          <span class="pill lint-pass">Voice Lint: PASS</span>
+          
+        </div>
+      </div>
+
+      <div class="social-header">
+        <img class="avatar" src="../brand/logo_pharmaceutx_hub.png" alt="ACU">
+        <div>
+          <div class="acct-name">ACU PharmaceutX Hub</div>
+          <div class="acct-sub">Planned 3/22/2027 &bull; Drug Delivery and Translational Research (2023, Q1) &bull; Joint Paper</div>
+        </div>
+      </div>
+
+      <div class="caption">Dr. Shery Adel and Assoc. Prof. Reem Ragaey Ibrahim from our Department of Pharmaceutics and Pharmaceutical Technology published original research in Drug Delivery and Translational Research (2023) exploring advanced targeted oral formulations. 
+
+The study describes the fabrication of itraconazole-loaded zein nanoparticles using an antisolvent precipitation technique optimized via a central composite face-centered design. By enclosing the optimized nanoparticles in Eudragit S100-coated capsules, the system successfully protects the drug throughout the upper gastrointestinal tract while providing targeted local release in the colon for managing opportunistic fungal infections associated with inflammatory bowel disease. Transmission electron microscopy, differential scanning calorimetry, and in vivo X-ray imaging confirmed structural characteristics, biosafety, and reliable site-specific delivery.
+
+We invite our students, faculty colleagues, and researchers to read the full open study here: https://doi.org/10.1007/s13346-023-01365-0.
+
+#ACUPharmaceutXHub #ACUPharmacy #Pharmaceutics #DrugDelivery</div>
+
+      
+      <div class="media-wrap"><img src="images/PHX-031_facebook.png" alt="PHX-031 Facebook 1080x1080 card"></div>
+      
+
+      <div class="social-actions">
+        <span>Like</span><span>Comment</span><span>Share</span>
+      </div>
+
+      <details class="source-details">
+        <summary>Verified Metadata &amp; Abstract (pubmed)</summary>
+        <p style="margin-top:8px;"><strong>ACU Author(s):</strong> Dr. Shery Adel (Lecturer / Assistant Lecturer of Pharmaceutics), Assoc. Prof. Reem Ragaey Ibrahim (Associate Professor of Pharmaceutics)</p>
+        <p style="margin-top:4px;"><strong>DOI / Link:</strong> <a href="https://doi.org/10.1007/s13346-023-01365-0" target="_blank" rel="noopener">https://doi.org/10.1007/s13346-023-01365-0</a></p>
+        
+        <p style="margin-top:6px;"><strong>Verified Abstract:</strong> Itraconazole (ITZ), a broad-spectrum antifungal drug, was formulated into colon-targeting system aiming to treat opportunistic colonic fungal infections that commonly infect chronic inflammatory bowel diseases (IBD) patients due to immunosuppressive therapy. Antisolvent precipitation technique was employed to formulate ITZ-loaded zein nanoparticles (ITZ-ZNPs) using various zein: drug and aqueous:organic phase ratios. Central composite face-centered design (CCFD) was used for statistical analysis and optimization. The optimized formulation was composed of 5.5:1 zein:drug ratio and 9.5:1 aqueous:organic phase ratio with its observed particle size, polydispersity index, zeta potential, and entrapment efficiency of 208 ± 4.29 nm, 0.35 ± 0.04, 35.7 ± 1.65 mV, and 66.78 ± 3.89%, respectively. ITZ-ZNPs were imaged by TEM that revealed spherical core-shell structure, and DSC proved ITZ transformation from crystalline to amorphous form. FT-IR showed coupling of zein NH group with ITZ carbonyl group without affecting ITZ antifungal activity as confirmed by antifungal activity test that showed enhanced activity of ITZ-ZNPs over the pure drug. Histopathological examination and cytotoxicity tests ensured biosafety and tolerance of ITZ-ZNPs to the colon tissue. The optimized formulation was then loaded into Eudragit S100-coated capsules and both in vitro release and in vivo X-ray imaging confirmed the success of such coated capsules in protecting ITZ from the release in stomach and intestine while targeting ITZ to the colon. The study proved that ITZ-ZNPs is promising and safe nanoparticulate system that can protect ITZ throughout the GIT and targeting its release to the colon with effectual focused local action for the treatment of colon fungal infections.</p>
+      </details>
+    </article>
+    
+    <article class="fb-card" data-status="PENDING_APPROVAL">
+      <div class="platform-bar">
+        <span>Facebook Post &bull; PHX-034 &bull; 125 words</span>
+        <div style="display:flex;gap:6px;align-items:center;">
+          <span class="pill status-PENDING_APPROVAL">PENDING_APPROVAL</span>
+          
+          <span class="pill lint-pass">Voice Lint: PASS</span>
+          
+        </div>
+      </div>
+
+      <div class="social-header">
+        <img class="avatar" src="../brand/logo_pharmaceutx_hub.png" alt="ACU">
+        <div>
+          <div class="acct-name">ACU PharmaceutX Hub</div>
+          <div class="acct-sub">Planned 4/1/2027 &bull; Pharmaceutical Development and Technology (2023, Q2) &bull; Joint Paper</div>
+        </div>
+      </div>
+
+      <div class="caption">Colonic fungal infections frequently complicate chronic inflammatory bowel diseases, presenting notable formulation challenges for poorly soluble therapeutics such as itraconazole. In recent work published in Pharmaceutical Development and Technology (2023), Assoc. Prof. Reem Ragaey Ibrahim and Dr. Shery Adel describe the design of itraconazole-loaded nanomixed micelles using a Box-Behnken optimization approach to enhance drug solubility and performance. 
+
+By incorporating these optimized micelles into Eudragit S100-coated capsules, the study demonstrates effective protection through the upper gastrointestinal tract with targeted release in the colon. In vitro and in vivo evaluations confirm both improved antifungal activity and enhanced therapeutic potential against colon cancer cells.
+
+We invite our pharmacy students, alumni, and faculty colleagues to read the full open-access article and explore the methodology: https://doi.org/10.1080/10837450.2023.2195486.
+
+#ACUPharmaceutXHub #ACUPharmacy #Pharmaceutics #DrugDelivery</div>
+
+      
+      <div class="media-wrap"><img src="images/PHX-034_facebook.png" alt="PHX-034 Facebook 1080x1080 card"></div>
+      
+
+      <div class="social-actions">
+        <span>Like</span><span>Comment</span><span>Share</span>
+      </div>
+
+      <details class="source-details">
+        <summary>Verified Metadata &amp; Abstract (pubmed)</summary>
+        <p style="margin-top:8px;"><strong>ACU Author(s):</strong> Dr. Shery Adel (Lecturer / Assistant Lecturer of Pharmaceutics), Assoc. Prof. Reem Ragaey Ibrahim (Associate Professor of Pharmaceutics)</p>
+        <p style="margin-top:4px;"><strong>DOI / Link:</strong> <a href="https://doi.org/10.1080/10837450.2023.2195486" target="_blank" rel="noopener">https://doi.org/10.1080/10837450.2023.2195486</a></p>
+        
+        <p style="margin-top:6px;"><strong>Verified Abstract:</strong> Chronic Inflammatory bowel diseases are usually accompanied by opportunistic colonic fungal infections. Itraconazole (ITZ), is a highly lipophilic broad-spectrum antifungal drug that is superiorly effective against several fungal species. Box-Behnken design was adopted to design ITZ-nanomixed micelles (ITZ-NMMs), aiming to enhance ITZ solubility, using various concentrations of Pluronic® L121, Cremophor EL, and with either sodium-deoxycholate or Pluronic® F68 through thin film hydration technique. Optimized formula composed of 90 % Pl-L121, 9.1% Cremophor EL, 3.127 % ITZ concentration and SDC as the hydrophilic surfactant and its particle size, Polydispersity index, zeta potential, entrapment efficiency, and release extent after 3 h were found to be 17.82 ± 0.189 nm, 0.26 ± 0.014, -6.72 ± 0.725 mV, 66 ± 7.4%, and 96.3 ± 7.22%, respectively. In vitro ITZ release study implied the ability of optimal ITZ-NMMs to enhance ITZ solubility in comparison to ITZ suspension. Also, augmented anti-fungal and anti-cancer activities were proven as ITZ-NMMs IC50 was 16.5 times that of pure ITZ. Afterwards, lyophilized optimal ITZ-NMMs formula was loaded into Eudragit S100-coated capsules where in vitro release and in vivo X-ray imaging ensured protection of ITZ release in either the stomach or intestine and targeting it to the colon. Such results suggested promising ITZ-NMMs system, capable of enhancing ITZ solubility in the intended target site, therefore, can be used not only in the treatment of colon fungal infections but also augments colon cancer therapy.</p>
+      </details>
+    </article>
+    
+  </main>
+
+  
+  <section class="faculty-section">
+    <div class="faculty-card">
+      <h2>Verified ACU Pharmaceutics Faculty Titles Directory (15 Members)</h2>
+      <table>
+        <thead>
+          <tr><th>Name</th><th>Post Prefix</th><th>Verified Academic Title</th><th>ORCID / Email</th><th>Research Focus</th></tr>
+        </thead>
+        <tbody>
+          
+          <tr>
+            <td><strong>Amal Saber Mohamed Abu El-Enin</strong> </td>
+            <td><strong>Prof.</strong></td>
+            <td>Professor of Pharmaceutics</td>
+            <td>0000-0002-6072-564X</td>
+            <td>Nanotechnology, targeted lung cancer therapy, sustained vaginal &amp; oral lipid delivery systems</td>
+          </tr>
+          
+          <tr>
+            <td><strong>Shahinaze Amry Aly Fouad</strong> </td>
+            <td><strong>Prof.</strong></td>
+            <td>Professor of Pharmaceutics</td>
+            <td>0000-0001-8980-4619</td>
+            <td>Niosomes, bilosomes, transdermal &amp; intranasal drug delivery, bioavailability enhancement</td>
+          </tr>
+          
+          <tr>
+            <td><strong>Nabil A. Shoman</strong> </td>
+            <td><strong>Assoc. Prof.</strong></td>
+            <td>Associate Professor of Pharmaceutics</td>
+            <td>0000-0002-2817-645X</td>
+            <td>Nose-to-brain nanocarriers, floating raft systems, cubosomes, green nanotechnology &amp; AI-guided delivery</td>
+          </tr>
+          
+          <tr>
+            <td><strong>Reem Ragaey Ibrahim</strong> </td>
+            <td><strong>Assoc. Prof.</strong></td>
+            <td>Associate Professor of Pharmaceutics</td>
+            <td>0000-0002-2389-6511</td>
+            <td>Colon-targeted nanoparticles &amp; micelles, intranasal CNS delivery, ocular &amp; antifungal nanocarriers</td>
+          </tr>
+          
+          <tr>
+            <td><strong>Samar Mamdouh Kamal Abouelatta</strong> </td>
+            <td><strong>Assoc. Prof.</strong></td>
+            <td>Associate Professor of Pharmaceutics</td>
+            <td>0000-0002-9225-7852</td>
+            <td>Lipid nanoconstructs, spanlastics, colon-targeted trehalosomes, gastroretentive &amp; dermatokinetic delivery</td>
+          </tr>
+          
+          <tr>
+            <td><strong>Aya Mohamed Adel</strong> </td>
+            <td><strong>Assoc. Prof.</strong></td>
+            <td>Associate Professor of Pharmaceutics</td>
+            <td>0000-0001-8397-7025</td>
+            <td>PEGylated nanoliposomes for lung cancer, ultrasound-mediated transdermal bilosomal gels</td>
+          </tr>
+          
+          <tr>
+            <td><strong>Fady A. Malaak</strong> </td>
+            <td><strong>Dr.</strong></td>
+            <td>Assistant Professor / Lecturer of Pharmaceutics</td>
+            <td>0000-0002-3774-5714</td>
+            <td>AI-guided green &amp; circular nanotechnology, inhalable delivery, PBPK modeling, solid dispersions &amp; ODTs</td>
+          </tr>
+          
+          <tr>
+            <td><strong>Moustafa Said Ibrahim Ali</strong> </td>
+            <td><strong>Dr.</strong></td>
+            <td>Assistant Professor / Lecturer of Pharmaceutics</td>
+            <td>0000-0001-9172-5899</td>
+            <td>Pulmonary nanomedicine (chitosomes), microfluidics for LNPs, nanodiamonds, placenta-on-a-chip</td>
+          </tr>
+          
+          <tr>
+            <td><strong>Hala Nehad Elshagea</strong> </td>
+            <td><strong>Dr.</strong></td>
+            <td>Lecturer of Pharmaceutics</td>
+            <td>0000-0002-0873-8662</td>
+            <td>Zein-hybrid invasomes, smart light-responsive nanofibers, intranasal &amp; transdermal nanovesicles</td>
+          </tr>
+          
+          <tr>
+            <td><strong>Ghada Abdelsabour Moubarak</strong> </td>
+            <td><strong>Dr.</strong></td>
+            <td>Lecturer of Pharmaceutics</td>
+            <td>ACU / ResearchGate</td>
+            <td>Chitosan-coated bilosomes, leciplex oral carriers, targeted pulmonary &amp; CNS drug delivery</td>
+          </tr>
+          
+          <tr>
+            <td><strong>Kholoud Mohy Eldeen Ali</strong> </td>
+            <td><strong>Dr.</strong></td>
+            <td>Lecturer of Pharmaceutics</td>
+            <td>ACU / ResearchGate</td>
+            <td>Trans-ocular bilosomal drug delivery, allergic conjunctivitis therapeutics</td>
+          </tr>
+          
+          <tr>
+            <td><strong>Rana Refaat Makar</strong> </td>
+            <td><strong>Dr.</strong></td>
+            <td>Lecturer of Pharmaceutics</td>
+            <td>ACU / ResearchGate</td>
+            <td>Intranasal nanocrystals, transferosomal/novasomal Parkinson&#39;s therapies, amorphization &amp; spheronization</td>
+          </tr>
+          
+          <tr>
+            <td><strong>Shaymaa Mohamed ElHady</strong> </td>
+            <td><strong>Dr.</strong></td>
+            <td>Lecturer of Pharmaceutics</td>
+            <td>0000-0001-5360-9942</td>
+            <td>Nanomixed micelles, orally disintegrating freeze-dried tablets, colon-targeted pulsatile systems</td>
+          </tr>
+          
+          <tr>
+            <td><strong>Shery Adel</strong> <span class="confirm-badge">Confirm Rank</span></td>
+            <td><strong>Dr.</strong></td>
+            <td>Lecturer / Assistant Lecturer of Pharmaceutics</td>
+            <td>0009-0001-1849-4892</td>
+            <td>Colon-targeted zein-based nanoparticles &amp; nanomixed micelles in coated capsules</td>
+          </tr>
+          
+          <tr>
+            <td><strong>Shaimaa Hassan AbdElaziz</strong> <span class="confirm-badge">Confirm Rank</span></td>
+            <td><strong>Dr.</strong></td>
+            <td>Lecturer / Assistant Lecturer of Pharmaceutics</td>
+            <td>Shaimaa.Hassan@acu.edu.eg</td>
+            <td>Nebulized proniosomes, lung cancer targeting &amp; bioavailability enhancement</td>
+          </tr>
+          
+        </tbody>
+      </table>
+    </div>
+  </section>
+  
+
+<script>
+  function filterPosts(status, btn) {
+    document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    document.querySelectorAll('.fb-card').forEach(el => {
+      el.style.display = (status === 'ALL' || el.dataset.status === status) ? '' : 'none';
+    });
+  }
+</script>
+</body>
+</html>
