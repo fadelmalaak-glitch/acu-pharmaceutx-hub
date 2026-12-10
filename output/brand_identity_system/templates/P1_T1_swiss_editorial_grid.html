@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><style>
+
+  {{ font_css | safe }}
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body {
+    width: 1080px;
+    height: 1080px;
+    overflow: hidden;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: geometricPrecision;
+  }
+  .canvas {
+    width: 1080px;
+    height: 1080px;
+    position: relative;
+    overflow: hidden;
+  }
+  .grain::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    opacity: 0.032;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    z-index: 50;
+  }
+  .brand-mini {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .brand-mini img.emb {
+    width: 34px;
+    height: 34px;
+    object-fit: contain;
+    mix-blend-mode: multiply;
+  }
+  .brand-mini-dark img.emb {
+    width: 34px;
+    height: 34px;
+    object-fit: contain;
+    mix-blend-mode: normal !important;
+    background: #F6F3EC;
+    border-radius: 7px;
+    padding: 3px;
+  }
+  .crest-mini {
+    height: 36px;
+    width: auto;
+    object-fit: contain;
+    display: block;
+    mix-blend-mode: normal !important;
+  }
+  .inst-lockup {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    flex-shrink: 0;
+  }
+  .inst-lockup img.uni-logo {
+    height: 36px;
+    width: auto;
+    object-fit: contain;
+    display: block;
+    mix-blend-mode: normal !important;
+  }
+  .inst-lockup img.fac-seal {
+    width: 40px;
+    height: 40px;
+    object-fit: contain;
+    display: block;
+    mix-blend-mode: normal !important;
+  }
+  .inst-div {
+    width: 1px;
+    height: 28px;
+    background: rgba(11, 61, 46, 0.24);
+    flex-shrink: 0;
+  }
+  .inst-lockup.dark .inst-div {
+    background: rgba(246, 243, 236, 0.3);
+  }
+
+  .canvas {
+    background: #F7F6F2;
+    color: #111614;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    display: flex;
+    flex-direction: column;
+    padding: 44px 48px 36px;
+  }
+  .top-meta {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-bottom: 20px;
+    border-bottom: 1.5px solid #111614;
+  }
+  .tag-lime {
+    background: #C8F542;
+    color: #0B3D2E;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    padding: 7px 14px;
+    border-radius: 4px;
+    border: 1px solid #0B3D2E;
+  }
+  .issue-idx {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 13px;
+    font-weight: 700;
+    color: #4E5F59;
+    letter-spacing: 0.08em;
+  }
+  .headline {
+    margin-top: 30px;
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 64px;
+    font-weight: 700;
+    line-height: 1.03;
+    letter-spacing: -0.035em;
+    color: #0B3D2E;
+  }
+  .headline span.ink { color: #111614; }
+  .mid-grid {
+    margin-top: 34px;
+    flex: 1;
+    display: grid;
+    grid-template-columns: 1.35fr 0.65fr;
+    gap: 24px;
+    min-height: 0;
+  }
+  .photo-frame {
+    border-radius: 12px;
+    overflow: hidden;
+    border: 1.5px solid #111614;
+    position: relative;
+    background: #E5E8E6;
+  }
+  .photo-frame img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    filter: contrast(1.04) saturate(0.95);
+  }
+  .photo-caption {
+    position: absolute;
+    bottom: 14px;
+    left: 14px;
+    background: rgba(17, 22, 20, 0.86);
+    color: #F7F6F2;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11.5px;
+    padding: 6px 11px;
+    border-radius: 4px;
+    letter-spacing: 0.05em;
+  }
+  .side-col {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 18px;
+  }
+  .stat-card {
+    background: #0B3D2E;
+    color: #F7F6F2;
+    border-radius: 12px;
+    padding: 24px 22px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    flex: 1;
+  }
+  .stat-k {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px;
+    color: #C8F542;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+  .stat-big {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 56px;
+    font-weight: 700;
+    line-height: 1;
+    letter-spacing: -0.03em;
+    margin: 14px 0 10px;
+    color: #FFFFFF;
+  }
+  .stat-desc {
+    font-size: 16px;
+    line-height: 1.45;
+    color: rgba(247, 246, 242, 0.88);
+    font-weight: 500;
+  }
+  .takeaway-mini {
+    background: #FFFFFF;
+    border: 1.5px solid #111614;
+    border-radius: 12px;
+    padding: 20px 20px;
+  }
+  .takeaway-mini .lbl {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: #0B3D2E;
+  }
+  .takeaway-mini p {
+    margin-top: 8px;
+    font-size: 15.5px;
+    line-height: 1.45;
+    color: #1F2B27;
+    font-weight: 500;
+  }
+  .foot {
+    margin-top: 26px;
+    padding-top: 18px;
+    border-top: 1px solid rgba(17, 22, 20, 0.18);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .brand-txt { font-weight: 800; font-size: 15px; color: #0B3D2E; letter-spacing: -0.01em; }
+  .brand-sub { font-family: 'JetBrains Mono', monospace; font-size: 11.5px; color: #4E5F59; }
+</style></head>
+<body>
+<div class="canvas grain">
+  <div class="top-meta">
+    <span class="tag-lime">PHARM FUTURE // 03</span>
+    <span class="issue-idx">DRUG DELIVERY FRONTIERS &bull; ACU</span>
+  </div>
+
+  <h1 class="headline">Your next prescription <span class="ink">might come out of a 3D printer.</span></h1>
+
+  <div class="mid-grid">
+    <div class="photo-frame">
+      <img src="{{ media.tablets }}" alt="Clinical tablets">
+      <div class="photo-caption">FIG 01 &mdash; LAYER-BY-LAYER DOSAGE ENGINEERING</div>
+    </div>
+    <div class="side-col">
+      <div class="stat-card">
+        <div class="stat-k">WHY IT MATTERS</div>
+        <div class="stat-big">1 Pill</div>
+        <div class="stat-desc">Personalized multi-drug release profiles printed to match a single patient's exact dose.</div>
+      </div>
+      <div class="takeaway-mini">
+        <div class="lbl">FDA PRECEDENT</div>
+        <p>Spritam&reg; proved 3D-printed fast-melt tablets can dissolve in seconds—opening the door for hospital-side compounding.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="foot">
+    <div class="brand-mini">
+      <img class="emb" src="{{ media.logo_emblem }}" alt="">
+      <div>
+        <div class="brand-txt">ACU PharmaceutX Hub</div>
+        <div class="brand-sub">fb.com/acu.pharmaceutx.hub.2026</div>
+      </div>
+    </div>
+    <div class="inst-lockup">
+      <img class="uni-logo" src="{{ media.acu_uni_full }}" alt="Ahram Canadian University">
+      <span class="inst-div"></span>
+      <img class="fac-seal" src="{{ media.faculty_seal }}" alt="Faculty of Pharmacy ACU">
+    </div>
+  </div>
+</div>
+</body></html>

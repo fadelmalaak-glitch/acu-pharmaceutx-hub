@@ -36,6 +36,10 @@ PROCESSED_COMMENTS_PATH = OUTPUT_DIR / "processed_comments.json"
 BRAND_LOGO_PATH = BRAND_DIR / "logo_pharmaceutx_hub.png"
 BRAND_BANNER_PATH = BRAND_DIR / "banner_pharmaceutx_hub.png"
 BRAND_CONCEPT_LOGO_PATH = BRAND_DIR / "doc_embedded_asset.png"
+BRAND_ACU_UNI_FULL_PATH = BRAND_DIR / "acu_university_logo_full.png"
+BRAND_ACU_UNI_WHITE_PATH = BRAND_DIR / "acu_university_logo_white.png"
+BRAND_ACU_CREST_PATH = BRAND_DIR / "acu_university_crest.png"
+BRAND_FACULTY_SEAL_PATH = BRAND_DIR / "acu_faculty_pharmacy_seal.png"
 
 # Load local .env if present (never override explicit environment variables)
 load_dotenv(ROOT_DIR / ".env", override=False)
@@ -237,7 +241,7 @@ def parse_researchers_and_degrees(researchers_str: str, degrees_str: str) -> lis
                 prefix = "Prof."
                 role = "Professor of Pharmaceutics"
             elif "assistant lecturer" in deg_lower:
-                prefix = "Dr."
+                prefix = "Asst. Lect."
                 role = "Assistant Lecturer of Pharmaceutics"
             elif "lecturer" in deg_lower:
                 prefix = "Dr."

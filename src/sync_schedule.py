@@ -32,8 +32,56 @@ from config import (
 
 logger = get_logger("sync_schedule")
 
-# Explicit co-author & title corrections verified from OpenAlex/Crossref & user instructions
+# Explicit co-author & title corrections verified from OpenAlex/Crossref/PubMed & user instructions
+# Full 68-paper audit (2026-12-10): captures all 3-author and 2-author ACU Pharmaceutics collaborations
 JOINT_UPDATES: dict[str, dict[str, str]] = {
+    # --- 3-AUTHOR ACU PHARMACEUTICS DEPARTMENT PAPERS ---
+    "PHX-008": {
+        "Researchers": "Ghada Abdelsabour Moubarak; Alaa Hamed Salama; Shahinaze Amry Aly Fouad",
+        "Department_Authors_Count": "3",
+        "Joint_Paper": "Yes",
+    },
+    "PHX-009": {
+        "Researchers": "Alaa Hamed Salama; Shahinaze Amry Aly Fouad; Ghada Abdelsabour Moubarak",
+        "Department_Authors_Count": "3",
+        "Joint_Paper": "Yes",
+    },
+    "PHX-015": {
+        "Researchers": "Reem Ragaey Ibrahim; Samar Mamdouh Kamal Abouelatta; Mona Ahmed Elhabak",
+        "Department_Authors_Count": "3",
+        "Joint_Paper": "Yes",
+    },
+    "PHX-017": {
+        "Researchers": "Shaymaa Mohamed ElHady; Samar Mamdouh Kamal Abouelatta; Amal Saber Mohamed Abu El-Enin",
+        "Department_Authors_Count": "3",
+        "Joint_Paper": "Yes",
+    },
+    "PHX-023": {
+        "Researchers": "Hala Nehad Elshagea; Rana Refaat Makar; Alaa Hamed Salama",
+        "Department_Authors_Count": "3",
+        "Joint_Paper": "Yes",
+    },
+    "PHX-030": {
+        "Researchers": "Hala Nehad Elshagea; Rana Refaat Makar; Alaa Hamed Salama",
+        "Department_Authors_Count": "3",
+        "Joint_Paper": "Yes",
+    },
+    "PHX-035": {
+        "Researchers": "Reem Ragaey Ibrahim; Samar Mamdouh Kamal Abouelatta; Aya Mohamed Adel",
+        "Department_Authors_Count": "3",
+        "Joint_Paper": "Yes",
+    },
+    # --- 2-AUTHOR ACU PHARMACEUTICS DEPARTMENT PAPERS (NEWLY VERIFIED / CORRECTED) ---
+    "PHX-002": {
+        "Researchers": "Moustafa Said Ibrahim Ali; Mona Ahmed Elhabak",
+        "Department_Authors_Count": "2",
+        "Joint_Paper": "Yes",
+    },
+    "PHX-013": {
+        "Researchers": "Kholoud Mohy Eldeen Ali; Mona Ahmed Elhabak",
+        "Department_Authors_Count": "2",
+        "Joint_Paper": "Yes",
+    },
     "PHX-018": {
         "Researchers": "Amal Saber Mohamed Abu El-Enin; Shaimaa Hassan AbdElaziz",
         "Department_Authors_Count": "2",
@@ -51,6 +99,41 @@ JOINT_UPDATES: dict[str, dict[str, str]] = {
         "Department_Authors_Count": "2",
         "Joint_Paper": "Yes",
         "Title": "Exploiting itraconazole-loaded nanomixed micelles in coated capsules as efficient colon-targeted delivery system for improved antifungal and potential anticancer efficacy",
+    },
+    "PHX-036": {
+        "Researchers": "Moustafa Said Ibrahim Ali; Mona Ahmed Elhabak",
+        "Department_Authors_Count": "2",
+        "Joint_Paper": "Yes",
+    },
+    "PHX-037": {
+        "Researchers": "Mona Ahmed Elhabak; Reem Ragaey Ibrahim",
+        "Department_Authors_Count": "2",
+        "Joint_Paper": "Yes",
+    },
+    "PHX-039": {
+        "Researchers": "Ghada Abdelsabour Moubarak; Alaa Hamed Salama",
+        "Department_Authors_Count": "2",
+        "Joint_Paper": "Yes",
+    },
+    "PHX-041": {
+        "Researchers": "Mona Ahmed Elhabak; Samar Mamdouh Kamal Abouelatta",
+        "Department_Authors_Count": "2",
+        "Joint_Paper": "Yes",
+    },
+    "PHX-048": {
+        "Researchers": "Shahinaze Amry Aly Fouad; Fady A. Malaak",
+        "Department_Authors_Count": "2",
+        "Joint_Paper": "Yes",
+    },
+    "PHX-054": {
+        "Researchers": "Shahinaze Amry Aly Fouad; Fady A. Malaak",
+        "Department_Authors_Count": "2",
+        "Joint_Paper": "Yes",
+    },
+    "PHX-060": {
+        "Researchers": "Fady A. Malaak; Shahinaze Amry Aly Fouad",
+        "Department_Authors_Count": "2",
+        "Joint_Paper": "Yes",
     },
 }
 

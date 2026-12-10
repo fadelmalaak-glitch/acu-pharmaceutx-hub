@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><style>
+
+  {{ font_css | safe }}
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body {
+    width: 1080px;
+    height: 1080px;
+    overflow: hidden;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: geometricPrecision;
+  }
+  .canvas {
+    width: 1080px;
+    height: 1080px;
+    position: relative;
+    overflow: hidden;
+  }
+  .grain::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    opacity: 0.032;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    z-index: 50;
+  }
+  .brand-mini {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .brand-mini img.emb {
+    width: 34px;
+    height: 34px;
+    object-fit: contain;
+    mix-blend-mode: multiply;
+  }
+  .brand-mini-dark img.emb {
+    width: 34px;
+    height: 34px;
+    object-fit: contain;
+    mix-blend-mode: normal !important;
+    background: #F6F3EC;
+    border-radius: 7px;
+    padding: 3px;
+  }
+  .crest-mini {
+    height: 36px;
+    width: auto;
+    object-fit: contain;
+    display: block;
+    mix-blend-mode: normal !important;
+  }
+  .inst-lockup {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    flex-shrink: 0;
+  }
+  .inst-lockup img.uni-logo {
+    height: 36px;
+    width: auto;
+    object-fit: contain;
+    display: block;
+    mix-blend-mode: normal !important;
+  }
+  .inst-lockup img.fac-seal {
+    width: 40px;
+    height: 40px;
+    object-fit: contain;
+    display: block;
+    mix-blend-mode: normal !important;
+  }
+  .inst-div {
+    width: 1px;
+    height: 28px;
+    background: rgba(11, 61, 46, 0.24);
+    flex-shrink: 0;
+  }
+  .inst-lockup.dark .inst-div {
+    background: rgba(246, 243, 236, 0.3);
+  }
+
+  .canvas {
+    background: #F4F0E8;
+    color: #1A221F;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    display: grid;
+    grid-template-columns: 74px 1fr;
+  }
+  .spine {
+    background: #0B3D2E;
+    color: #F4F0E8;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-between;
+    padding: 34px 0;
+    border-right: 3px solid #C59B43;
+  }
+  .spine-text {
+    writing-mode: vertical-rl;
+    transform: rotate(180deg);
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.22em;
+    color: #DFC077;
+    text-transform: uppercase;
+  }
+  .main {
+    padding: 42px 46px 34px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+  .top-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-bottom: 18px;
+    border-bottom: 1px solid rgba(11, 61, 46, 0.2);
+  }
+  .kicker {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12.5px;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    color: #0B3D2E;
+    text-transform: uppercase;
+  }
+  .serif-hero {
+    margin-top: 24px;
+    font-family: 'Instrument Serif', serif;
+    font-size: 74px;
+    line-height: 0.98;
+    font-weight: 400;
+    color: #151C19;
+    letter-spacing: -0.015em;
+  }
+  .serif-hero em { color: #0B3D2E; font-style: italic; }
+  .photo-banner {
+    margin-top: 26px;
+    height: 360px;
+    border-radius: 10px;
+    overflow: hidden;
+    position: relative;
+  }
+  .photo-banner img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center 22%;
+    display: block;
+  }
+  .photo-tag {
+    position: absolute;
+    top: 16px;
+    right: 16px;
+    background: #F4F0E8;
+    color: #0B3D2E;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px;
+    font-weight: 700;
+    padding: 6px 12px;
+    border-radius: 4px;
+    border: 1px solid #C59B43;
+  }
+  .authors-row {
+    margin-top: 22px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+  }
+  .au-box {
+    background: #FFFFFF;
+    border-top: 3px solid #C59B43;
+    padding: 15px 18px;
+    border-radius: 0 0 8px 8px;
+  }
+  .au-box .r { font-family: 'JetBrains Mono', monospace; font-size: 10.5px; color: #8F6B20; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; }
+  .au-box .n { font-size: 18px; font-weight: 800; color: #0B3D2E; margin-top: 4px; }
+  .foot {
+    margin-top: 18px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 13.5px;
+    color: #4E5F59;
+    font-weight: 600;
+  }
+</style></head>
+<body>
+<div class="canvas grain">
+  <aside class="spine">
+    <img class="crest-mini" src="{{ media.acu_crest }}" alt="ACU">
+    <div class="spine-text">JOINT DEPARTMENTAL FEATURE &bull; PHX-001</div>
+    <div style="font-family:'JetBrains Mono',monospace;font-size:12px;color:#DFC077;font-weight:700;">01</div>
+  </aside>
+  <main class="main">
+    <div class="top-row">
+      <span class="kicker">PAPER SPOTLIGHT &bull; INT. J. PHARMACEUTICS</span>
+      <span class="kicker" style="color:#8F6B20;">Q1 &middot; IF 6.0 &middot; 2026</span>
+    </div>
+
+    <h1 class="serif-hero">Can AI design <em>plastic-free</em>, biodegradable nanomedicines?</h1>
+
+    <div class="photo-banner">
+      <img src="{{ media.students }}" alt="ACU Pharmaceutics students and lab">
+      <div class="photo-tag">JOINT ACU PUBLICATION</div>
+    </div>
+
+    <div class="authors-row">
+      <div class="au-box">
+        <div class="r">Assistant Professor / Lecturer</div>
+        <div class="n">Dr. Fady A. Malaak</div>
+      </div>
+      <div class="au-box">
+        <div class="r">Associate Professor</div>
+        <div class="n">Assoc. Prof. Nabil A. Shoman</div>
+      </div>
+    </div>
+
+    <div class="foot">
+      <div class="brand-mini">
+        <img class="emb" src="{{ media.logo_emblem }}" alt="">
+        <div>
+          <div style="color:#0B3D2E;font-weight:800;font-size:15px;">ACU PharmaceutX Hub</div>
+          <div style="font-family:'JetBrains Mono',monospace;font-size:11px;color:#4E5F59;">fb.com/acu.pharmaceutx.hub.2026</div>
+        </div>
+      </div>
+      <div class="inst-lockup">
+        <img class="uni-logo" src="{{ media.acu_uni_full }}" alt="Ahram Canadian University">
+        <span class="inst-div"></span>
+        <img class="fac-seal" src="{{ media.faculty_seal }}" alt="Faculty of Pharmacy ACU">
+      </div>
+    </div>
+  </main>
+</div>
+</body></html>

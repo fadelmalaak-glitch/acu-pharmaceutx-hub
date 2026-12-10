@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><style>
+
+  {{ font_css | safe }}
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body {
+    width: 1080px;
+    height: 1080px;
+    overflow: hidden;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: geometricPrecision;
+  }
+  .canvas {
+    width: 1080px;
+    height: 1080px;
+    position: relative;
+    overflow: hidden;
+  }
+  .grain::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    opacity: 0.032;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    z-index: 50;
+  }
+  .brand-mini {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .brand-mini img.emb {
+    width: 34px;
+    height: 34px;
+    object-fit: contain;
+    mix-blend-mode: multiply;
+  }
+  .brand-mini-dark img.emb {
+    width: 34px;
+    height: 34px;
+    object-fit: contain;
+    mix-blend-mode: normal !important;
+    background: #F6F3EC;
+    border-radius: 7px;
+    padding: 3px;
+  }
+  .crest-mini {
+    height: 36px;
+    width: auto;
+    object-fit: contain;
+    display: block;
+    mix-blend-mode: normal !important;
+  }
+  .inst-lockup {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    flex-shrink: 0;
+  }
+  .inst-lockup img.uni-logo {
+    height: 36px;
+    width: auto;
+    object-fit: contain;
+    display: block;
+    mix-blend-mode: normal !important;
+  }
+  .inst-lockup img.fac-seal {
+    width: 40px;
+    height: 40px;
+    object-fit: contain;
+    display: block;
+    mix-blend-mode: normal !important;
+  }
+  .inst-div {
+    width: 1px;
+    height: 28px;
+    background: rgba(11, 61, 46, 0.24);
+    flex-shrink: 0;
+  }
+  .inst-lockup.dark .inst-div {
+    background: rgba(246, 243, 236, 0.3);
+  }
+
+  .canvas {
+    background: #FFFFFF;
+    color: #111614;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    padding: 44px 50px 34px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+  .top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .tag {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12.5px;
+    font-weight: 700;
+    color: #0B3D2E;
+    background: #E7F3EC;
+    padding: 7px 14px;
+    border-radius: 6px;
+    letter-spacing: 0.08em;
+  }
+  .headline {
+    margin-top: 22px;
+    font-family: 'Bricolage Grotesque', sans-serif;
+    font-size: 56px;
+    font-weight: 800;
+    line-height: 1.04;
+    letter-spacing: -0.03em;
+    color: #111614;
+  }
+  .headline span { color: #0B3D2E; }
+  .timeline {
+    margin-top: 28px;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    position: relative;
+    padding-left: 26px;
+    border-left: 3px solid #0B3D2E;
+    margin-left: 18px;
+    gap: 16px;
+  }
+  .step {
+    position: relative;
+    background: #F7F8F7;
+    border: 1px solid #DDE4E0;
+    border-radius: 12px;
+    padding: 18px 22px;
+    display: flex;
+    align-items: center;
+    gap: 20px;
+  }
+  .step::before {
+    content: "";
+    position: absolute;
+    left: -35px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    background: #C59B43;
+    border: 3px solid #0B3D2E;
+  }
+  .step-num {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 32px;
+    font-weight: 700;
+    color: #0B3D2E;
+    min-width: 54px;
+  }
+  .step-t { font-size: 20px; font-weight: 800; color: #111614; }
+  .step-d { font-size: 15px; color: #4A5C56; margin-top: 3px; font-weight: 500; }
+  .pro-tip {
+    margin-top: 22px;
+    background: #F6EFE0;
+    border: 1.5px solid #C59B43;
+    border-radius: 10px;
+    padding: 15px 22px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+  }
+  .pro-tip .k { font-family: 'JetBrains Mono', monospace; font-size: 12px; font-weight: 700; color: #8A6216; white-space: nowrap; }
+  .pro-tip .v { font-size: 15.5px; font-weight: 700; color: #1A221F; }
+  .foot {
+    margin-top: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+</style></head>
+<body>
+<div class="canvas">
+  <div class="top">
+    <span class="tag">RESEARCH SKILLS // PLAYBOOK 06</span>
+    <span style="font-family:'JetBrains Mono',monospace;font-size:12px;font-weight:700;color:#8A6216;">SAVE THIS GUIDE</span>
+  </div>
+
+  <h1 class="headline">Read any scientific paper in <span>10 minutes flat.</span></h1>
+
+  <div class="timeline">
+    <div class="step">
+      <div class="step-num">01</div>
+      <div>
+        <div class="step-t">Read Title, Abstract &amp; Figures First (2 min)</div>
+        <div class="step-d">Skip the intro wall of text—figures reveal the actual evidence immediately.</div>
+      </div>
+    </div>
+    <div class="step">
+      <div class="step-num">02</div>
+      <div>
+        <div class="step-t">Spot the Formulation Question (2 min)</div>
+        <div class="step-d">Jump to the last paragraph of the Introduction to see what gap they solved.</div>
+      </div>
+    </div>
+    <div class="step">
+      <div class="step-num">03</div>
+      <div>
+        <div class="step-t">Audit Methods &amp; Controls (3 min)</div>
+        <div class="step-d">Check sample size, in vitro vs. in vivo model, and whether a proper control existed.</div>
+      </div>
+    </div>
+    <div class="step">
+      <div class="step-num">04</div>
+      <div>
+        <div class="step-t">Read Limitations &amp; Conclusion Last (3 min)</div>
+        <div class="step-d">Separate real statistical wins from cautious future-work speculation.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="pro-tip">
+    <span class="k">PRO TIP //</span>
+    <span class="v">Never read a research paper from page 1 to page 12 like a novel.</span>
+  </div>
+
+  <div class="foot">
+    <div class="brand-mini">
+      <img class="emb" src="{{ media.logo_emblem }}" alt="">
+      <div>
+        <div style="font-weight:800;font-size:15px;color:#0B3D2E;">ACU PharmaceutX Hub</div>
+        <div style="font-family:'JetBrains Mono',monospace;font-size:11px;color:#4E5F59;">fb.com/acu.pharmaceutx.hub.2026</div>
+      </div>
+    </div>
+    <div class="inst-lockup">
+      <img class="uni-logo" src="{{ media.acu_uni_full }}" alt="Ahram Canadian University">
+      <span class="inst-div"></span>
+      <img class="fac-seal" src="{{ media.faculty_seal }}" alt="Faculty of Pharmacy ACU">
+    </div>
+  </div>
+</div>
+</body></html>

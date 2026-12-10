@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><style>
+
+  {{ font_css | safe }}
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body {
+    width: 1080px;
+    height: 1080px;
+    overflow: hidden;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: geometricPrecision;
+  }
+  .canvas {
+    width: 1080px;
+    height: 1080px;
+    position: relative;
+    overflow: hidden;
+  }
+  .grain::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    opacity: 0.032;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    z-index: 50;
+  }
+  .brand-mini {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .brand-mini img.emb {
+    width: 34px;
+    height: 34px;
+    object-fit: contain;
+    mix-blend-mode: multiply;
+  }
+  .brand-mini-dark img.emb {
+    width: 34px;
+    height: 34px;
+    object-fit: contain;
+    mix-blend-mode: normal !important;
+    background: #F6F3EC;
+    border-radius: 7px;
+    padding: 3px;
+  }
+  .crest-mini {
+    height: 36px;
+    width: auto;
+    object-fit: contain;
+    display: block;
+    mix-blend-mode: normal !important;
+  }
+  .inst-lockup {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    flex-shrink: 0;
+  }
+  .inst-lockup img.uni-logo {
+    height: 36px;
+    width: auto;
+    object-fit: contain;
+    display: block;
+    mix-blend-mode: normal !important;
+  }
+  .inst-lockup img.fac-seal {
+    width: 40px;
+    height: 40px;
+    object-fit: contain;
+    display: block;
+    mix-blend-mode: normal !important;
+  }
+  .inst-div {
+    width: 1px;
+    height: 28px;
+    background: rgba(11, 61, 46, 0.24);
+    flex-shrink: 0;
+  }
+  .inst-lockup.dark .inst-div {
+    background: rgba(246, 243, 236, 0.3);
+  }
+
+  .canvas {
+    background-color: #F2F5F4;
+    background-image:
+      linear-gradient(to right, rgba(11, 61, 46, 0.07) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(11, 61, 46, 0.07) 1px, transparent 1px);
+    background-size: 36px 36px;
+    color: #111614;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    padding: 42px 46px 34px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+  .banner {
+    background: #0B3D2E;
+    color: #FFFFFF;
+    border-radius: 14px;
+    padding: 28px 32px;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 20px;
+  }
+  .banner .k {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px;
+    color: #C8F542;
+    letter-spacing: 0.14em;
+    font-weight: 700;
+  }
+  .banner h1 {
+    margin-top: 8px;
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 48px;
+    font-weight: 700;
+    line-height: 1.05;
+    letter-spacing: -0.03em;
+  }
+  .grid4 {
+    margin-top: 24px;
+    flex: 1;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 18px;
+  }
+  .path-card {
+    background: #FFFFFF;
+    border: 1.5px solid #0B3D2E;
+    border-radius: 14px;
+    padding: 24px 24px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+  .path-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .idx {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 14px;
+    font-weight: 700;
+    background: #2454FF;
+    color: #FFFFFF;
+    padding: 4px 10px;
+    border-radius: 5px;
+  }
+  .path-card h2 {
+    margin-top: 14px;
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 25px;
+    font-weight: 700;
+    color: #0B3D2E;
+  }
+  .path-card p {
+    margin-top: 8px;
+    font-size: 15px;
+    line-height: 1.45;
+    color: #465752;
+    font-weight: 500;
+  }
+  .skill-chip {
+    margin-top: 14px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11.5px;
+    font-weight: 700;
+    color: #0B3D2E;
+    background: #E7F3EC;
+    padding: 6px 10px;
+    border-radius: 5px;
+    display: inline-block;
+    align-self: flex-start;
+  }
+  .foot {
+    margin-top: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+</style></head>
+<body>
+<div class="canvas">
+  <div class="banner">
+    <div>
+      <div class="k">CAREER BLUEPRINT // PHARMACEUTICS</div>
+      <h1>4 Real Career Tracks Beyond Retail Pharmacy</h1>
+    </div>
+  </div>
+
+  <div class="grid4">
+    <div class="path-card">
+      <div>
+        <div class="path-top"><span class="idx">01</span><span style="font-family:'JetBrains Mono',monospace;font-size:11px;color:#4E5F59;">INDUSTRY</span></div>
+        <h2>Formulation R&amp;D Scientist</h2>
+        <p>Design tablets, injectables, biosimilars &amp; nanocarriers from lab bench to pilot scale.</p>
+      </div>
+      <span class="skill-chip">KEY SKILL: DoE &amp; Excipients</span>
+    </div>
+
+    <div class="path-card">
+      <div>
+        <div class="path-top"><span class="idx" style="background:#0B3D2E;">02</span><span style="font-family:'JetBrains Mono',monospace;font-size:11px;color:#4E5F59;">COMPLIANCE</span></div>
+        <h2>Regulatory &amp; CMC Affairs</h2>
+        <p>Prepare CTD dossiers, bioequivalence files &amp; stability data for EDA, EMA &amp; FDA approvals.</p>
+      </div>
+      <span class="skill-chip">KEY SKILL: ICH Guidelines</span>
+    </div>
+
+    <div class="path-card">
+      <div>
+        <div class="path-top"><span class="idx" style="background:#C59B43;color:#111614;">03</span><span style="font-family:'JetBrains Mono',monospace;font-size:11px;color:#4E5F59;">QUALITY</span></div>
+        <h2>QC / Analytical &amp; Validation</h2>
+        <p>Master HPLC, dissolution testing, and process validation inside GMP pharma plants.</p>
+      </div>
+      <span class="skill-chip">KEY SKILL: HPLC &amp; GMP</span>
+    </div>
+
+    <div class="path-card">
+      <div>
+        <div class="path-top"><span class="idx" style="background:#E8563A;">04</span><span style="font-family:'JetBrains Mono',monospace;font-size:11px;color:#4E5F59;">RESEARCH</span></div>
+        <h2>MSc / PhD &amp; Academic Labs</h2>
+        <p>Lead funded drug-delivery studies, publish in Q1 journals &amp; teach next-gen pharmacists.</p>
+      </div>
+      <span class="skill-chip">KEY SKILL: Scientific Writing</span>
+    </div>
+  </div>
+
+  <div class="foot">
+    <div class="brand-mini">
+      <img class="emb" src="{{ media.logo_emblem }}" alt="">
+      <div>
+        <div style="font-weight:800;font-size:15px;color:#0B3D2E;">ACU PharmaceutX Hub &bull; Career Series</div>
+        <div style="font-family:'JetBrains Mono',monospace;font-size:11px;color:#4E5F59;">fb.com/acu.pharmaceutx.hub.2026</div>
+      </div>
+    </div>
+    <div class="inst-lockup">
+      <img class="uni-logo" src="{{ media.acu_uni_full }}" alt="Ahram Canadian University">
+      <span class="inst-div"></span>
+      <img class="fac-seal" src="{{ media.faculty_seal }}" alt="Faculty of Pharmacy ACU">
+    </div>
+  </div>
+</div>
+</body></html>

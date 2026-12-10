@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><style>
+
+  {{ font_css | safe }}
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body {
+    width: 1080px;
+    height: 1080px;
+    overflow: hidden;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: geometricPrecision;
+  }
+  .canvas {
+    width: 1080px;
+    height: 1080px;
+    position: relative;
+    overflow: hidden;
+  }
+  .grain::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    opacity: 0.032;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    z-index: 50;
+  }
+  .brand-mini {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .brand-mini img.emb {
+    width: 34px;
+    height: 34px;
+    object-fit: contain;
+    mix-blend-mode: multiply;
+  }
+  .brand-mini-dark img.emb {
+    width: 34px;
+    height: 34px;
+    object-fit: contain;
+    mix-blend-mode: normal !important;
+    background: #F6F3EC;
+    border-radius: 7px;
+    padding: 3px;
+  }
+  .crest-mini {
+    height: 36px;
+    width: auto;
+    object-fit: contain;
+    display: block;
+    mix-blend-mode: normal !important;
+  }
+  .inst-lockup {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    flex-shrink: 0;
+  }
+  .inst-lockup img.uni-logo {
+    height: 36px;
+    width: auto;
+    object-fit: contain;
+    display: block;
+    mix-blend-mode: normal !important;
+  }
+  .inst-lockup img.fac-seal {
+    width: 40px;
+    height: 40px;
+    object-fit: contain;
+    display: block;
+    mix-blend-mode: normal !important;
+  }
+  .inst-div {
+    width: 1px;
+    height: 28px;
+    background: rgba(11, 61, 46, 0.24);
+    flex-shrink: 0;
+  }
+  .inst-lockup.dark .inst-div {
+    background: rgba(246, 243, 236, 0.3);
+  }
+
+  .canvas {
+    background: #F3F6F4;
+    color: #111614;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    padding: 40px 44px 32px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+  .top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .pill {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12.5px;
+    font-weight: 700;
+    background: #2454FF;
+    color: #FFFFFF;
+    padding: 7px 14px;
+    border-radius: 6px;
+    letter-spacing: 0.08em;
+  }
+  .h1 {
+    margin-top: 20px;
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 54px;
+    font-weight: 700;
+    line-height: 1.04;
+    letter-spacing: -0.03em;
+    color: #0B3D2E;
+  }
+  .h1 span { color: #111614; }
+  .bento {
+    margin-top: 24px;
+    flex: 1;
+    display: grid;
+    grid-template-columns: 1.35fr 0.65fr;
+    grid-template-rows: 1.25fr 0.75fr;
+    gap: 18px;
+  }
+  .tile {
+    background: #FFFFFF;
+    border-radius: 16px;
+    border: 1.5px solid #D7E0DC;
+    padding: 24px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+  .tile.dark {
+    background: #0B3D2E;
+    color: #FFFFFF;
+    border-color: #0B3D2E;
+  }
+  .tile.span2 {
+    grid-column: 1 / -1;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+    padding: 18px;
+  }
+  .tile-k {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11.5px;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    color: #4E5F59;
+    text-transform: uppercase;
+  }
+  .zone {
+    border-radius: 12px;
+    padding: 18px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+  .zone.good { background: #E3F6EC; border: 1.5px solid #0B3D2E; }
+  .zone.mid { background: #FFF6DC; border: 1.5px solid #C59B43; }
+  .zone.bad { background: #FDECE9; border: 1.5px solid #E8563A; }
+  .zone .num { font-family: 'Space Grotesk', sans-serif; font-size: 32px; font-weight: 700; }
+  .zone .lbl { font-size: 14.5px; font-weight: 700; margin-top: 4px; }
+  .zone .sub { font-size: 13px; color: #3D4E48; margin-top: 4px; line-height: 1.35; }
+  .foot {
+    margin-top: 18px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+</style></head>
+<body>
+<div class="canvas">
+  <div class="top">
+    <span class="pill">FORMULATION 101 // PDI EXPLAINED</span>
+    <span style="font-family:'JetBrains Mono',monospace;font-size:12.5px;color:#4E5F59;font-weight:700;">NANOTECH SERIES &bull; 05</span>
+  </div>
+
+  <h1 class="h1">What is PDI&mdash;<span>and why does your lab report care?</span></h1>
+
+  <div class="bento">
+    <div class="tile">
+      <div class="tile-k">PARTICLE SIZE DISTRIBUTION CURVE</div>
+      <svg width="100%" height="230" viewBox="0 0 560 220">
+        <line x1="35" y1="185" x2="535" y2="185" stroke="#111614" stroke-width="2"/>
+        <line x1="35" y1="20" x2="35" y2="185" stroke="#111614" stroke-width="2"/>
+        <!-- Narrow monodisperse peak -->
+        <path d="M 70 185 Q 150 182 175 40 Q 200 182 280 185" fill="rgba(11,61,46,0.16)" stroke="#0B3D2E" stroke-width="4"/>
+        <!-- Broad polydisperse curve -->
+        <path d="M 180 185 Q 320 95 390 120 Q 450 140 520 185" fill="rgba(232,86,58,0.14)" stroke="#E8563A" stroke-width="3.5" stroke-dasharray="8 6"/>
+        <text x="175" y="28" text-anchor="middle" font-family="JetBrains Mono" font-size="13" font-weight="700" fill="#0B3D2E">PDI &lt; 0.2 (Uniform)</text>
+        <text x="395" y="96" text-anchor="middle" font-family="JetBrains Mono" font-size="13" font-weight="700" fill="#E8563A">PDI &gt; 0.5 (Broad / Unstable)</text>
+        <text x="285" y="210" text-anchor="middle" font-family="JetBrains Mono" font-size="12" fill="#4E5F59">PARTICLE DIAMETER (nm) &rarr;</text>
+      </svg>
+    </div>
+
+    <div class="tile dark">
+      <div class="tile-k" style="color:#C8F542;">PLAIN ENGLISH</div>
+      <div style="font-family:'Bricolage Grotesque',sans-serif;font-size:28px;font-weight:700;line-height:1.18;">Polydispersity Index measures how evenly sized your nanoparticles are.</div>
+      <div style="font-size:14.5px;color:rgba(255,255,255,0.8);line-height:1.45;">Uniform particles mean predictable drug release, better stability, and reproducible results.</div>
+    </div>
+
+    <div class="tile span2">
+      <div class="zone good">
+        <div class="num" style="color:#0B3D2E;">&lt; 0.20</div>
+        <div class="lbl" style="color:#0B3D2E;">Monodisperse (Gold Standard)</div>
+        <div class="sub">Tight, uniform nanocarrier population ideal for targeted delivery.</div>
+      </div>
+      <div class="zone mid">
+        <div class="num" style="color:#8F681A;">0.20&ndash;0.40</div>
+        <div class="lbl" style="color:#8F681A;">Moderately Polydisperse</div>
+        <div class="sub">Often acceptable for polymeric &amp; lipid vesicles; check stability.</div>
+      </div>
+      <div class="zone bad">
+        <div class="num" style="color:#C23B22;">&gt; 0.50</div>
+        <div class="lbl" style="color:#C23B22;">Broad / Aggregating</div>
+        <div class="sub">Re-optimize sonication time, surfactant ratio, or preparation method.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="foot">
+    <div class="brand-mini">
+      <img class="emb" src="{{ media.logo_emblem }}" alt="">
+      <div>
+        <div style="font-weight:800;font-size:15px;color:#0B3D2E;">ACU PharmaceutX Hub</div>
+        <div style="font-family:'JetBrains Mono',monospace;font-size:11px;color:#4E5F59;">fb.com/acu.pharmaceutx.hub.2026</div>
+      </div>
+    </div>
+    <div class="inst-lockup">
+      <img class="uni-logo" src="{{ media.acu_uni_full }}" alt="Ahram Canadian University">
+      <span class="inst-div"></span>
+      <img class="fac-seal" src="{{ media.faculty_seal }}" alt="Faculty of Pharmacy ACU">
+    </div>
+  </div>
+</div>
+</body></html>

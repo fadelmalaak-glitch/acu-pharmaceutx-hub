@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><style>
+
+  {{ font_css | safe }}
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body {
+    width: 1080px;
+    height: 1080px;
+    overflow: hidden;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: geometricPrecision;
+  }
+  .canvas {
+    width: 1080px;
+    height: 1080px;
+    position: relative;
+    overflow: hidden;
+  }
+  .grain::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    opacity: 0.032;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    z-index: 50;
+  }
+  .brand-mini {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .brand-mini img.emb {
+    width: 34px;
+    height: 34px;
+    object-fit: contain;
+    mix-blend-mode: multiply;
+  }
+  .brand-mini-dark img.emb {
+    width: 34px;
+    height: 34px;
+    object-fit: contain;
+    mix-blend-mode: normal !important;
+    background: #F6F3EC;
+    border-radius: 7px;
+    padding: 3px;
+  }
+  .crest-mini {
+    height: 36px;
+    width: auto;
+    object-fit: contain;
+    display: block;
+    mix-blend-mode: normal !important;
+  }
+  .inst-lockup {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    flex-shrink: 0;
+  }
+  .inst-lockup img.uni-logo {
+    height: 36px;
+    width: auto;
+    object-fit: contain;
+    display: block;
+    mix-blend-mode: normal !important;
+  }
+  .inst-lockup img.fac-seal {
+    width: 40px;
+    height: 40px;
+    object-fit: contain;
+    display: block;
+    mix-blend-mode: normal !important;
+  }
+  .inst-div {
+    width: 1px;
+    height: 28px;
+    background: rgba(11, 61, 46, 0.24);
+    flex-shrink: 0;
+  }
+  .inst-lockup.dark .inst-div {
+    background: rgba(246, 243, 236, 0.3);
+  }
+
+  .canvas {
+    background: #FFFFFF;
+    color: #111614;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    padding: 44px 48px 36px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+  .header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-bottom: 18px;
+    border-bottom: 2px solid #0B3D2E;
+  }
+  .label-mono {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    color: #0B3D2E;
+    text-transform: uppercase;
+  }
+  .metric-hero {
+    margin-top: 26px;
+    display: flex;
+    align-items: baseline;
+    gap: 22px;
+  }
+  .metric-num {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 112px;
+    font-weight: 700;
+    line-height: 0.9;
+    letter-spacing: -0.05em;
+    color: #0B3D2E;
+  }
+  .metric-side {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 36px;
+    font-weight: 700;
+    line-height: 1.1;
+    letter-spacing: -0.025em;
+    color: #111614;
+  }
+  .strip-photo {
+    margin-top: 24px;
+    height: 225px;
+    border-radius: 6px;
+    overflow: hidden;
+    border: 1px solid #D4DDD9;
+  }
+  .strip-photo img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center 62%;
+  }
+  .spec-table {
+    margin-top: 24px;
+    border-top: 2px solid #111614;
+    border-bottom: 2px solid #111614;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+  }
+  .spec-cell {
+    padding: 16px 18px;
+    border-bottom: 1px solid #DCE3DF;
+  }
+  .spec-cell:nth-child(odd) { border-right: 1px solid #DCE3DF; }
+  .spec-cell:nth-last-child(-n+2) { border-bottom: none; }
+  .spec-cell .k {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    font-weight: 700;
+    color: #4E5F59;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+  }
+  .spec-cell .v {
+    margin-top: 5px;
+    font-size: 17px;
+    font-weight: 700;
+    color: #111614;
+    line-height: 1.28;
+  }
+  .foot {
+    margin-top: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+</style></head>
+<body>
+<div class="canvas">
+  <div class="header">
+    <span class="label-mono">CLINICAL SPEC SHEET // PHX-018</span>
+    <span class="label-mono">JOINT ACU STUDY &bull; 2025</span>
+  </div>
+
+  <div class="metric-hero">
+    <div class="metric-num">6.7&times;</div>
+    <div class="metric-side">Higher bioavailability via nebulized etoposide proniosomes.</div>
+  </div>
+
+  <div class="strip-photo">
+    <img src="{{ media.tablets }}" alt="Minimalist pharmaceutical formulation">
+  </div>
+
+  <div class="spec-table">
+    <div class="spec-cell">
+      <div class="k">THERAPEUTIC FOCUS</div>
+      <div class="v">Small Cell Lung Cancer (Preclinical A-549 &amp; In Vivo)</div>
+    </div>
+    <div class="spec-cell">
+      <div class="k">DELIVERY PLATFORM</div>
+      <div class="v">Nebulized Proniosomes (Box-Behnken Optimized)</div>
+    </div>
+    <div class="spec-cell">
+      <div class="k">ACU FACULTY AUTHORS</div>
+      <div class="v">Prof. Amal Saber &amp; Asst. Lect. Shaimaa Hassan AbdElaziz</div>
+    </div>
+    <div class="spec-cell">
+      <div class="k">PUBLISHED IN</div>
+      <div class="v">Journal of Pharmaceutical Sciences (Q2, IF 3.97)</div>
+    </div>
+  </div>
+
+  <div class="foot">
+    <div class="brand-mini">
+      <img class="emb" src="{{ media.logo_emblem }}" alt="">
+      <div>
+        <div style="font-weight:800;font-size:15px;color:#0B3D2E;">ACU PharmaceutX Hub</div>
+        <div style="font-family:'JetBrains Mono',monospace;font-size:11px;color:#4E5F59;">doi.org/10.1016/j.xphs.2025.103853</div>
+      </div>
+    </div>
+    <div class="inst-lockup">
+      <img class="uni-logo" src="{{ media.acu_uni_full }}" alt="Ahram Canadian University">
+      <span class="inst-div"></span>
+      <img class="fac-seal" src="{{ media.faculty_seal }}" alt="Faculty of Pharmacy ACU">
+    </div>
+  </div>
+</div>
+</body></html>

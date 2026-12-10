@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><style>
+
+  {{ font_css | safe }}
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body {
+    width: 1080px;
+    height: 1080px;
+    overflow: hidden;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: geometricPrecision;
+  }
+  .canvas {
+    width: 1080px;
+    height: 1080px;
+    position: relative;
+    overflow: hidden;
+  }
+  .grain::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    opacity: 0.032;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    z-index: 50;
+  }
+  .brand-mini {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .brand-mini img.emb {
+    width: 34px;
+    height: 34px;
+    object-fit: contain;
+    mix-blend-mode: multiply;
+  }
+  .brand-mini-dark img.emb {
+    width: 34px;
+    height: 34px;
+    object-fit: contain;
+    mix-blend-mode: normal !important;
+    background: #F6F3EC;
+    border-radius: 7px;
+    padding: 3px;
+  }
+  .crest-mini {
+    height: 36px;
+    width: auto;
+    object-fit: contain;
+    display: block;
+    mix-blend-mode: normal !important;
+  }
+  .inst-lockup {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    flex-shrink: 0;
+  }
+  .inst-lockup img.uni-logo {
+    height: 36px;
+    width: auto;
+    object-fit: contain;
+    display: block;
+    mix-blend-mode: normal !important;
+  }
+  .inst-lockup img.fac-seal {
+    width: 40px;
+    height: 40px;
+    object-fit: contain;
+    display: block;
+    mix-blend-mode: normal !important;
+  }
+  .inst-div {
+    width: 1px;
+    height: 28px;
+    background: rgba(11, 61, 46, 0.24);
+    flex-shrink: 0;
+  }
+  .inst-lockup.dark .inst-div {
+    background: rgba(246, 243, 236, 0.3);
+  }
+
+  .canvas {
+    background: #0B3D2E;
+    color: #FFFFFF;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    padding: 44px 48px 36px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+  .top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .q-tag {
+    background: #C8F542;
+    color: #0B3D2E;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 13.5px;
+    font-weight: 700;
+    padding: 8px 16px;
+    border-radius: 999px;
+    letter-spacing: 0.08em;
+  }
+  .counter {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 13px;
+    color: rgba(255, 255, 255, 0.72);
+    font-weight: 700;
+  }
+  .prompt {
+    margin-top: 26px;
+    font-family: 'Bricolage Grotesque', sans-serif;
+    font-size: 56px;
+    font-weight: 800;
+    line-height: 1.06;
+    letter-spacing: -0.03em;
+    color: #FFFFFF;
+  }
+  .prompt span { color: #C8F542; }
+  .context {
+    margin-top: 14px;
+    font-size: 19px;
+    color: rgba(255, 255, 255, 0.8);
+    font-weight: 500;
+  }
+  .options {
+    margin-top: 28px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 18px;
+    flex: 1;
+  }
+  .opt {
+    background: #FFFFFF;
+    color: #111614;
+    border-radius: 16px;
+    padding: 26px 26px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 16px;
+    border: 2px solid transparent;
+  }
+  .opt-letter {
+    width: 48px;
+    height: 48px;
+    border-radius: 10px;
+    background: #0B3D2E;
+    color: #C8F542;
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 24px;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .opt-title {
+    font-family: 'Bricolage Grotesque', sans-serif;
+    font-size: 29px;
+    font-weight: 800;
+    color: #0B3D2E;
+    line-height: 1.14;
+  }
+  .opt-sub {
+    margin-top: 6px;
+    font-size: 16.5px;
+    color: #42544E;
+    font-weight: 500;
+    line-height: 1.4;
+  }
+  .cta-bar {
+    margin-top: 24px;
+    background: #07261D;
+    border: 1.5px solid #C8F542;
+    border-radius: 12px;
+    padding: 16px 24px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .cta-txt {
+    font-family: 'Bricolage Grotesque', sans-serif;
+    font-size: 21px;
+    font-weight: 700;
+    color: #C8F542;
+  }
+  .foot {
+    margin-top: 18px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+</style></head>
+<body>
+<div class="canvas grain">
+  <div class="top">
+    <span class="q-tag">FORMULATION CHALLENGE // #12</span>
+    <span class="counter">STUDENT CORNER &bull; ACU</span>
+  </div>
+
+  <div>
+    <h1 class="prompt">Your BCS Class II drug <span>won't dissolve</span> in water. What's your move?</h1>
+    <div class="context">Pick the strategy that does NOT actually help boost dissolution rate:</div>
+  </div>
+
+  <div class="options">
+    <div class="opt">
+      <div class="opt-letter">A</div>
+      <div>
+        <div class="opt-title">Solid Dispersion</div>
+        <div class="opt-sub">Amorphous polymer matrix to improve wettability.</div>
+      </div>
+    </div>
+    <div class="opt">
+      <div class="opt-letter">B</div>
+      <div>
+        <div class="opt-title">Nanosizing / Milling</div>
+        <div class="opt-sub">Shrink particle size to skyrocket surface area.</div>
+      </div>
+    </div>
+    <div class="opt">
+      <div class="opt-letter">C</div>
+      <div>
+        <div class="opt-title">Add Heavy Hydrophobic Lubricant</div>
+        <div class="opt-sub">Increase magnesium stearate &amp; blending time.</div>
+      </div>
+    </div>
+    <div class="opt">
+      <div class="opt-letter">D</div>
+      <div>
+        <div class="opt-title">SNEDDS / Lipid Carrier</div>
+        <div class="opt-sub">Keep drug pre-solubilized in fine droplets.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="cta-bar">
+    <span class="cta-txt">Drop A, B, C, or D in the comments &mdash; answer revealed at 8 PM!</span>
+    <span style="font-family:'JetBrains Mono',monospace;font-size:12px;color:#FFFFFF;">#PHARMQUIZ</span>
+  </div>
+
+  <div class="foot">
+    <div class="brand-mini brand-mini-dark">
+      <img class="emb" src="{{ media.logo_emblem }}" alt="">
+      <div>
+        <div style="font-weight:800;font-size:15px;color:#FFFFFF;">ACU PharmaceutX Hub</div>
+        <div style="font-family:'JetBrains Mono',monospace;font-size:11px;color:rgba(255,255,255,0.72);">fb.com/acu.pharmaceutx.hub.2026</div>
+      </div>
+    </div>
+    <div class="inst-lockup dark">
+      <img class="uni-logo" src="{{ media.acu_uni_white }}" alt="Ahram Canadian University">
+      <span class="inst-div"></span>
+      <img class="fac-seal" src="{{ media.faculty_seal }}" alt="Faculty of Pharmacy ACU">
+    </div>
+  </div>
+</div>
+</body></html>

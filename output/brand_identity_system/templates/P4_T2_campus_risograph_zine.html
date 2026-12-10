@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><style>
+
+  {{ font_css | safe }}
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body {
+    width: 1080px;
+    height: 1080px;
+    overflow: hidden;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: geometricPrecision;
+  }
+  .canvas {
+    width: 1080px;
+    height: 1080px;
+    position: relative;
+    overflow: hidden;
+  }
+  .grain::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    opacity: 0.032;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    z-index: 50;
+  }
+  .brand-mini {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .brand-mini img.emb {
+    width: 34px;
+    height: 34px;
+    object-fit: contain;
+    mix-blend-mode: multiply;
+  }
+  .brand-mini-dark img.emb {
+    width: 34px;
+    height: 34px;
+    object-fit: contain;
+    mix-blend-mode: normal !important;
+    background: #F6F3EC;
+    border-radius: 7px;
+    padding: 3px;
+  }
+  .crest-mini {
+    height: 36px;
+    width: auto;
+    object-fit: contain;
+    display: block;
+    mix-blend-mode: normal !important;
+  }
+  .inst-lockup {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    flex-shrink: 0;
+  }
+  .inst-lockup img.uni-logo {
+    height: 36px;
+    width: auto;
+    object-fit: contain;
+    display: block;
+    mix-blend-mode: normal !important;
+  }
+  .inst-lockup img.fac-seal {
+    width: 40px;
+    height: 40px;
+    object-fit: contain;
+    display: block;
+    mix-blend-mode: normal !important;
+  }
+  .inst-div {
+    width: 1px;
+    height: 28px;
+    background: rgba(11, 61, 46, 0.24);
+    flex-shrink: 0;
+  }
+  .inst-lockup.dark .inst-div {
+    background: rgba(246, 243, 236, 0.3);
+  }
+
+  .canvas {
+    background: #FAF6ED;
+    color: #141917;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    padding: 44px 48px 36px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+  .top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .sticker {
+    background: #E8563A;
+    color: #FFFFFF;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 13.5px;
+    font-weight: 700;
+    padding: 8px 16px;
+    transform: rotate(-2deg);
+    box-shadow: 4px 4px 0 #141917;
+    letter-spacing: 0.1em;
+  }
+  .mega {
+    margin-top: 26px;
+    font-family: 'Syne', sans-serif;
+    font-size: 74px;
+    font-weight: 800;
+    line-height: 0.96;
+    letter-spacing: -0.04em;
+    color: #0B3D2E;
+  }
+  .mega span.blue { color: #2454FF; }
+  .q-card {
+    margin-top: 26px;
+    background: #FFFFFF;
+    border: 2.5px solid #141917;
+    box-shadow: 8px 8px 0 #2454FF;
+    border-radius: 12px;
+    padding: 30px 32px;
+  }
+  .q-card .lbl {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px;
+    font-weight: 700;
+    color: #2454FF;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+  }
+  .q-card p {
+    margin-top: 12px;
+    font-family: 'Bricolage Grotesque', sans-serif;
+    font-size: 30px;
+    font-weight: 700;
+    line-height: 1.26;
+    color: #141917;
+  }
+  .choices {
+    margin-top: 28px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+  }
+  .choice {
+    padding: 24px 26px;
+    border-radius: 12px;
+    border: 2.5px solid #141917;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .choice.c1 { background: #0B3D2E; color: #FFFFFF; box-shadow: 6px 6px 0 #141917; }
+  .choice.c2 { background: #2454FF; color: #FFFFFF; box-shadow: 6px 6px 0 #141917; }
+  .choice .word { font-family: 'Syne', sans-serif; font-size: 32px; font-weight: 800; }
+  .choice .tag { font-family: 'JetBrains Mono', monospace; font-size: 13px; background: rgba(255,255,255,0.18); padding: 5px 10px; border-radius: 4px; }
+  .foot {
+    margin-top: 22px;
+    padding-top: 16px;
+    border-top: 2px solid #141917;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+</style></head>
+<body>
+<div class="canvas grain">
+  <div class="top">
+    <span class="sticker">PHARM QUIZ // #16</span>
+    <span style="font-family:'JetBrains Mono',monospace;font-size:13px;font-weight:700;color:#0B3D2E;">ACU STUDENT CORNER</span>
+  </div>
+
+  <h1 class="mega">LIPOSOME <span class="blue">OR</span> NIOSOME?</h1>
+
+  <div class="q-card">
+    <div class="lbl">10-SECOND LAB CHECK</div>
+    <p>&ldquo;I self-assemble from non-ionic surfactants like Span 60 instead of natural phospholipids, cost less to manufacture, and resist oxidative degradation longer. Who am I?&rdquo;</p>
+  </div>
+
+  <div class="choices">
+    <div class="choice c1">
+      <span class="word">LIPOSOME</span>
+      <span class="tag">VOTE 1</span>
+    </div>
+    <div class="choice c2">
+      <span class="word">NIOSOME</span>
+      <span class="tag">VOTE 2</span>
+    </div>
+  </div>
+
+  <div class="foot">
+    <div class="brand-mini">
+      <img class="emb" src="{{ media.logo_emblem }}" alt="">
+      <div>
+        <div style="font-weight:800;font-size:15px;color:#0B3D2E;">ACU PharmaceutX Hub &bull; Tag a Study Partner</div>
+        <div style="font-family:'JetBrains Mono',monospace;font-size:11px;color:#4E5F59;">fb.com/acu.pharmaceutx.hub.2026</div>
+      </div>
+    </div>
+    <div class="inst-lockup">
+      <img class="uni-logo" src="{{ media.acu_uni_full }}" alt="Ahram Canadian University">
+      <span class="inst-div"></span>
+      <img class="fac-seal" src="{{ media.faculty_seal }}" alt="Faculty of Pharmacy ACU">
+    </div>
+  </div>
+</div>
+</body></html>

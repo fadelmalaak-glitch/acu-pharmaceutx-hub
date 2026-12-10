@@ -443,5 +443,151 @@
       "pubmed"
     ],
     "fetched_at": "2026-12-10T16:38:20.874549+00:00"
+  },
+  "PHX-008": {
+    "post_id": "PHX-008",
+    "title": "Intranasal delivery of chitosan-coated bilosomes for repurposing Olmesartan in Alzheimer’s disease therapy: Formulation, optimization, pharmacokinetic and pharmacodynamic evaluation",
+    "verified_title": "Intranasal delivery of chitosan-coated bilosomes for repurposing Olmesartan in Alzheimer's disease therapy: Formulation, optimization, pharmacokinetic and pharmacodynamic evaluation.",
+    "journal": "Journal of Pharmaceutical Sciences",
+    "year": "2026",
+    "pub_date": "2026",
+    "impact_factor": "3.9",
+    "quartile": "Q2",
+    "doi": "10.1016/j.xphs.2026.104241",
+    "canonical_url": "https://doi.org/10.1016/j.xphs.2026.104241",
+    "pmid": "41802492",
+    "joint_paper": true,
+    "department_authors_count": 3,
+    "acu_authors": [
+      {
+        "name": "Ghada Abdelsabour Moubarak",
+        "degree": "Ph.D./Lecturer",
+        "prefix": "Dr.",
+        "role": "Lecturer of Pharmaceutics",
+        "titled_name": "Dr. Ghada Abdelsabour Moubarak",
+        "surname": "Moubarak",
+        "orcid": ""
+      },
+      {
+        "name": "Alaa Hamed Salama",
+        "degree": "Ph.D./Professor",
+        "prefix": "Prof.",
+        "role": "Professor of Pharmaceutics",
+        "titled_name": "Prof. Alaa Hamed Salama",
+        "surname": "Salama",
+        "orcid": "0000-0003-0028-2645"
+      },
+      {
+        "name": "Shahinaze Amry Aly Fouad",
+        "degree": "Ph.D./Professor",
+        "prefix": "Prof.",
+        "role": "Professor of Pharmaceutics",
+        "titled_name": "Prof. Shahinaze Amry Aly Fouad",
+        "surname": "Fouad",
+        "orcid": "0000-0001-8980-4619"
+      }
+    ],
+    "all_authors": [
+      "Ghada Abdelsabour Moubarak",
+      "Alaa H Salama",
+      "Adel A Ali",
+      "Asmaa F Galal",
+      "Shahinaze A Fouad",
+      "Hussein M Eid"
+    ],
+    "article_category": "Original Research",
+    "keywords": [
+      "Alzheimer’s disease",
+      "Bilosomes",
+      "Brain targeting",
+      "Chitosan",
+      "Olmesartan",
+      "Pharmacodynamics",
+      "Advanced Drug Delivery Systems",
+      "Nanoparticle-Based Drug Delivery",
+      "Inhalation and Respiratory Drug Delivery"
+    ],
+    "verified_abstract": "Alzheimer's disease (AD) is a neurological illness that progresses over time and has limited therapeutic options. This is mostly because the blood-brain barrier prevents drugs from reaching the brain efficiently. This study sought to repurpose olmesartan (OLM), an angiotensin II receptor blocker exhibiting promising neuroprotective properties, by improving its brain-targeted delivery via intranasally administered bilosomes with chitosan shell. Chitosan coated bilosomes containing olmesartan (OLM-CTS-BLS) were formulated using a Box-Behnken design to optimize key variables (lecithin, sodium deoxycholate, and chitosan concentration) for achieving minimum diameter together with maximum entrapment efficiency and zeta potential. The optimized formulation demonstrated nanosized vesicles (184.89±6.11 nm), positive surface charge (+34.07±1.72 mV), and high encapsulation (87.36%±1.07). In vitro release showed sustained OLM delivery over 12 hours. Nasal diffusion studies conducted on sheep nasal mucosa demonstrated a significant increase in flux and permeability for OLM-CTS-BLS compared to OLM suspension. Pharmacokinetic studies in rats confirmed significantly improved brain bioavailability and a 1.4 fold increase in brain/plasma AUC ratio for OLM-CTS-BLS versus conventional routes. Behavioral assessments (Y-maze, Morris Water Maze) in lipopolysaccharide-induced AD rats revealed superior cognitive improvement in OLM-CTS-BLS-treated animals. Biochemical assays showed reduced acetylcholinesterase activity and lipid peroxidation. Histopathological and immunohistochemical evaluations demonstrated reduced amyloid-β deposition and preserved neuronal architecture without nasal toxicity. Collectively, these findings underscore the potential of intranasal OLM-CTS-BLS as a safe and effective drug delivery system for repurposing OLM in AD therapy by enhancing its brain delivery and therapeutic efficacy.",
+    "abstract_source": "pubmed",
+    "abstract_verified": true,
+    "cited_by_count": 3,
+    "is_open_access": false,
+    "open_access_url": "https://doi.org/10.1016/j.xphs.2026.104241",
+    "publisher": "Elsevier BV",
+    "sources_used": [
+      "openalex",
+      "crossref",
+      "pubmed"
+    ],
+    "fetched_at": "2026-12-10T19:36:53.696245+00:00"
+  },
+  "PHX-017": {
+    "post_id": "PHX-017",
+    "title": "Development of rivaroxaban orally disintegrating freeze-dried tablets loaded nanomixed micelles for special populations",
+    "verified_title": "Development of rivaroxaban orally disintegrating freeze- dried tablets loaded nanomixed micelles for special populations",
+    "journal": "Future Journal of Pharmaceutical Sciences",
+    "year": "2025",
+    "pub_date": "25-Oct",
+    "impact_factor": "4.5",
+    "quartile": "Q2",
+    "doi": "10.1186/s43094-025-00897-1",
+    "canonical_url": "https://doi.org/10.1186/s43094-025-00897-1",
+    "pmid": "",
+    "joint_paper": true,
+    "department_authors_count": 3,
+    "acu_authors": [
+      {
+        "name": "Shaymaa Mohamed ElHady",
+        "degree": "Ph.D./Lecturer",
+        "prefix": "Dr.",
+        "role": "Lecturer of Pharmaceutics",
+        "titled_name": "Dr. Shaymaa Mohamed ElHady",
+        "surname": "ElHady",
+        "orcid": "0000-0001-5360-9942"
+      },
+      {
+        "name": "Samar Mamdouh Kamal Abouelatta",
+        "degree": "Ph.D./Associate Professor",
+        "prefix": "Assoc. Prof.",
+        "role": "Associate Professor of Pharmaceutics",
+        "titled_name": "Assoc. Prof. Samar Mamdouh Kamal Abouelatta",
+        "surname": "Abouelatta",
+        "orcid": "0000-0002-9225-7852"
+      },
+      {
+        "name": "Amal Saber Mohamed Abu El-Enin",
+        "degree": "Ph.D./Professor",
+        "prefix": "Prof.",
+        "role": "Professor of Pharmaceutics",
+        "titled_name": "Prof. Amal Saber Mohamed Abu El-Enin",
+        "surname": "El-Enin",
+        "orcid": "0000-0002-6072-564X"
+      }
+    ],
+    "all_authors": [
+      "Shaymaa M. El-Hady",
+      "Samar M. Abouelatta",
+      "Mohamed H.H. AbouGhaly",
+      "Amal Saber Mohammed Abu El-Enin",
+      "Omaima Naim El-Gazayerly"
+    ],
+    "article_category": "Original Research",
+    "keywords": [
+      "Drug Solubulity and Delivery Systems",
+      "Advanced Drug Delivery Systems",
+      "Nanoparticle-Based Drug Delivery"
+    ],
+    "verified_abstract": "Background The oral route is the recommended route of administration of most therapeutic drugs. Unfortunately, due to swallowing difficulties especially for elderly and young patients, conventional oral dosage forms have low patient compliance. To overcome these difficulties, orally disintegrating tablets (ODTs) were presented in this work. Results In this study, the solubility of rivaroxaban (RXB) was enhanced using nano mixed micelles (NMMs). The optimum NMM formula was selected according to the highest drug content (8.00 ± 0.02 mg), clarity upon reconstitution, smallest particle size (PS) (161.50 ± 2.50 nm), lowest polydispersity index (PDI) (0.37 ± 0.01), and optimum zeta potential (ZP) (− 16.13 ± 0.42 mV). The optimized formula was then mixed with different ODT carriers (gellan gum, sodium alginate, and hydroxypropyl methylcellulose) and freeze dried. The ODTs were evaluated via weight variation, thickness and diameter, friability, drug content, in vitro disintegration, swelling profile, in vitro dissolution. The tablet containing 35 mg sodium alginate (SA) and 15 mg gellan gum (GG) was found to fulfill the optimum criteria for ODTs. The in vitro disintegration profile of tablets was evaluated in six human volunteers, revealed a disintegration time ranging from 31.5 ± 1.89 s to 85 ± 3.54 s. Conclusion A promising ODT formulation containing RXB-loaded NMMs has been successfully developed, offering a suitable option for special populations such as the elderly and children who experience difficulty swallowing. This advancement may enhance treatment effectiveness by improving patient compliance.",
+    "abstract_source": "openalex",
+    "abstract_verified": true,
+    "cited_by_count": 4,
+    "is_open_access": true,
+    "open_access_url": "https://fjps.springeropen.com/counter/pdf/10.1186/s43094-025-00897-1",
+    "publisher": "Springer Science and Business Media LLC",
+    "sources_used": [
+      "openalex",
+      "crossref"
+    ],
+    "fetched_at": "2026-12-10T19:36:55.265377+00:00"
   }
 }

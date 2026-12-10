@@ -67,14 +67,14 @@
     },
     {
       "canonical_name": "Aya Mohamed Adel",
-      "aliases": ["Aya M. Adel", "Aya Adel"],
+      "aliases": ["Aya M. Adel", "Aya Adel", "Aya Elfouly", "Aya Adel Fouly"],
       "prefix": "Assoc. Prof.",
       "academic_title": "Associate Professor of Pharmaceutics",
       "degree_label": "Ph.D./Associate Professor",
       "orcid": "0000-0001-8397-7025",
       "email": "",
-      "research_focus": "PEGylated nanoliposomes for lung cancer, ultrasound-mediated transdermal bilosomal gels",
-      "verification_source": "ORCID public employment record (Associate Professor, ACU; PhD Cairo Univ.)",
+      "research_focus": "PEGylated nanoliposomes for lung cancer, ocular keratitis nanovesicles, ultrasound-mediated transdermal bilosomal gels",
+      "verification_source": "ORCID public employment record (Associate Professor, ACU; Aya Adel Fouly)",
       "needs_rank_confirmation": false
     },
     {
@@ -163,29 +163,51 @@
     },
     {
       "canonical_name": "Shery Adel",
-      "aliases": ["Sherry Adel", "Shery A."],
-      "prefix": "Dr.",
-      "academic_title": "Lecturer / Assistant Lecturer of Pharmaceutics",
-      "degree_label": "Pharmaceutics Faculty (ACU)",
+      "aliases": ["Sherry Adel", "Shery A.", "Shery Adel"],
+      "prefix": "Asst. Lect.",
+      "academic_title": "Assistant Lecturer of Pharmaceutics",
+      "degree_label": "M.Sc./Assistant Lecturer",
       "orcid": "0009-0001-1849-4892",
       "email": "",
       "research_focus": "Colon-targeted zein-based nanoparticles & nanomixed micelles in coated capsules",
-      "verification_source": "OpenAlex + ORCID (0009-0001-1849-4892) + PubMed (Dept. of Pharmaceutics, ACU)",
-      "needs_rank_confirmation": true,
-      "confirmation_note": "Public ORCID/PubMed confirm ACU Dept. of Pharmaceutics affiliation; confirm if exact rank is Lecturer (Ph.D.) or Assistant Lecturer (M.Sc.) and update academic_title/prefix if needed."
+      "verification_source": "Department confirmation (Assistant Lecturer) + OpenAlex + ORCID (0009-0001-1849-4892) + PubMed",
+      "needs_rank_confirmation": false
     },
     {
       "canonical_name": "Shaimaa Hassan AbdElaziz",
-      "aliases": ["Shaimaa Hassan", "Shaimaa H. AbdElaziz", "Shaimaa Hassan Abd-Elaziz"],
-      "prefix": "Dr.",
-      "academic_title": "Lecturer / Assistant Lecturer of Pharmaceutics",
-      "degree_label": "Pharmaceutics Faculty (ACU)",
+      "aliases": ["Shaimaa Hassan", "Shaimaa H. AbdElaziz", "Shaimaa Hassan Abd-Elaziz", "Shaimaa H. Abd-Elaziz", "Shaimaa Abdelaziz"],
+      "prefix": "Asst. Lect.",
+      "academic_title": "Assistant Lecturer of Pharmaceutics",
+      "degree_label": "M.Sc./Assistant Lecturer",
       "orcid": "",
       "email": "Shaimaa.Hassan@acu.edu.eg",
       "research_focus": "Nebulized proniosomes, lung cancer targeting & bioavailability enhancement",
-      "verification_source": "OpenAlex + PubMed (Shaimaa.Hassan@acu.edu.eg, Dept. of Pharmaceutics & Pharmaceutical Technology, ACU)",
-      "needs_rank_confirmation": true,
-      "confirmation_note": "Verified ACU Pharmaceutics staff email (Shaimaa.Hassan@acu.edu.eg); confirm if exact rank is Lecturer (Ph.D.) or Assistant Lecturer (M.Sc.) and update academic_title/prefix if needed."
+      "verification_source": "Department confirmation (Assistant Lecturer) + OpenAlex + PubMed (Shaimaa.Hassan@acu.edu.eg)",
+      "needs_rank_confirmation": false
+    },
+    {
+      "canonical_name": "Mona Ahmed Elhabak",
+      "aliases": ["Mona Elhabak", "Mona A. Elhabak"],
+      "prefix": "Dr.",
+      "academic_title": "Assistant Professor / Lecturer of Pharmaceutics",
+      "degree_label": "Ph.D./Lecturer (Assistant Professor)",
+      "orcid": "0000-0003-0902-5362",
+      "email": "",
+      "research_focus": "Pulmonary chitosomes, trans-ocular bilosomes, intranasal polydopamine nanoparticles, hybrid nanocarriers & bioequivalence",
+      "verification_source": "ORCID public employment record (Assistant professor, Pharmaceutics, ACU, 2018–present) + PubMed/OpenAlex (6 papers in queue)",
+      "needs_rank_confirmation": false
+    },
+    {
+      "canonical_name": "Alaa Hamed Salama",
+      "aliases": ["Alaa H. Salama", "Alaa Salama"],
+      "prefix": "Prof.",
+      "academic_title": "Professor of Pharmaceutics",
+      "degree_label": "Ph.D./Professor",
+      "orcid": "0000-0003-0028-2645",
+      "email": "",
+      "research_focus": "Nose-to-brain nanovesicles, chitosan-coated bilosomes, leciplex, novasomal gels & targeted bioavailability enhancement",
+      "verification_source": "OpenAlex + PubMed (Dept. of Pharmaceutics & Pharmaceutical Technology, ACU + NRC; 5 papers in queue through 2026)",
+      "needs_rank_confirmation": false
     }
   ]
 }

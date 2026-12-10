@@ -1,38 +1,40 @@
-"""Generate magazine-grade Facebook 1080x1080 PNG cards from local HTML/CSS templates.
+"""Generate agency-grade Facebook 1080x1080 PNG cards using the approved ACU PharmaceutX Hub brand system.
 
 Platform: Facebook ONLY (https://www.facebook.com/acu.pharmaceutx.hub.2026/)
+Approved Master Brand System (Agency Picks Locked):
+  - Pathway 1 (Future Frontiers):          P1_T1 Swiss Tech Editorial
+  - Pathway 2 (Research & Paper Queue):    P2_T1 Vox Science Explainer Hook (Default for all 68 ACU papers)
+  - Pathway 3 (Learning 101 & Hardware):   P3_T1 Study Cheat-Sheet + P3_T3 Braun Instrument Spec
+  - Pathway 4 (Student Corner & Quizzes):  P4_T1 Bold Bento Quiz Show
+  - Pathway 5 (Career & Workshops):        P5_T1 Saveable Playbook + P5_T2 Campus Masterclass Poster
+  - Pathway 6 (Department & Magazine):     P6_T1 Iconic Newsstand Cover + P6_T2 Warm Campus Photo-Journal
+
+Institutional Co-Branding:
+  Every card integrates the official transparent Ahram Canadian University logo,
+  Faculty of Pharmacy circular seal, and ACU PharmaceutX Hub emblem.
+
 COMPLIANCE NOTE:
   Playwright Chromium is used STRICTLY offline/locally via page.set_content()
-  to render our own HTML/CSS templates into crisp 1080x1080 PNG images. It NEVER
-  visits external websites, social platforms, or login pages.
-
-Templates implemented:
-  1. research_spotlight           - Flagship Paper Spotlight editorial card
-  2. clinical_impact_card         - Translational & therapeutic focus card
-  3. joint_collaboration_feature  - Dual/multi-author ACU collaboration feature
-  4. visual_abstract_accent       - 3-part Challenge -> Approach -> Takeaway card
+  to render local HTML/CSS templates into 1080x1080 PNGs. It NEVER visits external
+  websites, social platforms, or login pages.
 """
 
 from __future__ import annotations
 
 import argparse
-import base64
-import io
+import html
 import json
 import re
 from typing import Any
 
 from jinja2 import Environment
-from PIL import Image
 from playwright.sync_api import sync_playwright
 
+from brand_tokens import load_all_media_uris, load_font_face_css
 from config import (
-    BRAND_BANNER_PATH,
-    BRAND_LOGO_PATH,
     ENRICHED_PAPERS_PATH,
     IMAGES_DIR,
     ROOT_DIR,
-    canonical_paper_url,
     ensure_dirs,
     get_logger,
     load_queue,
@@ -45,965 +47,725 @@ logger = get_logger("generate_visuals")
 FB_WIDTH = 1080
 FB_HEIGHT = 1080
 
-TEMPLATE_NAMES = (
-    "research_spotlight",
-    "clinical_impact_card",
-    "joint_collaboration_feature",
-    "visual_abstract_accent",
-)
+# Curated plain-English Gen-Z curiosity hooks & spec chips for active/featured queue papers
+# (Every claim strictly verified from each paper's OpenAlex/Crossref/PubMed abstract.)
+CURATED_PAPER_CARDS: dict[str, dict[str, Any]] = {
+    "PHX-001": {
+        "hook_html": "Can AI help design <mark>plastic-free,</mark> circular nanomedicines?",
+        "chips": ["APPROACH // AI + GREEN NANOTECH", "CARRIER // BIODEGRADABLE", "FOCUS // SUSTAINABLE PHARMA"],
+        "breakthrough": (
+            "Conventional nanocarriers rely on synthetic polymers and heavy solvents. "
+            "Our faculty review maps how AI formulation tools and circular, biodegradable "
+            "materials can cut lab waste while boosting drug targeting."
+        ),
+        "photo": "students",
+    },
+    "PHX-002": {
+        "hook_html": "Why swallow a pill when you can <mark>breathe it</mark> straight to the lungs?",
+        "chips": ["ROUTE // DRY POWDER INHALER", "CARRIER // CHITOSOMES", "TARGET // PULMONARY HYPERTENSION"],
+        "breakthrough": (
+            "Oral ambrisentan causes whole-body side effects in pulmonary hypertension. "
+            "Our lab engineered <strong>breath-activated chitosomes</strong>—inhalable "
+            "lipid-chitosan nanocarriers aimed right at lung tissue."
+        ),
+        "photo": "nci",
+    },
+    "PHX-003": {
+        "hook_html": "What if a <mark>corn-protein</mark> nanocarrier could cross straight into the skin?",
+        "chips": ["ROUTE // TRANSDERMAL DELIVERY", "CARRIER // ZEIN-HYBRID INVASOMES", "FOCUS // BIOAVAILABILITY"],
+        "breakthrough": (
+            "Combining natural corn zein protein with elastic invasomes creates "
+            "stable hybrid nanovesicles that slip past the skin barrier—delivering "
+            "poorly soluble drugs steadily without oral GI irritation."
+        ),
+        "photo": "tablets",
+    },
+    "PHX-004": {
+        "hook_html": "Beyond plaques: where is <mark>Alzheimer's</mark> neuropharmacology headed next?",
+        "chips": ["TYPE // CLINICAL & MECHANISTIC REVIEW", "FOCUS // ANTI-AMYLOID & NON-AMYLOID", "TARGET // NEUROPROTECTION"],
+        "breakthrough": (
+            "This joint ACU review compares emerging anti-amyloid antibodies against "
+            "non-amyloid disease-modifying pathways—weighing real cognitive gains "
+            "against safety risks to guide next-generation CNS drug delivery."
+        ),
+        "photo": "nci",
+    },
+    "PHX-008": {
+        "hook_html": "Can a <mark>blood-pressure</mark> drug be repurposed nose-to-brain for Alzheimer's?",
+        "chips": ["ROUTE // INTRANASAL DELIVERY", "CARRIER // CHITOSAN BILOSOMES", "TARGET // ALZHEIMER'S MODEL"],
+        "breakthrough": (
+            "Three ACU pharmaceutics researchers engineered mucoadhesive chitosan-coated "
+            "bilosomes to ferry olmesartan directly from the nasal cavity to brain tissue—"
+            "bypassing the blood-brain barrier in preclinical Alzheimer's models."
+        ),
+        "photo": "students",
+    },
+    "PHX-017": {
+        "hook_html": "A blood thinner that <mark>melts in seconds</mark>—powered by nanomixed micelles.",
+        "chips": ["DOSAGE // FREEZE-DRIED ODT", "CARRIER // NANOMIXED MICELLES", "DRUG // RIVAROXABAN"],
+        "breakthrough": (
+            "Rivaroxaban suffers from poor water solubility. Three ACU faculty members "
+            "loaded it into nanomixed micelles inside orally disintegrating freeze-dried "
+            "tablets—boosting dissolution speed and patient convenience."
+        ),
+        "photo": "tablets",
+    },
+    "PHX-018": {
+        "hook_html": "Can nebulized <mark>proniosomes</mark> deliver etoposide straight to lung tumors?",
+        "chips": ["ROUTE // NEBULIZED INHALATION", "CARRIER // PRONIOSOMES", "TARGET // SMALL CELL LUNG CANCER"],
+        "breakthrough": (
+            "Oral etoposide has erratic absorption and harsh systemic toxicity. Using "
+            "Box-Behnken optimization, our ACU team built nebulized proniosomes that "
+            "boosted bioavailability and A-549 lung-cancer cell targeting preclinically."
+        ),
+        "photo": "tablets",
+    },
+    "PHX-031": {
+        "hook_html": "How do you guide an antifungal drug <mark>safely to the colon</mark> intact?",
+        "chips": ["ROUTE // COATED COLON CAPSULES", "CARRIER // ZEIN NANOPARTICLES", "DRUG // ITRACONAZOLE"],
+        "breakthrough": (
+            "Itraconazole struggles with solubility and premature stomach release. "
+            "Our ACU team encapsulated itraconazole-loaded zein nanoparticles inside "
+            "pH-responsive coated capsules for targeted colonic antifungal delivery."
+        ),
+        "photo": "tablets",
+    },
+    "PHX-034": {
+        "hook_html": "Nanomixed micelles in <mark>coated capsules</mark> for dual colon-targeted therapy.",
+        "chips": ["ROUTE // COLON-TARGETED CAPSULES", "CARRIER // NANOMIXED MICELLES", "FOCUS // ANTIFUNGAL & ANTICANCER"],
+        "breakthrough": (
+            "By packing itraconazole-loaded nanomixed micelles into enteric-coated "
+            "capsules, our researchers dramatically improved drug solubility and "
+            "localized release in the colon for antifungal and potential anticancer action."
+        ),
+        "photo": "hplc",
+    },
+}
 
 
-def _img_to_data_uri(img: Image.Image) -> str:
-    buf = io.BytesIO()
-    img.save(buf, format="PNG", optimize=True)
-    b64 = base64.b64encode(buf.getvalue()).decode("ascii")
-    return f"data:image/png;base64,{b64}"
-
-
-def load_brand_assets() -> dict[str, str]:
-    """Prepare cropped/clean data URIs from the real brand images in brand/."""
-    assets: dict[str, str] = {"logo_uri": "", "logo_mark_uri": "", "banner_uri": "", "acu_crest_uri": ""}
-
-    if BRAND_LOGO_PATH.exists():
-        logo = Image.open(BRAND_LOGO_PATH).convert("RGBA")
-        w, h = logo.size
-        assets["logo_uri"] = _img_to_data_uri(logo.resize((420, 420), Image.Resampling.LANCZOS))
-        emblem = logo.crop((int(w * 0.14), int(h * 0.11), int(w * 0.86), int(h * 0.60)))
-        emblem.thumbnail((320, 220), Image.Resampling.LANCZOS)
-        assets["logo_mark_uri"] = _img_to_data_uri(emblem)
-
-    if BRAND_BANNER_PATH.exists():
-        banner = Image.open(BRAND_BANNER_PATH).convert("RGBA")
-        bw, bh = banner.size
-        # Right-hand lab glassware photography slice (clean background, zero overlapping text)
-        lab_slice = banner.crop((int(bw * 0.64), 0, bw, int(bh * 0.85)))
-        lab_slice.thumbnail((1100, 420), Image.Resampling.LANCZOS)
-        assets["banner_uri"] = _img_to_data_uri(lab_slice)
-        crest = banner.crop((int(bw * 0.012), int(bh * 0.03), int(bw * 0.068), int(bh * 0.23)))
-        crest.thumbnail((140, 160), Image.Resampling.LANCZOS)
-        assets["acu_crest_uri"] = _img_to_data_uri(crest)
-
-    return assets
-
-
-def choose_template(row: dict[str, Any], enriched: dict[str, Any], forced: str = "auto") -> str:
-    if forced in TEMPLATE_NAMES:
-        return forced
-    is_joint = str(row.get("Joint_Paper", "")).strip().lower() == "yes" or int(
-        row.get("Department_Authors_Count") or 1
-    ) >= 2
-    if is_joint:
-        return "joint_collaboration_feature"
-
-    title_lower = str(row.get("Title", "")).lower()
-    if any(
-        k in title_lower
-        for k in (
-            "hypertension",
-            "alzheimer",
-            "cancer",
-            "parkinson",
-            "pulmonary",
-            "lung",
-            "conjunctivitis",
-            "injury",
-            "sepsis",
-            "diabetes",
-        )
-    ):
-        return "clinical_impact_card"
-
-    if any(k in title_lower for k in ("optimization", "box-behnken", "meta-analysis", "platform", "repurposing")):
-        return "visual_abstract_accent"
-
-    return "research_spotlight"
-
-
-def _extract_focus_tag(title: str, keywords: list[str]) -> str:
+def _select_photo_key(title: str, is_joint: bool, author_count: int) -> str:
     t = title.lower()
-    mapping = [
-        (("artificial intelligence", "ai-guided", "circular", "green"), "AI & Green Nanotechnology"),
-        (("pulmonary", "inhal", "breath", "chitosomes"), "Pulmonary Nanomedicine"),
-        (("colon", "itraconazole", "coated capsules"), "Colon-Targeted Nanodelivery"),
-        (("etoposide", "small cell lung", "lung cancer", "anticancer", "cancer", "tumor"), "Targeted Oncology Delivery"),
-        (("alzheimer", "neuro", "brain", "parkinson", "intranasal"), "Neuropharmacology & CNS Delivery"),
-        (("ocular", "corneal", "keratitis", "conjunctivitis"), "Ocular Drug Delivery"),
-        (("transdermal", "topical", "skin"), "Transdermal & Topical Delivery"),
-        (("gastro", "oral", "tablets"), "Oral & GI Controlled Release"),
+    if any(k in t for k in ("hplc", "uplc", "lc-ms", "chromatograph", "micelle", "assay")):
+        return "hplc"
+    if author_count >= 3 or any(k in t for k in ("artificial intelligence", "green", "circular", "team", "students")):
+        return "students"
+    if any(k in t for k in ("inhal", "pulmonary", "alzheimer", "brain", "neuro", "parkinson", "ocular", "eye", "cell")):
+        return "nci"
+    if any(k in t for k in ("tablet", "capsule", "oral", "proniosome", "solid dispersion", "colon", "raft", "pellet")):
+        return "tablets"
+    return "students" if is_joint else "nci"
+
+
+def _infer_spec_chips(title: str, abstract: str) -> list[str]:
+    text = f"{title} {abstract}".lower()
+
+    # 1. Route
+    route = "TARGETED DELIVERY"
+    for cues, label in (
+        (("intranasal", "nose-to-brain", "nasal"), "INTRANASAL / NOSE-TO-BRAIN"),
+        (("inhal", "nebuliz", "pulmonary", "dry powder"), "PULMONARY INHALATION"),
+        (("colon", "colonic", "enteric"), "COLON-TARGETED ORAL"),
+        (("ocular", "corneal", "ophthalmic", "conjunctivitis"), "OCULAR DELIVERY"),
+        (("transdermal", "topical", "skin", "gel"), "TRANSDERMAL / TOPICAL"),
+        (("orally disintegrating", "fast melt", "odt", "orodispersible"), "ORODISPERSIBLE TABLET"),
+        (("floating", "gastroretentive", "raft"), "GASTRORETENTIVE ORAL"),
+        (("vaginal", "intra-vaginal"), "LOCALIZED VAGINAL"),
+        (("oral", "tablet", "capsule"), "ORAL FORMULATION"),
+    ):
+        if any(c in text for c in cues):
+            route = label
+            break
+
+    # 2. Carrier
+    carrier = "NANOCARRIER SYSTEM"
+    for cues, label in (
+        (("chitosome",), "CHITOSOMES"),
+        (("bilosome",), "BILOSOMES"),
+        (("proniosome",), "PRONIOSOMES"),
+        (("niosome",), "NIOSOMES"),
+        (("spanlastic",), "SPANLASTICS"),
+        (("invasome",), "INVASOMES"),
+        (("novasome",), "NOVASOMES"),
+        (("leciplex",), "LECIPLEX"),
+        (("cubosome",), "CUBOSOMES"),
+        (("liposome", "nanoliposome"), "NANOLIPOSOMES"),
+        (("micelle",), "NANOMIXED MICELLES"),
+        (("zein",), "ZEIN NANOPARTICLES"),
+        (("solid dispersion",), "SOLID DISPERSION"),
+        (("nanocrystal",), "NANOCRYSTALS"),
+        (("nanofiber",), "SMART NANOFIBERS"),
+        (("nanodiamond",), "NANODIAMONDS"),
+        (("nanoparticle",), "NANOPARTICLES"),
+    ):
+        if any(c in text for c in cues):
+            carrier = label
+            break
+
+    # 3. Target
+    target = "BIOAVAILABILITY"
+    for cues, label in (
+        (("pulmonary arterial hypertension", "pulmonary hypertension"), "PULMONARY HYPERTENSION"),
+        (("small cell lung cancer", "lung cancer", "a549", "a-549"), "LUNG CANCER MODEL"),
+        (("alzheimer",), "ALZHEIMER'S MODEL"),
+        (("parkinson",), "PARKINSON'S MODEL"),
+        (("fungal", "antifungal", "candida", "keratitis"), "ANTIFUNGAL THERAPY"),
+        (("cancer", "tumor", "anticancer", "oncology", "carcinoma"), "ONCOLOGY DELIVERY"),
+        (("conjunctivitis", "glaucoma", "ocular"), "OCULAR THERAPY"),
+        (("diabetes", "glimepiride", "metformin"), "METABOLIC CARE"),
+        (("lung injury", "asthma"), "RESPIRATORY CARE"),
+    ):
+        if any(c in text for c in cues):
+            target = label
+            break
+
+    return [f"ROUTE // {route}", f"CARRIER // {carrier}", f"TARGET // {target}"]
+
+
+def _build_dynamic_hook_html(title: str) -> str:
+    """Turn a dense academic paper title into a crisp, readable Gen-Z editorial headline."""
+    clean = re.sub(r"\s+", " ", title).strip().rstrip(".")
+    # Take the core concept before colon/semicolon if reasonably long
+    primary = re.split(r"[:;]", clean)[0].strip()
+    if len(primary) < 28:
+        primary = clean
+    words = primary.split()
+    if len(words) > 13:
+        primary = " ".join(words[:12]).rstrip(",;:-") + "…"
+
+    escaped = html.escape(primary)
+    # Highlight one high-impact pharmaceutical keyword in acid lime
+    highlight_terms = [
+        "chitosomes",
+        "bilosomes",
+        "proniosomes",
+        "nanoliposomes",
+        "nanomixed micelles",
+        "nanoparticles",
+        "spanlastics",
+        "invasomes",
+        "leciplex",
+        "cubosomes",
+        "nanocrystals",
+        "solid dispersion",
+        "colon-targeted",
+        "colon-targeting",
+        "intranasal",
+        "transdermal",
+        "inhalable",
+        "Alzheimer",
+        "Parkinson",
+        "Lung Cancer",
+        "bioavailability",
     ]
-    for cues, label in mapping:
-        if any(c in t for c in cues):
-            return label
-    if keywords:
-        return keywords[0][:34]
-    return "Pharmaceutical Technology"
+    for term in highlight_terms:
+        pat = re.compile(rf"(\b{re.escape(term)}\b)", re.IGNORECASE)
+        if pat.search(escaped):
+            return pat.sub(r"<mark>\1</mark>", escaped, count=1)
+    return escaped
 
 
-def _extract_card_summary(title: str, abstract: str, max_chars: int = 380) -> str:
+def _extract_breakthrough_summary(title: str, abstract: str, max_chars: int = 215) -> str:
     if abstract:
-        sents = re.split(r"(?<=[.!?])\s+(?=[A-Z])", abstract.strip())
+        sents = [s.strip() for s in re.split(r"(?<=[.!?])\s+(?=[A-Z])", abstract.strip()) if len(s.strip()) >= 30]
+        # Prefer conclusion/result sentences if present, else first crisp sentence
         chosen = ""
         for s in sents:
-            s_clean = s.strip()
-            if len(s_clean) < 28:
-                continue
-            if not chosen:
-                chosen = s_clean
-            elif len(chosen) + 1 + len(s_clean) <= max_chars:
-                chosen = f"{chosen} {s_clean}"
-            else:
+            if any(k in s.lower() for k in ("demonstrated", "achieved", "enhanced", "improved", "showed", "developed", "engineered", "formulated", "revealed")):
+                chosen = s
                 break
+        if not chosen and sents:
+            chosen = sents[0]
         if chosen:
             if len(chosen) > max_chars:
                 chosen = chosen[: max_chars - 1].rsplit(" ", 1)[0].rstrip(",;:") + "…"
-            return chosen
-    return (
-        "Peer-reviewed research from the Department of Pharmaceutics and Pharmaceutical "
-        "Technology advancing targeted formulation design and drug delivery science."
+            return html.escape(chosen)
+    return html.escape(
+        "Verified peer-reviewed research from the Department of Pharmaceutics & Pharmaceutical "
+        "Technology advancing targeted drug delivery and formulation engineering."
     )
 
 
-def _extract_three_steps(title: str, abstract: str) -> tuple[str, str, str]:
-    if abstract:
-        sents = [s.strip() for s in re.split(r"(?<=[.!?])\s+(?=[A-Z])", abstract.strip()) if len(s.strip()) >= 28]
-        if len(sents) >= 3:
-            def trim(txt: str, lim: int = 130) -> str:
-                return txt if len(txt) <= lim else txt[: lim - 1].rsplit(" ", 1)[0].rstrip(",;:") + "…"
-            return trim(sents[0]), trim(sents[len(sents) // 2]), trim(sents[-1])
-        if len(sents) == 2:
-            return sents[0][:130], sents[1][:130], "Published in a peer-reviewed international pharmaceutics venue."
-
-    parts = [p.strip() for p in re.split(r"[:;]", title) if p.strip()]
-    challenge = (
-        f"Addressing delivery and formulation challenges highlighted in {parts[0]}."
-        if parts
-        else "Addressing formulation performance and targeted drug delivery barriers."
-    )
-    approach = (
-        f"Formulation strategy: {parts[1][:115]}."
-        if len(parts) > 1
-        else "Rational excipient selection, nanocarrier engineering, and physicochemical characterization."
-    )
-    takeaway = "Contributes verified departmental evidence to pharmaceutical technology and student education."
-    return challenge[:132], approach[:132], takeaway
+def _headline_font_size(plain_hook: str) -> int:
+    n = len(plain_hook)
+    if n > 82:
+        return 42
+    if n > 66:
+        return 48
+    if n > 52:
+        return 54
+    return 60
 
 
-def _title_font_size(title: str, template: str) -> int:
-    length = len(title)
-    if template == "visual_abstract_accent":
-        if length > 140:
-            return 28
-        if length > 95:
-            return 31
-        return 36
-    if length > 150:
-        return 30
-    if length > 110:
-        return 34
-    if length > 75:
-        return 38
-    return 43
-
-
-BASE_CSS = """
+APPROVED_P2_T1_TEMPLATE = """<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><style>
+  {{ font_css | safe }}
   * { box-sizing: border-box; margin: 0; padding: 0; }
-  :root {
-    --emerald: #0A3B2D;
-    --emerald-deep: #06281E;
-    --emerald-mid: #145944;
-    --gold: #C59B43;
-    --gold-light: #DFC077;
-    --gold-tint: #F6F0E1;
-    --ivory: #FAF9F5;
-    --paper: #FFFFFF;
-    --ink: #17231F;
-    --muted: #4C605A;
-    --rule: rgba(10, 59, 45, 0.14);
-    --gold-rule: rgba(197, 155, 67, 0.48);
-  }
   html, body {
     width: 1080px;
     height: 1080px;
     overflow: hidden;
-    background: var(--ivory);
-    color: var(--ink);
-    font-family: "Segoe UI", -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
     -webkit-font-smoothing: antialiased;
+    text-rendering: geometricPrecision;
   }
-  .serif { font-family: Georgia, "Times New Roman", Cambria, serif; }
-  .mono { font-family: Consolas, "Cascadia Mono", "Courier New", monospace; }
   .canvas {
     width: 1080px;
     height: 1080px;
     position: relative;
+    overflow: hidden;
+    background: #F7F5EF;
+    color: #111614;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    padding: 40px 44px 30px;
     display: flex;
     flex-direction: column;
-    overflow: hidden;
-    background: var(--ivory);
+    justify-content: space-between;
   }
-  .gold-hairline {
-    height: 3px;
-    background: linear-gradient(90deg, var(--gold) 0%, var(--gold-light) 55%, rgba(197,155,67,0.2) 100%);
+  .grain::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    opacity: 0.03;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    z-index: 50;
   }
-  .badge-gold {
+  .top-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+  }
+  .series-tag {
     display: inline-flex;
     align-items: center;
-    padding: 7px 16px;
-    border-radius: 999px;
-    background: var(--gold-tint);
-    border: 1px solid var(--gold-rule);
-    color: var(--emerald);
-    font-size: 13.5px;
+    gap: 10px;
+    background: #0B3D2E;
+    color: #FFFFFF;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12.5px;
     font-weight: 700;
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
-  }
-  .badge-emerald {
-    display: inline-flex;
-    align-items: center;
-    padding: 7px 15px;
-    border-radius: 6px;
-    background: var(--emerald);
-    color: #FFFFFF;
-    font-size: 13.5px;
-    font-weight: 700;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-  }
-  .metric-pill {
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-    padding: 6px 14px;
-    border-radius: 6px;
-    border: 1px solid var(--rule);
-    background: #FFFFFF;
-    font-size: 14.5px;
-    font-weight: 600;
-    color: var(--emerald);
-  }
-  .metric-pill strong { color: #9A7222; font-weight: 800; }
-  .crest-frame {
-    width: 50px;
-    height: 58px;
-    border-radius: 8px;
-    overflow: hidden;
-    background: rgba(255,255,255,0.92);
-    padding: 3px;
-    box-shadow: 0 2px 8px rgba(0,0,0,0.18);
-    flex-shrink: 0;
-  }
-  .crest-frame img { width: 100%; height: 100%; object-fit: contain; }
-  .emblem-badge {
-    width: 62px;
-    height: 62px;
-    border-radius: 14px;
-    background: #FAF9F5;
-    border: 1.5px solid var(--gold);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    padding: 5px;
-    flex-shrink: 0;
-    box-shadow: 0 4px 12px rgba(0,0,0,0.16);
-  }
-  .emblem-badge img { width: 100%; height: 100%; object-fit: contain; }
-  .kw-row { display: flex; flex-wrap: wrap; gap: 9px; margin-top: 16px; }
-  .kw-chip {
-    padding: 5px 13px;
-    border-radius: 6px;
-    background: rgba(10, 59, 45, 0.06);
-    border: 1px solid rgba(10, 59, 45, 0.14);
-    color: var(--emerald);
-    font-size: 13.5px;
-    font-weight: 600;
-  }
-  .doi-text { font-size: 13.5px; color: var(--muted); word-break: break-all; }
-"""
-
-TEMPLATES: dict[str, str] = {
-    "research_spotlight": """<!DOCTYPE html>
-<html lang="en">
-<head><meta charset="utf-8"><style>
-{{ base_css }}
-  .masthead {
-    background: linear-gradient(135deg, var(--emerald-deep) 0%, var(--emerald) 65%, var(--emerald-mid) 100%);
-    color: #FFFFFF;
-    padding: 26px 46px 24px;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-  }
-  .masthead-left { display: flex; align-items: center; gap: 16px; }
-  .brand-title { font-size: 26px; font-weight: 700; color: #FFFFFF; line-height: 1.1; }
-  .brand-sub { font-size: 12.5px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--gold-light); margin-top: 4px; font-weight: 600; }
-  .issue-tag { text-align: right; }
-  .issue-tag .series { font-size: 13.5px; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase; color: var(--gold-light); }
-  .issue-tag .post-code { font-size: 13.5px; color: rgba(255,255,255,0.78); margin-top: 4px; }
-  .body-wrap {
-    flex: 1;
-    padding: 32px 46px 26px;
-    display: flex;
-    flex-direction: column;
-    gap: 20px;
-  }
-  .top-meta { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
-  .metrics-row { display: flex; align-items: center; gap: 9px; }
-  .headline { font-size: {{ title_size }}px; line-height: 1.22; color: var(--ink); font-weight: 700; }
-  .journal-line { margin-top: 12px; display: flex; align-items: center; gap: 10px; font-size: 18px; color: var(--emerald); font-weight: 600; }
-  .journal-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--gold); }
-  .summary-card {
-    flex: 1;
-    background: #FFFFFF;
-    border: 1px solid var(--rule);
-    border-left: 5px solid var(--gold);
-    border-radius: 10px;
-    padding: 22px 26px;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    box-shadow: 0 8px 24px rgba(10, 59, 45, 0.05);
-  }
-  .summary-label { font-size: 12.5px; font-weight: 800; letter-spacing: 0.16em; text-transform: uppercase; color: #9A7222; margin-bottom: 10px; }
-  .summary-text { font-size: 20.5px; line-height: 1.56; color: #253631; }
-  .author-strip {
-    padding-top: 16px;
-    border-top: 1px solid var(--rule);
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 16px;
-  }
-  .author-eyebrow { font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.15em; color: var(--muted); margin-bottom: 4px; }
-  .author-names { font-size: 21px; font-weight: 700; color: var(--emerald); }
-  .author-dept { font-size: 14.5px; color: var(--muted); margin-top: 2px; }
-  .footer {
-    background: #F1EFE7;
-    border-top: 1px solid var(--rule);
-    padding: 15px 46px;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-  }
-  .footer-inst { font-size: 13.5px; font-weight: 700; color: var(--emerald); }
-</style></head>
-<body>
-<div class="canvas">
-  <div class="masthead">
-    <div class="masthead-left">
-      {% if assets.logo_mark_uri %}
-      <div class="emblem-badge"><img src="{{ assets.logo_mark_uri }}" alt="ACU PharmaceutX Hub"></div>
-      {% endif %}
-      <div>
-        <div class="brand-title serif">ACU PharmaceutX Hub</div>
-        <div class="brand-sub">Scientific Magazine &bull; Faculty of Pharmacy</div>
-      </div>
-    </div>
-    <div style="display:flex;align-items:center;gap:16px;">
-      <div class="issue-tag">
-        <div class="series">Paper Spotlight</div>
-        <div class="post-code mono">{{ post_id }} &bull; {{ year }}</div>
-      </div>
-      {% if assets.acu_crest_uri %}
-      <div class="crest-frame"><img src="{{ assets.acu_crest_uri }}" alt="ACU"></div>
-      {% endif %}
-    </div>
-  </div>
-  <div class="gold-hairline"></div>
-
-  <div class="body-wrap">
-    <div class="top-meta">
-      <span class="badge-gold">{{ focus_tag }}</span>
-      <div class="metrics-row">
-        {% if quartile and quartile != 'Unranked' %}
-        <span class="metric-pill">Rank <strong>{{ quartile }}</strong></span>
-        {% endif %}
-        {% if impact_factor %}
-        <span class="metric-pill">IF <strong>{{ impact_factor }}</strong></span>
-        {% endif %}
-        <span class="metric-pill">{{ article_category }}</span>
-      </div>
-    </div>
-
-    <div>
-      <h1 class="headline serif">{{ title }}</h1>
-      <div class="journal-line">
-        <span>{{ journal }}</span>
-        <span class="journal-dot"></span>
-        <span>{{ year }}</span>
-      </div>
-    </div>
-
-    <div class="summary-card">
-      <div class="summary-label">Verified Research Highlight</div>
-      <p class="summary-text">{{ summary }}</p>
-      {% if card_keywords %}
-      <div class="kw-row">
-        {% for kw in card_keywords %}<span class="kw-chip">{{ kw }}</span>{% endfor %}
-      </div>
-      {% endif %}
-    </div>
-
-    <div class="author-strip">
-      <div>
-        <div class="author-eyebrow">ACU Department Researcher{{ 's' if acu_authors|length > 1 else '' }}</div>
-        <div class="author-names">{{ authors_formatted }}</div>
-        <div class="author-dept">{{ author_roles_summary }} &bull; Dept. of Pharmaceutics, ACU</div>
-      </div>
-      <div class="badge-emerald">From Our Labs</div>
-    </div>
-  </div>
-
-  <div class="footer">
-    <div class="footer-inst">fb.com/acu.pharmaceutx.hub.2026 &bull; Research &middot; Education &middot; Innovation</div>
-    <div class="doi-text mono">{{ display_doi }}</div>
-  </div>
-</div>
-</body></html>""",
-
-    "clinical_impact_card": """<!DOCTYPE html>
-<html lang="en">
-<head><meta charset="utf-8"><style>
-{{ base_css }}
-  .layout { flex: 1; display: flex; height: 100%; }
-  .rail {
-    width: 248px;
-    background: linear-gradient(180deg, var(--emerald-deep) 0%, var(--emerald) 60%, #0F4736 100%);
-    color: #FFFFFF;
-    padding: 30px 22px;
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
-    border-right: 4px solid var(--gold);
-  }
-  .rail-brand { display: flex; flex-direction: column; align-items: flex-start; gap: 12px; }
-  .rail-title { font-size: 24px; font-weight: 700; line-height: 1.15; }
-  .rail-sub { font-size: 11px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--gold-light); font-weight: 700; }
-  .rail-stats { display: flex; flex-direction: column; gap: 15px; margin: 20px 0; }
-  .stat-box { background: rgba(255,255,255,0.07); border: 1px solid rgba(197,155,67,0.38); border-radius: 10px; padding: 14px 16px; }
-  .stat-label { font-size: 11px; text-transform: uppercase; letter-spacing: 0.16em; color: var(--gold-light); font-weight: 700; }
-  .stat-val { font-size: 27px; font-weight: 700; color: #FFFFFF; margin-top: 4px; line-height: 1.1; }
-  .stat-sub { font-size: 13px; color: rgba(255,255,255,0.78); margin-top: 4px; }
-  .rail-foot { display: flex; align-items: center; gap: 12px; padding-top: 16px; border-top: 1px solid rgba(255,255,255,0.16); }
-  .rail-foot-text { font-size: 12.5px; line-height: 1.35; color: rgba(255,255,255,0.86); }
-  .main { flex: 1; display: flex; flex-direction: column; justify-content: space-between; background: var(--ivory); }
-  .hero-strip {
-    height: 108px;
-    position: relative;
-    overflow: hidden;
-    background: var(--emerald);
-    display: flex;
-    align-items: flex-end;
-    padding: 18px 36px;
-  }
-  .hero-strip img.bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0.34; }
-  .hero-strip .scrim { position: absolute; inset: 0; background: linear-gradient(90deg, rgba(6,40,30,0.92) 0%, rgba(10,59,45,0.72) 60%, rgba(10,59,45,0.45) 100%); }
-  .hero-content { position: relative; z-index: 2; }
-  .hero-eyebrow { font-size: 12.5px; font-weight: 800; letter-spacing: 0.18em; text-transform: uppercase; color: var(--gold-light); }
-  .hero-focus { font-size: 22px; font-weight: 700; color: #FFFFFF; margin-top: 4px; }
-  .main-body {
-    flex: 1;
-    padding: 30px 36px 24px;
-    display: flex;
-    flex-direction: column;
-    gap: 18px;
-  }
-  .headline { font-size: {{ title_size - 1 }}px; line-height: 1.22; font-weight: 700; color: var(--ink); }
-  .journal-tag { margin-top: 10px; font-size: 17.5px; font-weight: 600; color: var(--emerald); }
-  .impact-box {
-    flex: 1;
-    background: #FFFFFF;
-    border: 1px solid var(--rule);
-    border-top: 4px solid var(--emerald);
-    border-radius: 10px;
-    padding: 22px 24px;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-  }
-  .impact-kicker { font-size: 12.5px; font-weight: 800; letter-spacing: 0.15em; text-transform: uppercase; color: #9A7222; margin-bottom: 10px; }
-  .impact-copy { font-size: 20px; line-height: 1.56; color: #263832; }
-  .author-block {
-    padding: 16px 20px;
-    background: var(--gold-tint);
-    border: 1px solid var(--gold-rule);
-    border-radius: 10px;
-  }
-  .author-block .lbl { font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase; font-weight: 700; color: #8A651D; }
-  .author-block .nm { font-size: 21px; font-weight: 700; color: var(--emerald); margin-top: 4px; }
-  .author-block .rl { font-size: 14px; color: var(--muted); margin-top: 3px; }
-  .main-foot { padding: 14px 36px; border-top: 1px solid var(--rule); background: #F1EFE7; display: flex; justify-content: space-between; align-items: center; }
-</style></head>
-<body>
-<div class="canvas">
-  <div class="layout">
-    <aside class="rail">
-      <div class="rail-brand">
-        {% if assets.logo_mark_uri %}
-        <div class="emblem-badge" style="width:72px;height:72px;"><img src="{{ assets.logo_mark_uri }}" alt="Logo"></div>
-        {% endif %}
-        <div>
-          <div class="rail-title serif">ACU<br>PharmaceutX<br>Hub</div>
-          <div class="rail-sub" style="margin-top:8px;">Scientific Magazine</div>
-        </div>
-      </div>
-
-      <div class="rail-stats">
-        {% if quartile and quartile != 'Unranked' %}
-        <div class="stat-box">
-          <div class="stat-label">Journal Quartile</div>
-          <div class="stat-val serif">{{ quartile }}</div>
-          <div class="stat-sub">Peer-Reviewed Venue</div>
-        </div>
-        {% endif %}
-        {% if impact_factor %}
-        <div class="stat-box">
-          <div class="stat-label">Impact Factor</div>
-          <div class="stat-val serif">{{ impact_factor }}</div>
-          <div class="stat-sub">Published {{ year }}</div>
-        </div>
-        {% endif %}
-        <div class="stat-box">
-          <div class="stat-label">Study Format</div>
-          <div class="stat-val" style="font-size:19px;">{{ article_category }}</div>
-          <div class="stat-sub mono">{{ post_id }}</div>
-        </div>
-      </div>
-
-      <div class="rail-foot">
-        {% if assets.acu_crest_uri %}
-        <div class="crest-frame" style="width:44px;height:52px;"><img src="{{ assets.acu_crest_uri }}" alt="ACU"></div>
-        {% endif %}
-        <div class="rail-foot-text">Pharmaceutics Dept.<br>Faculty of Pharmacy<br>Ahram Canadian Univ.</div>
-      </div>
-    </aside>
-
-    <main class="main">
-      <div class="hero-strip">
-        {% if assets.banner_uri %}<img class="bg" src="{{ assets.banner_uri }}" alt="">{% endif %}
-        <div class="scrim"></div>
-        <div class="hero-content">
-          <div class="hero-eyebrow">Translational &amp; Therapeutic Focus</div>
-          <div class="hero-focus">{{ focus_tag }}</div>
-        </div>
-      </div>
-
-      <div class="main-body">
-        <div>
-          <h1 class="headline serif">{{ title }}</h1>
-          <div class="journal-tag">{{ journal }} &bull; {{ year }}</div>
-        </div>
-
-        <div class="impact-box">
-          <div class="impact-kicker">Formulation &amp; Clinical Relevance</div>
-          <p class="impact-copy">{{ summary }}</p>
-          {% if card_keywords %}
-          <div class="kw-row">
-            {% for kw in card_keywords %}<span class="kw-chip">{{ kw }}</span>{% endfor %}
-          </div>
-          {% endif %}
-        </div>
-
-        <div class="author-block">
-          <div class="lbl">ACU Faculty Author{{ 's' if acu_authors|length > 1 else '' }}</div>
-          <div class="nm">{{ authors_formatted }}</div>
-          <div class="rl">{{ author_roles_summary }} &bull; Dept. of Pharmaceutics &amp; Pharmaceutical Technology</div>
-        </div>
-      </div>
-
-      <div class="main-foot">
-        <span style="font-size:13px;font-weight:700;color:var(--emerald);">fb.com/acu.pharmaceutx.hub.2026</span>
-        <span class="doi-text mono">{{ display_doi }}</span>
-      </div>
-    </main>
-  </div>
-</div>
-</body></html>""",
-
-    "joint_collaboration_feature": """<!DOCTYPE html>
-<html lang="en">
-<head><meta charset="utf-8"><style>
-{{ base_css }}
-  .top-band {
-    background: var(--emerald-deep);
-    color: #FFFFFF;
-    padding: 24px 44px 22px;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-  }
-  .top-left { display: flex; align-items: center; gap: 15px; }
-  .mag-name { font-size: 25px; font-weight: 700; }
-  .mag-tag { font-size: 12px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--gold-light); margin-top: 4px; font-weight: 700; }
-  .collab-pill {
-    padding: 8px 16px;
+    padding: 8px 15px;
     border-radius: 999px;
-    border: 1.5px solid var(--gold);
-    background: rgba(197,155,67,0.16);
-    color: var(--gold-light);
+    letter-spacing: 0.07em;
+  }
+  .series-tag .dot { width: 8px; height: 8px; border-radius: 50%; background: #C8F542; flex-shrink: 0; }
+  .q-pill {
+    font-family: 'JetBrains Mono', monospace;
     font-size: 13px;
+    font-weight: 700;
+    color: #0B3D2E;
+    background: #C8F542;
+    padding: 7px 14px;
+    border-radius: 999px;
+    white-space: nowrap;
+  }
+  .hero-split {
+    margin-top: 24px;
+    display: grid;
+    grid-template-columns: 1.12fr 0.88fr;
+    gap: 28px;
+    align-items: stretch;
+    flex: 1;
+    min-height: 0;
+  }
+  .copy-col {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 18px;
+    min-height: 0;
+  }
+  .big-q {
+    font-family: 'Bricolage Grotesque', sans-serif;
+    font-size: {{ hook_size }}px;
     font-weight: 800;
-    letter-spacing: 0.13em;
+    line-height: 1.03;
+    letter-spacing: -0.032em;
+    color: #111614;
+  }
+  .big-q mark {
+    background: #C8F542;
+    color: #0B3D2E;
+    padding: 1px 8px;
+    border-radius: 6px;
+    -webkit-box-decoration-break: clone;
+    box-decoration-break: clone;
+  }
+  .micro-specs {
+    display: flex;
+    gap: 9px;
+    flex-wrap: wrap;
+    margin-top: 22px;
+  }
+  .micro-chip {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11.5px;
+    font-weight: 700;
+    color: #0B3D2E;
+    background: #E5F2EB;
+    border: 1px solid rgba(11, 61, 46, 0.25);
+    padding: 6px 11px;
+    border-radius: 6px;
+  }
+  .what-solved {
+    background: #FFFFFF;
+    border-left: 5px solid #0B3D2E;
+    border-radius: 0 12px 12px 0;
+    padding: 19px 21px;
+    box-shadow: 0 6px 20px rgba(11, 61, 46, 0.06);
+  }
+  .what-solved .k {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11.5px;
+    font-weight: 700;
+    color: #0B3D2E;
+    letter-spacing: 0.1em;
     text-transform: uppercase;
   }
-  .content {
-    flex: 1;
-    padding: 28px 44px 24px;
+  .what-solved p {
+    margin-top: 7px;
+    font-size: 16.5px;
+    line-height: 1.46;
+    color: #21302B;
+    font-weight: 500;
+  }
+  .photo-col {
     display: flex;
     flex-direction: column;
-    gap: 18px;
+    gap: 14px;
+    min-height: 0;
   }
-  .meta-bar { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
-  .headline { font-size: {{ title_size }}px; line-height: 1.22; font-weight: 700; color: var(--ink); }
-  .journal-strip { margin-top: 10px; font-size: 17.5px; color: var(--emerald); font-weight: 600; }
-  .authors-grid {
-    display: grid;
-    grid-template-columns: repeat({{ 2 if acu_authors|length >= 2 else 1 }}, 1fr);
-    gap: 16px;
-  }
-  .author-card {
-    background: #FFFFFF;
-    border: 1px solid var(--rule);
-    border-top: 4px solid var(--gold);
-    border-radius: 10px;
-    padding: 16px 18px;
-    box-shadow: 0 6px 18px rgba(10,59,45,0.05);
-  }
-  .author-role { font-size: 11.5px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.12em; color: #9A7222; }
-  .author-full { font-size: 19.5px; font-weight: 700; color: var(--emerald); margin-top: 5px; line-height: 1.2; }
-  .author-affil { font-size: 13.5px; color: var(--muted); margin-top: 4px; }
-  .takeaway-panel {
+  .doc-photo {
     flex: 1;
-    background: linear-gradient(135deg, #F5EFE0 0%, #FAF7EE 100%);
-    border: 1px solid var(--gold-rule);
-    border-radius: 10px;
-    padding: 20px 24px;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
+    min-height: 0;
+    border-radius: 16px;
+    overflow: hidden;
+    border: 1.5px solid rgba(11, 61, 46, 0.2);
+    background: #E6E3DC;
   }
-  .takeaway-kicker { font-size: 12.5px; font-weight: 800; letter-spacing: 0.16em; text-transform: uppercase; color: var(--emerald); margin-bottom: 8px; }
-  .takeaway-text { font-size: 20px; line-height: 1.54; color: #20312B; }
-  .footer {
-    background: #ECEAE1;
-    border-top: 1px solid var(--rule);
-    padding: 14px 44px;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
+  .doc-photo img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center 22%;
+    display: block;
   }
-</style></head>
-<body>
-<div class="canvas">
-  <div class="top-band">
-    <div class="top-left">
-      {% if assets.logo_mark_uri %}
-      <div class="emblem-badge" style="width:58px;height:58px;"><img src="{{ assets.logo_mark_uri }}" alt="Logo"></div>
-      {% endif %}
-      <div>
-        <div class="mag-name serif">ACU PharmaceutX Hub</div>
-        <div class="mag-tag">Pharmaceutics Department &bull; Faculty of Pharmacy</div>
-      </div>
-    </div>
-    <div style="display:flex;align-items:center;gap:14px;">
-      <div class="collab-pill">Joint Departmental Research</div>
-      {% if assets.acu_crest_uri %}
-      <div class="crest-frame" style="width:46px;height:54px;"><img src="{{ assets.acu_crest_uri }}" alt="ACU"></div>
-      {% endif %}
-    </div>
-  </div>
-  <div class="gold-hairline"></div>
-
-  <div class="content">
-    <div class="meta-bar">
-      <span class="badge-gold">{{ focus_tag }}</span>
-      <div style="display:flex;gap:9px;">
-        {% if quartile and quartile != 'Unranked' %}
-        <span class="metric-pill">Rank <strong>{{ quartile }}</strong></span>
-        {% endif %}
-        {% if impact_factor %}
-        <span class="metric-pill">IF <strong>{{ impact_factor }}</strong></span>
-        {% endif %}
-        <span class="metric-pill mono">{{ post_id }}</span>
-      </div>
-    </div>
-
-    <div>
-      <h1 class="headline serif">{{ title }}</h1>
-      <div class="journal-strip">{{ journal }} &bull; {{ year }} &bull; {{ article_category }}</div>
-    </div>
-
-    <div class="authors-grid">
-      {% for au in acu_authors %}
-      <div class="author-card">
-        <div class="author-role">{{ au.role }}</div>
-        <div class="author-full">{{ au.titled_name }}</div>
-        <div class="author-affil">Dept. of Pharmaceutics &amp; Pharmaceutical Technology, ACU</div>
-      </div>
-      {% endfor %}
-    </div>
-
-    <div class="takeaway-panel">
-      <div class="takeaway-kicker">Verified Study Overview</div>
-      <p class="takeaway-text">{{ summary }}</p>
-      {% if card_keywords %}
-      <div class="kw-row" style="margin-top:14px;">
-        {% for kw in card_keywords %}
-        <span class="kw-chip" style="background:#FFFFFF;">{{ kw }}</span>
-        {% endfor %}
-      </div>
-      {% endif %}
-    </div>
-  </div>
-
-  <div class="footer">
-    <span style="font-size:13.5px;font-weight:700;color:var(--emerald);">fb.com/acu.pharmaceutx.hub.2026 &bull; Scientific Magazine</span>
-    <span class="doi-text mono">{{ display_doi }}</span>
-  </div>
-</div>
-</body></html>""",
-
-    "visual_abstract_accent": """<!DOCTYPE html>
-<html lang="en">
-<head><meta charset="utf-8"><style>
-{{ base_css }}
-  .bg-hex { position: absolute; top: 80px; right: -20px; width: 340px; height: 340px; opacity: 0.07; pointer-events: none; }
-  .header {
-    padding: 22px 44px 16px;
-    border-bottom: 2px solid var(--gold);
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    background: #FFFFFF;
-  }
-  .header-left { display: flex; align-items: center; gap: 14px; }
-  .header-logo { height: 58px; width: auto; mix-blend-mode: multiply; }
-  .header-title { font-size: 24px; font-weight: 700; color: var(--emerald); }
-  .header-sub { font-size: 12px; letter-spacing: 0.2em; text-transform: uppercase; color: #9A7222; font-weight: 700; margin-top: 3px; }
-  .body {
-    flex: 1;
-    padding: 24px 44px 20px;
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
-    position: relative;
-    z-index: 2;
-  }
-  .headline { margin-top: 12px; font-size: {{ title_size }}px; line-height: 1.2; font-weight: 700; color: var(--ink); }
-  .sub-meta { margin-top: 10px; font-size: 17px; font-weight: 600; color: var(--emerald); }
-  .steps { margin-top: 16px; display: flex; flex-direction: column; gap: 13px; }
-  .step-card {
-    display: flex;
-    align-items: flex-start;
-    gap: 16px;
-    background: #FFFFFF;
-    border: 1px solid var(--rule);
-    border-radius: 10px;
-    padding: 15px 18px;
-    box-shadow: 0 4px 14px rgba(10,59,45,0.04);
-  }
-  .step-num {
-    width: 38px; height: 38px; border-radius: 8px; background: var(--emerald); color: var(--gold-light);
-    font-size: 17px; font-weight: 800; display: flex; align-items: center; justify-content: center; flex-shrink: 0;
-  }
-  .step-label { font-size: 12px; font-weight: 800; letter-spacing: 0.16em; text-transform: uppercase; color: #9A7222; margin-bottom: 4px; }
-  .step-text { font-size: 16.5px; line-height: 1.44; color: #21322C; }
-  .bottom-bar {
-    background: var(--emerald);
+  .author-badge {
+    background: #0B3D2E;
     color: #FFFFFF;
-    padding: 16px 44px;
+    border-radius: 14px;
+    padding: 17px 19px;
+    flex-shrink: 0;
+  }
+  .author-badge .ey {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    color: #C8F542;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+  .author-badge .nm-list {
+    margin-top: 6px;
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+  }
+  .author-badge .nm {
+    font-family: 'Bricolage Grotesque', sans-serif;
+    font-size: {{ author_font_size }}px;
+    font-weight: 700;
+    line-height: 1.22;
+    color: #FFFFFF;
+  }
+  .author-badge .jn {
+    margin-top: 7px;
+    padding-top: 7px;
+    border-top: 1px solid rgba(255, 255, 255, 0.18);
+    font-size: 13px;
+    color: rgba(255, 255, 255, 0.84);
+    line-height: 1.3;
+  }
+  .foot {
+    margin-top: 20px;
+    padding-top: 14px;
+    border-top: 1px solid rgba(17, 22, 20, 0.16);
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: 16px;
+    gap: 14px;
   }
-  .bottom-authors { font-size: 17px; font-weight: 700; }
-  .bottom-doi { font-size: 13.5px; color: var(--gold-light); }
+  .brand-mini {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .brand-mini img.emb {
+    width: 34px;
+    height: 34px;
+    object-fit: contain;
+    mix-blend-mode: multiply;
+  }
+  .brand-name {
+    font-weight: 800;
+    font-size: 15px;
+    color: #0B3D2E;
+    line-height: 1.15;
+  }
+  .cta-note {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    font-weight: 700;
+    color: #4E5F59;
+    margin-top: 2px;
+  }
+  .inst-lockup {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    flex-shrink: 0;
+  }
+  .inst-lockup img.uni-logo {
+    height: 36px;
+    width: auto;
+    object-fit: contain;
+    display: block;
+    mix-blend-mode: normal !important;
+  }
+  .inst-lockup img.fac-seal {
+    width: 40px;
+    height: 40px;
+    object-fit: contain;
+    display: block;
+    mix-blend-mode: normal !important;
+  }
+  .inst-div {
+    width: 1px;
+    height: 28px;
+    background: rgba(11, 61, 46, 0.24);
+    flex-shrink: 0;
+  }
 </style></head>
 <body>
-<div class="canvas">
-  <svg class="bg-hex" viewBox="0 0 200 200" fill="none" stroke="#0A3B2D" stroke-width="2">
-    <polygon points="100,15 170,55 170,135 100,175 30,135 30,55"/>
-    <circle cx="100" cy="15" r="7" fill="#C59B43"/><circle cx="170" cy="55" r="7" fill="#0A3B2D"/>
-    <circle cx="170" cy="135" r="7" fill="#C59B43"/><circle cx="100" cy="175" r="7" fill="#0A3B2D"/>
-    <circle cx="30" cy="135" r="7" fill="#C59B43"/><circle cx="30" cy="55" r="7" fill="#0A3B2D"/>
-  </svg>
-  <div class="header">
-    <div class="header-left">
-      {% if assets.logo_mark_uri %}<img class="header-logo" src="{{ assets.logo_mark_uri }}" alt="Logo">{% endif %}
+<div class="canvas grain">
+  <div class="top-bar">
+    <span class="series-tag"><span class="dot"></span>{{ series_label }}</span>
+    <span class="q-pill">{{ metrics_pill }}</span>
+  </div>
+
+  <div class="hero-split">
+    <div class="copy-col">
       <div>
-        <div class="header-title serif">ACU PharmaceutX Hub</div>
-        <div class="header-sub">Visual Abstract &bull; Scientific Magazine</div>
+        <h1 class="big-q">{{ hook_html | safe }}</h1>
+        <div class="micro-specs">
+          {% for chip in chips %}
+          <span class="micro-chip">{{ chip }}</span>
+          {% endfor %}
+        </div>
+      </div>
+      <div class="what-solved">
+        <div class="k">THE ACU BREAKTHROUGH</div>
+        <p>{{ breakthrough_html | safe }}</p>
       </div>
     </div>
-    <div style="display:flex;align-items:center;gap:12px;">
-      {% if quartile and quartile != 'Unranked' %}
-      <span class="metric-pill"><strong>{{ quartile }}</strong>{% if impact_factor %} &middot; IF {{ impact_factor }}{% endif %}</span>
-      {% endif %}
-      {% if assets.acu_crest_uri %}<div class="crest-frame" style="width:44px;height:52px;"><img src="{{ assets.acu_crest_uri }}" alt="ACU"></div>{% endif %}
+
+    <div class="photo-col">
+      <div class="doc-photo"><img src="{{ photo_uri }}" alt="ACU Pharmaceutics Research"></div>
+      <div class="author-badge">
+        <div class="ey">{{ author_eyebrow }}</div>
+        <div class="nm-list">
+          {% for au in acu_authors %}
+          <div class="nm">{{ au.titled_name }}</div>
+          {% endfor %}
+        </div>
+        <div class="jn">{{ journal_short }} ({{ year }})</div>
+      </div>
     </div>
   </div>
-  <div class="body">
-    <div>
-      <span class="badge-gold">{{ focus_tag }} &bull; {{ post_id }}</span>
-      <h1 class="headline serif">{{ title }}</h1>
-      <div class="sub-meta">{{ journal }} ({{ year }})</div>
+
+  <div class="foot">
+    <div class="brand-mini">
+      <img class="emb" src="{{ media.logo_emblem }}" alt="ACU PharmaceutX Hub">
+      <div>
+        <div class="brand-name">ACU PharmaceutX Hub</div>
+        <div class="cta-note">READ FULL PAPER &amp; DOI IN CAPTION &darr;</div>
+      </div>
     </div>
-    <div class="steps">
-      <div class="step-card"><div class="step-num">01</div><div><div class="step-label">Scientific Challenge</div><div class="step-text">{{ step_challenge }}</div></div></div>
-      <div class="step-card"><div class="step-num">02</div><div><div class="step-label">Formulation &amp; Analytical Approach</div><div class="step-text">{{ step_approach }}</div></div></div>
-      <div class="step-card"><div class="step-num">03</div><div><div class="step-label">Key Takeaway</div><div class="step-text">{{ step_takeaway }}</div></div></div>
+    <div class="inst-lockup">
+      <img class="uni-logo" src="{{ media.acu_uni_full }}" alt="Ahram Canadian University">
+      <span class="inst-div"></span>
+      <img class="fac-seal" src="{{ media.faculty_seal }}" alt="Faculty of Pharmacy ACU">
     </div>
-  </div>
-  <div class="bottom-bar">
-    <div>
-      <div class="bottom-authors">{{ authors_formatted }}</div>
-      <div style="font-size:13px;color:rgba(255,255,255,0.78);margin-top:2px;">Pharmaceutics Dept., Faculty of Pharmacy, Ahram Canadian University</div>
-    </div>
-    <div class="bottom-doi mono">{{ display_doi }}</div>
   </div>
 </div>
-</body></html>""",
-}
+</body></html>"""
 
 
-def render_facebook_card(
+def _shorten_journal(journal: str) -> str:
+    j = journal.strip()
+    if len(j) <= 44:
+        return j
+    j = j.replace("International Journal of ", "Int. J. ")
+    j = j.replace("Journal of ", "J. ")
+    j = j.replace("Pharmaceutical ", "Pharm. ")
+    if len(j) > 46:
+        j = j[:44].rsplit(" ", 1)[0] + "…"
+    return j
+
+
+def build_card_context(
     row: dict[str, Any],
     enriched: dict[str, Any],
-    assets: dict[str, str],
-    template_override: str = "auto",
-    browser_context=None,
-) -> dict[str, str]:
-    """Render a crisp 1080x1080 Facebook PNG card for one post."""
+    media: dict[str, str],
+    font_css: str,
+) -> dict[str, Any]:
     post_id = str(row["Post_ID"]).strip()
-    title = str(row.get("Title", "")).strip()
-    journal = str(row.get("Journal", "")).strip()
-    year = str(row.get("Year", "")).strip()
-    quartile = str(row.get("Quartile", "")).strip()
+    title = str(row["Title"]).strip()
+    abstract = str(enriched.get("abstract", "")).strip()
+    journal = str(row.get("Journal") or enriched.get("journal") or "Peer-Reviewed Journal").strip()
+    year = str(row.get("Year") or enriched.get("year") or "2026").strip()
     impact_factor = str(row.get("IF", "")).strip()
+    quartile = str(row.get("Quartile", "")).strip()
+
     acu_authors = parse_researchers_and_degrees(row.get("Researchers", ""), row.get("Degrees", ""))
-    authors_formatted = (
-        " & ".join(a["titled_name"] for a in acu_authors)
-        if len(acu_authors) <= 2
-        else ", ".join(a["titled_name"] for a in acu_authors)
-    )
-    author_roles_summary = " / ".join(dict.fromkeys(a["role"] for a in acu_authors))
-    abstract = enriched.get("verified_abstract", "")
-    keywords = enriched.get("keywords", [])
-    canonical_url = enriched.get("canonical_url") or canonical_paper_url(
-        row.get("DOI", ""), row.get("Link", "")
-    )
-    display_doi = (
-        f"doi.org/{enriched['doi']}"
-        if enriched.get("doi")
-        else (canonical_url.replace("https://", "")[:48] if canonical_url else "ACU Faculty of Pharmacy")
-    )
+    author_count = len(acu_authors)
+    is_joint = author_count >= 2 or str(row.get("Joint_Paper", "")).strip().lower() == "yes"
 
-    template_name = choose_template(row, enriched, template_override)
-    focus_tag = _extract_focus_tag(title, keywords)
-    summary = _extract_card_summary(title, abstract, max_chars=560)
-    card_keywords = [k for k in keywords if 3 <= len(k) <= 32][:4]
-    step_challenge, step_approach, step_takeaway = _extract_three_steps(title, abstract)
+    # Series pill
+    if author_count >= 3:
+        series_label = f"JOINT ACU RESEARCH ({author_count} AUTHORS) • {post_id}"
+        author_eyebrow = f"ACU DEPARTMENT TEAM ({author_count} AUTHORS)"
+        author_font_size = 16
+    elif author_count == 2:
+        series_label = f"JOINT ACU RESEARCH • {post_id}"
+        author_eyebrow = "ACU RESEARCHERS (JOINT STUDY)"
+        author_font_size = 18
+    else:
+        series_label = f"FROM OUR LABS • {post_id}"
+        author_eyebrow = "ACU RESEARCHER"
+        author_font_size = 20
 
-    env = Environment(autoescape=True)
-    html_doc = env.from_string(TEMPLATES[template_name]).render(
-        base_css=BASE_CSS,
-        post_id=post_id,
-        title=title,
-        title_size=_title_font_size(title, template_name),
-        journal=journal,
-        year=year,
-        quartile=quartile,
-        impact_factor=impact_factor,
-        article_category=enriched.get("article_category", "Original Research"),
-        acu_authors=acu_authors,
-        authors_formatted=authors_formatted,
-        author_roles_summary=author_roles_summary,
-        focus_tag=focus_tag,
-        summary=summary,
-        card_keywords=card_keywords,
-        step_challenge=step_challenge,
-        step_approach=step_approach,
-        step_takeaway=step_takeaway,
-        display_doi=display_doi,
-        assets=assets,
-    )
+    # Metrics pill
+    metric_parts: list[str] = []
+    if quartile and quartile.lower() != "unranked":
+        metric_parts.append(quartile)
+    if impact_factor:
+        metric_parts.append(f"IF {impact_factor}")
+    if year:
+        metric_parts.append(year)
+    metrics_pill = " • ".join(metric_parts) if metric_parts else "PEER-REVIEWED"
 
-    out_path = IMAGES_DIR / f"{post_id}_facebook.png"
-    page = browser_context.new_page()
-    page.set_viewport_size({"width": FB_WIDTH, "height": FB_HEIGHT})
-    try:
-        page.set_content(html_doc, wait_until="load")
-        page.screenshot(path=str(out_path), type="png")
-    finally:
-        page.close()
+    curated = CURATED_PAPER_CARDS.get(post_id)
+    if curated:
+        hook_html = curated["hook_html"]
+        chips = curated["chips"]
+        breakthrough_html = curated["breakthrough"]
+        photo_key = curated["photo"]
+    else:
+        hook_html = _build_dynamic_hook_html(title)
+        chips = _infer_spec_chips(title, abstract)
+        breakthrough_html = _extract_breakthrough_summary(title, abstract)
+        photo_key = _select_photo_key(title, is_joint, author_count)
 
-    rel_path = out_path.relative_to(ROOT_DIR).as_posix()
-    logger.info("Rendered %s [%s] (%dx%d) -> %s", post_id, template_name, FB_WIDTH, FB_HEIGHT, rel_path)
-    return {"template": template_name, "facebook": rel_path}
+    plain_hook = re.sub(r"<[^>]+>", "", hook_html)
+    hook_size = _headline_font_size(plain_hook)
+    photo_uri = media.get(photo_key) or media.get("nci") or media.get("tablets") or ""
+
+    return {
+        "font_css": font_css,
+        "media": media,
+        "series_label": series_label,
+        "metrics_pill": metrics_pill,
+        "hook_html": hook_html,
+        "hook_size": hook_size,
+        "chips": chips,
+        "breakthrough_html": breakthrough_html,
+        "photo_uri": photo_uri,
+        "author_eyebrow": author_eyebrow,
+        "acu_authors": acu_authors,
+        "author_font_size": author_font_size,
+        "journal_short": _shorten_journal(journal),
+        "year": year,
+    }
 
 
-def main() -> None:
-    parser = argparse.ArgumentParser(
-        description="Render Facebook 1080x1080 editorial PNG cards via local Playwright."
-    )
-    parser.add_argument("--ids", nargs="*", help="Specific Post_IDs to render (e.g. PHX-001 PHX-018).")
-    parser.add_argument("--limit", type=int, default=None, help="Limit number of rows processed.")
-    parser.add_argument(
-        "--template",
-        choices=("auto",) + TEMPLATE_NAMES,
-        default="auto",
-        help="Override editorial card template (default: auto).",
-    )
-    args = parser.parse_args()
-
+def render_cards(
+    ids: list[str] | None = None,
+    limit: int | None = None,
+    force: bool = False,
+) -> int:
     ensure_dirs()
     df = load_queue()
-    enriched_map: dict[str, Any] = {}
+    enriched_cache: dict[str, Any] = {}
     if ENRICHED_PAPERS_PATH.exists():
-        enriched_map = json.loads(ENRICHED_PAPERS_PATH.read_text(encoding="utf-8"))
+        enriched_cache = json.loads(ENRICHED_PAPERS_PATH.read_text(encoding="utf-8"))
 
-    assets = load_brand_assets()
+    font_css = load_font_face_css()
+    media = load_all_media_uris()
+    env = Environment(autoescape=True)
+    tmpl = env.from_string(APPROVED_P2_T1_TEMPLATE)
 
-    target_indices = list(df.index)
-    if args.ids:
-        wanted = {i.strip().upper() for i in args.ids}
-        target_indices = [idx for idx in df.index if str(df.at[idx, "Post_ID"]).strip().upper() in wanted]
-    elif args.limit is not None:
-        target_indices = target_indices[: args.limit]
+    if ids:
+        target_ids = {i.strip().upper() for i in ids}
+        indices = [idx for idx, r in df.iterrows() if str(r["Post_ID"]).strip().upper() in target_ids]
+    else:
+        indices = list(df.index)
+        if limit is not None:
+            indices = indices[:limit]
 
-    if not target_indices:
-        logger.warning("No matching Post_IDs found.")
-        return
-
+    rendered = 0
     with sync_playwright() as p:
         browser = p.chromium.launch(headless=True)
-        context = browser.new_context()
+        context = browser.new_context(device_scale_factor=1)
         try:
-            for idx in target_indices:
+            for idx in indices:
                 row = df.loc[idx].to_dict()
                 post_id = str(row["Post_ID"]).strip()
-                enriched = enriched_map.get(post_id, {})
-                paths = render_facebook_card(
-                    row=row,
-                    enriched=enriched,
-                    assets=assets,
-                    template_override=args.template,
-                    browser_context=context,
+                out_path = IMAGES_DIR / f"{post_id}_facebook.png"
+                if out_path.exists() and not force:
+                    rel = out_path.relative_to(ROOT_DIR).as_posix()
+                    df.at[idx, "Image_Path"] = rel
+                    logger.info("Skipping %s (already exists; use --force to re-render).", post_id)
+                    continue
+
+                ctx = build_card_context(row, enriched_cache.get(post_id, {}), media, font_css)
+                rendered_html = tmpl.render(**ctx)
+
+                page = context.new_page()
+                page.set_viewport_size({"width": FB_WIDTH, "height": FB_HEIGHT})
+                try:
+                    page.set_content(rendered_html, wait_until="load")
+                    page.evaluate("() => document.fonts.ready")
+                    page.screenshot(path=str(out_path), type="png")
+                finally:
+                    page.close()
+
+                rel = out_path.relative_to(ROOT_DIR).as_posix()
+                df.at[idx, "Image_Path"] = rel
+                rendered += 1
+                logger.info(
+                    "Rendered %s (P2_T1 Approved Agency Theme | %d ACU author(s)) -> %s",
+                    post_id,
+                    len(ctx["acu_authors"]),
+                    rel,
                 )
-                df.at[idx, "Image_Path"] = paths["facebook"]
         finally:
             context.close()
             browser.close()
 
     save_queue(df)
-    try:
-        from sync_schedule import export_excel_workbook
-        export_excel_workbook()
-    except Exception as exc:
-        logger.warning("Could not refresh Excel workbook: %s", exc)
+    logger.info("Visual generation complete. Rendered %d card(s) to %s.", rendered, IMAGES_DIR)
+    return rendered
 
-    logger.info("Facebook visual generation complete for %d post(s).", len(target_indices))
+
+def main() -> None:
+    parser = argparse.ArgumentParser(
+        description="Render 1080x1080 Facebook cards using the approved ACU PharmaceutX Hub agency design system."
+    )
+    parser.add_argument("--ids", nargs="*", help="Specific Post_IDs to render (e.g. PHX-001 PHX-008).")
+    parser.add_argument("--limit", type=int, default=None, help="Limit number of rows from top of queue.")
+    parser.add_argument("--force", action="store_true", help="Re-render even if PNG already exists.")
+    args = parser.parse_args()
+    render_cards(ids=args.ids, limit=args.limit, force=args.force)
 
 
 if __name__ == "__main__":

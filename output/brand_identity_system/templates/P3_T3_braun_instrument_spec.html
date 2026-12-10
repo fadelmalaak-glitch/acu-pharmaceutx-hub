@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><style>
+
+  {{ font_css | safe }}
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body {
+    width: 1080px;
+    height: 1080px;
+    overflow: hidden;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: geometricPrecision;
+  }
+  .canvas {
+    width: 1080px;
+    height: 1080px;
+    position: relative;
+    overflow: hidden;
+  }
+  .grain::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    opacity: 0.032;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    z-index: 50;
+  }
+  .brand-mini {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .brand-mini img.emb {
+    width: 34px;
+    height: 34px;
+    object-fit: contain;
+    mix-blend-mode: multiply;
+  }
+  .brand-mini-dark img.emb {
+    width: 34px;
+    height: 34px;
+    object-fit: contain;
+    mix-blend-mode: normal !important;
+    background: #F6F3EC;
+    border-radius: 7px;
+    padding: 3px;
+  }
+  .crest-mini {
+    height: 36px;
+    width: auto;
+    object-fit: contain;
+    display: block;
+    mix-blend-mode: normal !important;
+  }
+  .inst-lockup {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    flex-shrink: 0;
+  }
+  .inst-lockup img.uni-logo {
+    height: 36px;
+    width: auto;
+    object-fit: contain;
+    display: block;
+    mix-blend-mode: normal !important;
+  }
+  .inst-lockup img.fac-seal {
+    width: 40px;
+    height: 40px;
+    object-fit: contain;
+    display: block;
+    mix-blend-mode: normal !important;
+  }
+  .inst-div {
+    width: 1px;
+    height: 28px;
+    background: rgba(11, 61, 46, 0.24);
+    flex-shrink: 0;
+  }
+  .inst-lockup.dark .inst-div {
+    background: rgba(246, 243, 236, 0.3);
+  }
+
+  .canvas {
+    background: #ECEEEB;
+    color: #151917;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    padding: 42px 46px 34px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+  .top-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-bottom: 18px;
+    border-bottom: 2px solid #151917;
+  }
+  .dot-ind {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    color: #151917;
+  }
+  .dot-ind .led { width: 12px; height: 12px; border-radius: 50%; background: #E8563A; }
+  .title-block {
+    margin-top: 24px;
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 20px;
+  }
+  .inst-name {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 92px;
+    font-weight: 700;
+    line-height: 0.9;
+    letter-spacing: -0.04em;
+    color: #0B3D2E;
+  }
+  .inst-sub {
+    max-width: 520px;
+    font-size: 20px;
+    font-weight: 700;
+    line-height: 1.3;
+    color: #151917;
+    text-align: right;
+  }
+  .macro-frame {
+    margin-top: 24px;
+    height: 365px;
+    border-radius: 10px;
+    overflow: hidden;
+    border: 2px solid #151917;
+    position: relative;
+  }
+  .macro-frame img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+  .hud-tag {
+    position: absolute;
+    bottom: 16px;
+    right: 16px;
+    background: #151917;
+    color: #ECEEEB;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px;
+    padding: 7px 12px;
+    border-radius: 4px;
+  }
+  .specs-3 {
+    margin-top: 22px;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 14px;
+  }
+  .sp {
+    background: #FFFFFF;
+    border: 1.5px solid #151917;
+    border-radius: 8px;
+    padding: 16px 18px;
+  }
+  .sp .k {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    font-weight: 700;
+    color: #E8563A;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+  .sp .v {
+    margin-top: 6px;
+    font-size: 17px;
+    font-weight: 800;
+    color: #0B3D2E;
+  }
+  .sp .d {
+    margin-top: 4px;
+    font-size: 13.5px;
+    color: #4A5A55;
+    line-height: 1.35;
+  }
+  .foot {
+    margin-top: 18px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+</style></head>
+<body>
+<div class="canvas grain">
+  <div class="top-head">
+    <span class="dot-ind"><span class="led"></span>INSTRUMENT OF THE MONTH // SPEC 02</span>
+    <span style="font-family:'JetBrains Mono',monospace;font-size:12.5px;font-weight:700;color:#0B3D2E;">ACU LAB HARDWARE</span>
+  </div>
+
+  <div class="title-block">
+    <div class="inst-name">HPLC</div>
+    <div class="inst-sub">High-Performance Liquid Chromatography &mdash; separating &amp; quantifying drugs down to nanograms.</div>
+  </div>
+
+  <div class="macro-frame">
+    <img src="{{ media.hplc }}" alt="HPLC Autosampler close-up">
+    <div class="hud-tag">AUTOSAMPLER &bull; HIGH-PRESSURE SEPARATION</div>
+  </div>
+
+  <div class="specs-3">
+    <div class="sp">
+      <div class="k">01 // WHAT IT DOES</div>
+      <div class="v">Assay &amp; Purity</div>
+      <div class="d">Measures exact drug concentration inside tablets, micelles &amp; plasma.</div>
+    </div>
+    <div class="sp">
+      <div class="k">02 // KEY OUTPUT</div>
+      <div class="v">Retention Time</div>
+      <div class="d">Peak position identifies the compound; peak area tells you how much.</div>
+    </div>
+    <div class="sp">
+      <div class="k">03 // STUDENT SKILL</div>
+      <div class="v">Industry Must-Have</div>
+      <div class="d">The #1 instrument requested on QC &amp; R&amp;D pharma job interviews.</div>
+    </div>
+  </div>
+
+  <div class="foot">
+    <div class="brand-mini">
+      <img class="emb" src="{{ media.logo_emblem }}" alt="">
+      <div>
+        <div style="font-weight:800;font-size:15px;color:#0B3D2E;">ACU PharmaceutX Hub</div>
+        <div style="font-family:'JetBrains Mono',monospace;font-size:11px;color:#4E5F59;">fb.com/acu.pharmaceutx.hub.2026</div>
+      </div>
+    </div>
+    <div class="inst-lockup">
+      <img class="uni-logo" src="{{ media.acu_uni_full }}" alt="Ahram Canadian University">
+      <span class="inst-div"></span>
+      <img class="fac-seal" src="{{ media.faculty_seal }}" alt="Faculty of Pharmacy ACU">
+    </div>
+  </div>
+</div>
+</body></html>

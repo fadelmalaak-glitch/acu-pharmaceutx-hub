@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><style>
+
+  {{ font_css | safe }}
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body {
+    width: 1080px;
+    height: 1080px;
+    overflow: hidden;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: geometricPrecision;
+  }
+  .canvas {
+    width: 1080px;
+    height: 1080px;
+    position: relative;
+    overflow: hidden;
+  }
+  .grain::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    opacity: 0.032;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    z-index: 50;
+  }
+  .brand-mini {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .brand-mini img.emb {
+    width: 34px;
+    height: 34px;
+    object-fit: contain;
+    mix-blend-mode: multiply;
+  }
+  .brand-mini-dark img.emb {
+    width: 34px;
+    height: 34px;
+    object-fit: contain;
+    mix-blend-mode: normal !important;
+    background: #F6F3EC;
+    border-radius: 7px;
+    padding: 3px;
+  }
+  .crest-mini {
+    height: 36px;
+    width: auto;
+    object-fit: contain;
+    display: block;
+    mix-blend-mode: normal !important;
+  }
+  .inst-lockup {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    flex-shrink: 0;
+  }
+  .inst-lockup img.uni-logo {
+    height: 36px;
+    width: auto;
+    object-fit: contain;
+    display: block;
+    mix-blend-mode: normal !important;
+  }
+  .inst-lockup img.fac-seal {
+    width: 40px;
+    height: 40px;
+    object-fit: contain;
+    display: block;
+    mix-blend-mode: normal !important;
+  }
+  .inst-div {
+    width: 1px;
+    height: 28px;
+    background: rgba(11, 61, 46, 0.24);
+    flex-shrink: 0;
+  }
+  .inst-lockup.dark .inst-div {
+    background: rgba(246, 243, 236, 0.3);
+  }
+
+  .canvas {
+    background: #0B3D2E;
+    color: #F7F5EF;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    padding: 44px 48px 36px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+  .top-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-bottom: 20px;
+    border-bottom: 1.5px solid rgba(197, 155, 67, 0.55);
+  }
+  .brand-top {
+    font-family: 'Syne', sans-serif;
+    font-size: 26px;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    color: #FFFFFF;
+  }
+  .grid-main {
+    margin-top: 26px;
+    flex: 1;
+    display: grid;
+    grid-template-columns: 0.85fr 1.15fr;
+    gap: 32px;
+  }
+  .left-col {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+  .giant-num {
+    font-family: 'Syne', sans-serif;
+    font-size: 164px;
+    font-weight: 800;
+    line-height: 0.85;
+    color: #C59B43;
+    letter-spacing: -0.05em;
+  }
+  .issue-meta {
+    margin-top: 12px;
+    font-family: 'Instrument Serif', serif;
+    font-size: 40px;
+    line-height: 1.05;
+    color: #FFFFFF;
+  }
+  .archival-box {
+    margin-top: 22px;
+    height: 280px;
+    border-radius: 10px;
+    overflow: hidden;
+    border: 1.5px solid rgba(197, 155, 67, 0.6);
+  }
+  .archival-box img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    filter: sepia(0.28) contrast(1.1) brightness(0.92);
+  }
+  .toc-col {
+    background: #F7F5EF;
+    color: #111614;
+    border-radius: 14px;
+    padding: 30px 32px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+  .toc-head {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12.5px;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    color: #0B3D2E;
+    padding-bottom: 14px;
+    border-bottom: 2px solid #0B3D2E;
+  }
+  .toc-list {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    flex: 1;
+    gap: 18px;
+    margin: 26px 0 22px;
+  }
+  .toc-item {
+    display: flex;
+    gap: 16px;
+    align-items: baseline;
+    border-bottom: 1px solid rgba(11, 61, 46, 0.16);
+    padding-bottom: 18px;
+  }
+  .toc-item:last-child { border-bottom: none; padding-bottom: 0; }
+  .toc-n { font-family: 'JetBrains Mono', monospace; font-size: 14px; font-weight: 700; color: #9A7222; }
+  .toc-t { font-size: 21px; font-weight: 800; color: #0B3D2E; }
+  .toc-s { font-size: 14.5px; color: #4E5F59; margin-top: 4px; }
+  .foot {
+    margin-top: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+</style></head>
+<body>
+<div class="canvas grain">
+  <div class="top-row">
+    <div class="brand-top">ACU PHARMACEUTX HUB</div>
+    <div class="inst-lockup dark">
+      <img class="uni-logo" src="{{ media.acu_uni_white }}" alt="Ahram Canadian University">
+      <span class="inst-div"></span>
+      <img class="fac-seal" src="{{ media.faculty_seal }}" alt="Faculty of Pharmacy ACU">
+    </div>
+  </div>
+
+  <div class="grid-main">
+    <div class="left-col">
+      <div>
+        <div class="giant-num">01</div>
+        <div class="issue-meta">Quarterly Digital<br>Issue &mdash; Jan 2027</div>
+      </div>
+      <div class="archival-box">
+        <img src="{{ media.wellcome }}" alt="Archival Pharmacy Laboratory">
+      </div>
+    </div>
+
+    <div class="toc-col">
+      <div class="toc-head">INSIDE THIS EDITION // DIRECTORY</div>
+      <div class="toc-list">
+        <div class="toc-item"><span class="toc-n">01</span><div><div class="toc-t">Editorial &amp; Department Vision</div><div class="toc-s">Research, education, innovation &amp; student voice</div></div></div>
+        <div class="toc-item"><span class="toc-n">02</span><div><div class="toc-t">Featured ACU Publications</div><div class="toc-s">AI nanocarriers, pulmonary chitosomes &amp; colon targeting</div></div></div>
+        <div class="toc-item"><span class="toc-n">03</span><div><div class="toc-t">Formulation 101 &amp; Lab Instruments</div><div class="toc-s">Visual cheat-sheets curated for pharmacy exams</div></div></div>
+        <div class="toc-item"><span class="toc-n">04</span><div><div class="toc-t">Student Corner &amp; Defenses</div><div class="toc-s">Best graduation projects, quizzes &amp; MSc/PhD milestones</div></div></div>
+        <div class="toc-item"><span class="toc-n">05</span><div><div class="toc-t">Free Courses &amp; Workshops</div><div class="toc-s">Google Meet mini-courses with Pharmaceutics faculty</div></div></div>
+      </div>
+      <div style="font-family:'JetBrains Mono',monospace;font-size:12px;font-weight:700;color:#0B3D2E;">PDF ARCHIVE LINK IN FACEBOOK CAPTION &rarr;</div>
+    </div>
+  </div>
+
+  <div class="foot">
+    <span style="font-family:'JetBrains Mono',monospace;font-size:12px;color:rgba(247,245,239,0.75);">PHARMACEUTICS DEPT. &bull; FACULTY OF PHARMACY &bull; AHRAM CANADIAN UNIVERSITY</span>
+    <span style="font-family:'JetBrains Mono',monospace;font-size:12px;color:#DFC077;font-weight:700;">fb.com/acu.pharmaceutx.hub.2026</span>
+  </div>
+</div>
+</body></html>
