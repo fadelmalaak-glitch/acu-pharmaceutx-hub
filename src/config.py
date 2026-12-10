@@ -234,21 +234,18 @@ def parse_researchers_and_degrees(researchers_str: str, degrees_str: str) -> lis
             if "associate professor" in deg_lower:
                 prefix = "Assoc. Prof."
                 role = "Associate Professor of Pharmaceutics"
-            elif "assistant professor" in deg_lower:
-                prefix = "Dr."
-                role = "Assistant Professor / Lecturer of Pharmaceutics"
-            elif "professor" in deg_lower:
-                prefix = "Prof."
-                role = "Professor of Pharmaceutics"
             elif "assistant lecturer" in deg_lower:
                 prefix = "Asst. Lect."
                 role = "Assistant Lecturer of Pharmaceutics"
-            elif "lecturer" in deg_lower:
-                prefix = "Dr."
-                role = "Lecturer of Pharmaceutics"
+            elif "ass. prof" in deg_lower or "assistant professor" in deg_lower or "lecturer" in deg_lower:
+                prefix = "Ass. Prof."
+                role = "Assistant Professor of Pharmaceutics"
+            elif "professor" in deg_lower:
+                prefix = "Prof."
+                role = "Professor of Pharmaceutics"
             else:
-                prefix = "Dr."
-                role = deg or "Faculty Member"
+                prefix = "Ass. Prof."
+                role = deg or "Assistant Professor of Pharmaceutics"
             orcid = ""
 
         entries.append(

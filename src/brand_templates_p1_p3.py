@@ -792,8 +792,8 @@ TEMPLATES_P1_P3: dict[str, str] = {
     <div class="photo-col">
       <div class="doc-photo"><img src="{{ media.nci }}" alt="Laboratory researcher"></div>
       <div class="author-badge">
-        <div class="ey">ACU RESEARCHERS (JOINT STUDY)</div>
-        <div class="nm" style="font-size:18px;line-height:1.28;">Dr. Moustafa Said Ibrahim Ali<br>&amp; Dr. Mona Ahmed Elhabak</div>
+        <div class="ey">ACU RESEARCHER</div>
+        <div class="nm">Ass. Prof. Moustafa Said Ibrahim Ali</div>
         <div class="jn">Int. Journal of Pharmaceutics (2026)</div>
       </div>
     </div>
@@ -950,8 +950,8 @@ TEMPLATES_P1_P3: dict[str, str] = {
 
     <div class="authors-row">
       <div class="au-box">
-        <div class="r">Assistant Professor / Lecturer</div>
-        <div class="n">Dr. Fady A. Malaak</div>
+        <div class="r">Assistant Professor</div>
+        <div class="n">Ass. Prof. Fady Adel Malaak</div>
       </div>
       <div class="au-box">
         <div class="r">Associate Professor</div>

@@ -119,9 +119,14 @@ def lint_caption(
 
     if acu_authors:
         for au in acu_authors:
+            titled = au.get("titled_name", "")
             surname = au.get("surname", "")
-            if surname and surname.lower() not in text.lower():
-                violations.append(f"Missing ACU author credit for '{au.get('titled_name', surname)}'.")
+            if titled and titled.lower() not in text.lower():
+                violations.append(
+                    f"Use exact verified author title & name '{titled}' verbatim (do not substitute Dr. or abbreviate)."
+                )
+            elif surname and surname.lower() not in text.lower():
+                violations.append(f"Missing ACU author credit for '{titled or surname}'.")
 
     word_count = len(re.findall(r"\S+", text))
     if word_count < 60 or word_count > 210:
@@ -302,7 +307,7 @@ def draft_facebook_with_gemini(
             f"{json.dumps(paper_context, indent=2, ensure_ascii=False)}\n\n"
             "Requirements:\n"
             "- Ground EVERY scientific claim strictly in verified_abstract and title.\n"
-            "- Credit ALL ACU department authors using their exact verified titles from acu_department_authors.\n"
+            "- Credit ALL ACU department authors using their EXACT verbatim titled_name strings from acu_department_authors (preserve 'Ass. Prof.', 'Assoc. Prof.', 'Prof.', and 'Asst. Lect.' exactly — never swap 'Ass. Prof.' to 'Dr.').\n"
             "- 90-165 words, 2-3 clear paragraphs, 0-1 restrained emoji max, 3-4 hashtags, include doi_url.\n"
             "- ZERO banned AI clichés, ZERO emoji-bullet lists, NEVER call ACU PharmaceutX Hub a 'Journal'."
         )
@@ -330,8 +335,18 @@ def draft_facebook_with_gemini(
                         raise
                 else:
                     raise
-        parsed = json.loads((response.text or "{}").strip())
+        parsed = json.loads((response.text or "{}").strip(), strict=False)
         last_fb = str(parsed.get("facebook_caption", "")).strip()
+        for au in acu_authors:
+            cname = au.get("name", "")
+            titled = au.get("titled_name", "")
+            if cname and titled:
+                last_fb = re.sub(
+                    rf"(?:(?:Assistant|Associate)\s+Professor|Ass\.?\s*Prof\.?|Assoc\.?\s*Prof\.?|Asst\.?\s*Lect\.?|Prof\.?|Dr\.?)\s+{re.escape(cname)}",
+                    titled,
+                    last_fb,
+                    flags=re.IGNORECASE,
+                )
 
         issues = lint_caption(last_fb, title, acu_authors)
         if not issues:

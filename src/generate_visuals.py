@@ -140,6 +140,16 @@ CURATED_PAPER_CARDS: dict[str, dict[str, Any]] = {
         ),
         "photo": "hplc",
     },
+    "PHX-069": {
+        "hook_html": "Can <mark>hyaluosomes</mark> deliver pirfenidone deeper into fibrotic skin?",
+        "chips": ["ROUTE // TOPICAL NANOCARRIER", "CARRIER // HYALUOSOMES", "TARGET // SCLERODERMA CARE"],
+        "breakthrough": (
+            "Scleroderma thickens and hardens skin, blocking conventional topical drugs. "
+            "Our ACU faculty formulated hyaluronic-acid-enriched hyaluosomes to boost "
+            "localized pirfenidone penetration and skin delivery."
+        ),
+        "photo": "students",
+    },
 }
 
 

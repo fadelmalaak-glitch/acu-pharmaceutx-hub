@@ -589,5 +589,71 @@
       "crossref"
     ],
     "fetched_at": "2026-12-10T19:36:55.265377+00:00"
+  },
+  "PHX-069": {
+    "post_id": "PHX-069",
+    "title": "Pirfenidone-loaded hyaluosomes as a nanocarrier for the treatment of scleroderma",
+    "verified_title": "Pirfenidone-loaded hyaluosomes as a nanocarrier for the treatment of scleroderma.",
+    "journal": "Pharmaceutical Development and Technology",
+    "year": "2026",
+    "pub_date": "2026-10-21",
+    "impact_factor": "2.95",
+    "quartile": "Q2",
+    "doi": "10.1080/10837450.2026.2755030",
+    "canonical_url": "https://doi.org/10.1080/10837450.2026.2755030",
+    "pmid": "42961452",
+    "joint_paper": true,
+    "department_authors_count": 2,
+    "acu_authors": [
+      {
+        "name": "Alaa Hamed Salama",
+        "degree": "Ph.D./Professor",
+        "prefix": "Prof.",
+        "role": "Professor of Pharmaceutics",
+        "titled_name": "Prof. Alaa Hamed Salama",
+        "surname": "Salama",
+        "orcid": "0000-0003-0028-2645"
+      },
+      {
+        "name": "Rana Refaat Makar",
+        "degree": "Ph.D./Ass. Prof.",
+        "prefix": "Ass. Prof.",
+        "role": "Assistant Professor of Pharmaceutics",
+        "titled_name": "Ass. Prof. Rana Refaat Makar",
+        "surname": "Makar",
+        "orcid": ""
+      }
+    ],
+    "all_authors": [
+      "Mona Mahmoud AbouSamra",
+      "Alaa Hamed Salama",
+      "Rania Elgohary",
+      "Zeinab A Elshahid",
+      "Rana R Makar"
+    ],
+    "article_category": "Original Research",
+    "keywords": [
+      "Pirfenidone",
+      "fibrosis",
+      "hyaluosomes",
+      "nanocarriers",
+      "scleroderma",
+      "Advancements in Transdermal Drug Delivery",
+      "Systemic Sclerosis and Related Diseases",
+      "Advanced Drug Delivery Systems"
+    ],
+    "verified_abstract": "Scleroderma is a chronic autoimmune disorder marked by excessive fibrosis and skin thickening. To improve treatment efficacy, this study developed and evaluated pirfenidone-loaded hyaluosomes (PFD-HSs) as an advanced nanocarrier system for the topical delivery of the antifibrotic agent pirfenidone. The optimized formulation; PFD-HS1 composed of lipoid S100, sodium cholate, and 0.5% hyaluronic acid achieved high entrapment efficiency 90.44%, a vesicle size of 125 nm, a PDI of 0.12, and a ZP of -26 with uniform spherical morphology and sustained in vitro drug release over 6 h. FTIR testing confirmed changes in the drug's physical state following formulation that suggest possible intermolecular interactions, potentially including hydrogen bonding. When incorporated into a topical gel, the formulation demonstrated approximately 2.7-fold higher ex vivo skin permeation compared to a free pirfenidone gel after 5 h. In lipopolysaccharide-stimulated RAW 264.7 macrophages, PFD-HSs exhibited high anti-inflammatory activity compared to free drug. Furthermore, in a bleomycin-induced scleroderma rat model, the formulation significantly reduces fibrotic and inflammatory markers (TNF-α, TGF-β, Col-1, α-SMA, and TIMP1), while significantly increases MMP2 expression. These biochemical improvements were further validated by histopathological findings. Pirfenidone-loaded hyaluosomes serve as a highly promising topical nanocarrier system, offering enhanced skin delivery and superior therapeutic outcomes for scleroderma management.",
+    "abstract_source": "pubmed",
+    "abstract_verified": true,
+    "cited_by_count": 0,
+    "is_open_access": false,
+    "open_access_url": "https://doi.org/10.1080/10837450.2026.2755030",
+    "publisher": "Informa UK Limited",
+    "sources_used": [
+      "openalex",
+      "crossref",
+      "pubmed"
+    ],
+    "fetched_at": "2026-12-10T22:44:53.063720+00:00"
   }
 }
