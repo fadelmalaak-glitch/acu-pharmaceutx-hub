@@ -40,6 +40,8 @@ jobs:
     env:
       FACEBOOK_PAGE_URL: https://www.facebook.com/acu.pharmaceutx.hub.2026/
       FACEBOOK_PAGE_HANDLE: acu.pharmaceutx.hub.2026
+      META_PAGE_ID: "1558936497292928"
+      GEMINI_MODEL: gemini-3.5-flash-lite
       TIMEZONE: Africa/Cairo
       ALLOWED_PUBLISH_WEEKDAYS: Mon,Thu
       MAX_POSTS_PER_WEEK: "2"
@@ -47,10 +49,9 @@ jobs:
       JITTER_MIN_MINUTES: "7"
       JITTER_MAX_MINUTES: "38"
       GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
-      COMPOSIO_MCP_URL: ${{ secrets.COMPOSIO_MCP_URL }}
+      COMPOSIO_MCP_URL: https://connect.composio.dev/mcp
       COMPOSIO_API_KEY: ${{ secrets.COMPOSIO_API_KEY }}
       COMPOSIO_ENTITY_ID: ${{ secrets.COMPOSIO_ENTITY_ID }}
-      META_PAGE_ID: ${{ secrets.META_PAGE_ID }}
       META_PAGE_ACCESS_TOKEN: ${{ secrets.META_PAGE_ACCESS_TOKEN }}
     steps:
       - name: Checkout repository
@@ -94,11 +95,13 @@ jobs:
     timeout-minutes: 55
     env:
       FACEBOOK_PAGE_URL: https://www.facebook.com/acu.pharmaceutx.hub.2026/
+      META_PAGE_ID: "1558936497292928"
+      GEMINI_MODEL: gemini-3.5-flash-lite
       TIMEZONE: Africa/Cairo
       COMMENT_DELAY_MIN_MINUTES: "15"
       COMMENT_DELAY_MAX_MINUTES: "45"
       GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
-      COMPOSIO_MCP_URL: ${{ secrets.COMPOSIO_MCP_URL }}
+      COMPOSIO_MCP_URL: https://connect.composio.dev/mcp
       COMPOSIO_API_KEY: ${{ secrets.COMPOSIO_API_KEY }}
       META_PAGE_ACCESS_TOKEN: ${{ secrets.META_PAGE_ACCESS_TOKEN }}
       ESCALATION_EMAIL_TO: ${{ secrets.ESCALATION_EMAIL_TO }}

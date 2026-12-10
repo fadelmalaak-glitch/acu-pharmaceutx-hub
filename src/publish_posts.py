@@ -88,49 +88,16 @@ def resolve_facebook_image(row: dict[str, Any]) -> Path | None:
     return None
 
 
+from composio_client import ComposioClient
+
+
 def _composio_configured() -> bool:
-    return bool(os.getenv("COMPOSIO_MCP_URL", "").strip() and os.getenv("COMPOSIO_API_KEY", "").strip())
+    return ComposioClient().is_configured
 
 
-def publish_facebook_via_composio_mcp(caption: str, image_path: Path | None, post_id: str) -> str:
-    mcp_url = os.getenv("COMPOSIO_MCP_URL", "").strip()
-    api_key = os.getenv("COMPOSIO_API_KEY", "").strip()
-    entity_id = os.getenv("COMPOSIO_ENTITY_ID", "acu-pharmaceutx-hub").strip()
-
-    payload = {
-        "jsonrpc": "2.0",
-        "id": f"phx-{post_id}-facebook",
-        "method": "tools/call",
-        "params": {
-            "name": "FACEBOOK_CREATE_PAGE_POST",
-            "arguments": {
-                "entity_id": entity_id,
-                "page_id": os.getenv("META_PAGE_ID", "").strip(),
-                "page_url": FACEBOOK_PAGE_URL,
-                "message": caption,
-                "local_image_path": str(image_path) if image_path else "",
-                "reference_id": post_id,
-            },
-        },
-    }
-    headers = {
-        "Content-Type": "application/json",
-        "Accept": "application/json",
-        "x-consumer-api-key": api_key,
-        "x-api-key": api_key,
-    }
-    resp = requests.post(mcp_url, headers=headers, json=payload, timeout=REQUEST_TIMEOUT)
-    resp.raise_for_status()
-    data = resp.json()
-    if "error" in data:
-        raise RuntimeError(f"Composio MCP error: {data['error']}")
-    result = data.get("result") or {}
-    return str(
-        result.get("id")
-        or result.get("post_id")
-        or (result.get("data") or {}).get("id")
-        or f"composio-fb-{post_id}"
-    )
+def publish_facebook_via_composio_mcp(caption: str, image_path: Path | None, post_id: str, link_url: str = "") -> str:
+    client = ComposioClient()
+    return client.publish_photo_post(caption=caption, image_path=image_path, link_url=link_url)
 
 
 def publish_facebook_direct(caption: str, image_path: Path | None) -> str:

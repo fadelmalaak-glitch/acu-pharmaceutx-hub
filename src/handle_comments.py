@@ -248,10 +248,34 @@ def send_escalation_email(escalated: list[tuple[dict[str, Any], dict[str, str]]]
     logger.info("Sent faculty escalation email alert to %s", to_addr)
 
 
+from composio_client import ComposioClient
+
+
 def fetch_facebook_comments(fb_post_id: str, post_id: str) -> list[dict[str, Any]]:
+    if not fb_post_id or fb_post_id.startswith("DRYRUN_"):
+        return []
+
+    # Preferred: Official Composio Connect MCP (zero Meta Developers app required)
+    composio = ComposioClient()
+    if composio.is_configured:
+        items = composio.get_post_comments(fb_post_id, limit=25)
+        return [
+            {
+                "comment_id": f"fb:{item['id']}",
+                "raw_comment_id": item["id"],
+                "platform": "facebook",
+                "post_id": post_id,
+                "remote_post_id": fb_post_id,
+                "author_name": (item.get("from") or {}).get("name", "Facebook User"),
+                "text": item.get("message", ""),
+            }
+            for item in items
+        ]
+
+    # Direct Meta Graph API fallback
     token = os.getenv("META_PAGE_ACCESS_TOKEN", "").strip()
     version = os.getenv("META_GRAPH_API_VERSION", "v21.0").strip()
-    if not token or not fb_post_id or fb_post_id.startswith("DRYRUN_"):
+    if not token:
         return []
     url = f"https://graph.facebook.com/{version}/{fb_post_id}/comments"
     resp = requests.get(
@@ -276,8 +300,12 @@ def fetch_facebook_comments(fb_post_id: str, post_id: str) -> list[dict[str, Any
 
 def post_facebook_reply_official(comment: dict[str, Any], reply_text: str, dry_run: bool) -> str:
     if dry_run:
-        logger.info("[DRY-RUN] Would reply to %s (Facebook) via Meta Graph API: %s", comment["comment_id"], reply_text)
+        logger.info("[DRY-RUN] Would reply to %s (Facebook) via Composio/Meta API: %s", comment["comment_id"], reply_text)
         return "DRYRUN_REPLY_OK"
+
+    composio = ComposioClient()
+    if composio.is_configured:
+        return composio.reply_to_comment(comment["raw_comment_id"], reply_text)
 
     token = os.getenv("META_PAGE_ACCESS_TOKEN", "").strip()
     version = os.getenv("META_GRAPH_API_VERSION", "v21.0").strip()
