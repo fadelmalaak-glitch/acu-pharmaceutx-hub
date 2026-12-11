@@ -1,6 +1,7 @@
 [
   {
     "name": "Amal Saber Mohamed Abu El-Enin",
+    "role": "Professor",
     "file": "brand/faculty_photos/amal_saber.png",
     "size": [
       300,
@@ -11,6 +12,7 @@
   },
   {
     "name": "Alaa Hamed Salama",
+    "role": "Professor · Vice-Dean (Community Service & Env. Dev.)",
     "file": "brand/faculty_photos/alaa_hamed.png",
     "size": [
       300,
@@ -21,6 +23,7 @@
   },
   {
     "name": "Nabil A. Shoman",
+    "role": "Associate Professor",
     "file": "brand/faculty_photos/nabil_shoman.png",
     "size": [
       300,
@@ -31,6 +34,7 @@
   },
   {
     "name": "Reem Ragaey Ibrahim",
+    "role": "Associate Professor",
     "file": "brand/faculty_photos/reem_ragaey.png",
     "size": [
       300,
@@ -41,6 +45,7 @@
   },
   {
     "name": "Samar Mamdouh Kamal Abouelatta",
+    "role": "Associate Professor · Dir., Mandatory Training Unit",
     "file": "brand/faculty_photos/samar_mamdouh.png",
     "size": [
       300,
@@ -51,6 +56,7 @@
   },
   {
     "name": "Aya Mohamed Adel",
+    "role": "Associate Professor",
     "file": "brand/faculty_photos/aya_elfouly.png",
     "size": [
       300,
@@ -61,6 +67,7 @@
   },
   {
     "name": "Fady Adel Malaak",
+    "role": "Assistant Professor",
     "file": "brand/faculty_photos/fady_adel.png",
     "size": [
       300,
@@ -71,6 +78,7 @@
   },
   {
     "name": "Moustafa Said Ibrahim Ali",
+    "role": "Assistant Professor",
     "file": "brand/faculty_photos/moustafa_said.png",
     "size": [
       300,
@@ -81,6 +89,7 @@
   },
   {
     "name": "Hala Nehad Elshagea",
+    "role": "Assistant Professor",
     "file": "brand/faculty_photos/hala_elshagea.png",
     "size": [
       300,
@@ -90,7 +99,19 @@
     "in_research_directory": true
   },
   {
+    "name": "Kholoud Mohy Eldeen Ali",
+    "role": "Assistant Professor",
+    "file": "brand/faculty_photos/kholoud_mohy.png",
+    "size": [
+      300,
+      503
+    ],
+    "source_url": "https://pharm.acu.edu.eg/images/staff/kholoud_mohy.png",
+    "in_research_directory": true
+  },
+  {
     "name": "Rana Refaat Makar",
+    "role": "Assistant Professor",
     "file": "brand/faculty_photos/rana_makar.png",
     "size": [
       300,
@@ -101,6 +122,7 @@
   },
   {
     "name": "Shaymaa Mohamed ElHady",
+    "role": "Assistant Professor",
     "file": "brand/faculty_photos/shaymaa_elhady.png",
     "size": [
       300,
@@ -110,17 +132,8 @@
     "in_research_directory": true
   },
   {
-    "name": "Kholoud Mohy Eldeen Ali",
-    "file": "brand/faculty_photos/kholoud_mohy.png",
-    "size": [
-      300,
-      503
-    ],
-    "source_url": "https://pharm.acu.edu.eg/images/staff/kholoud_mohy.png",
-    "in_research_directory": true
-  },
-  {
     "name": "Shaimaa Hassan AbdElaziz",
+    "role": "Assistant Lecturer",
     "file": "brand/faculty_photos/shaimaa_hassan.png",
     "size": [
       300,
@@ -130,7 +143,8 @@
     "in_research_directory": true
   },
   {
-    "name": "Shereen Elwardany",
+    "name": "Shereen Bakr Elwardany",
+    "role": "Teaching Assistant",
     "file": "brand/faculty_photos/shereen_elwardany.png",
     "size": [
       300,
@@ -140,17 +154,8 @@
     "in_research_directory": false
   },
   {
-    "name": "Mohamed Sami",
-    "file": "brand/faculty_photos/mohamed_sami.png",
-    "size": [
-      300,
-      405
-    ],
-    "source_url": "https://pharm.acu.edu.eg/images/staff/mohamed_sami.png",
-    "in_research_directory": false
-  },
-  {
     "name": "Ahmed Ali",
+    "role": "Teaching Assistant",
     "file": "brand/faculty_photos/ahmed_ali.png",
     "size": [
       300,
@@ -161,6 +166,7 @@
   },
   {
     "name": "Asmaa Samir",
+    "role": "Teaching Assistant",
     "file": "brand/faculty_photos/asmaa_samir.png",
     "size": [
       300,
@@ -171,6 +177,7 @@
   },
   {
     "name": "Basma Nagi",
+    "role": "Teaching Assistant",
     "file": "brand/faculty_photos/basma_nagi.png",
     "size": [
       300,
@@ -180,7 +187,8 @@
     "in_research_directory": false
   },
   {
-    "name": "Shrouk Gamal",
+    "name": "Shrouk Gamal Elbaiomy",
+    "role": "Teaching Assistant",
     "file": "brand/faculty_photos/shrouk_gamal.png",
     "size": [
       300,
@@ -191,6 +199,7 @@
   },
   {
     "name": "Rana Hazem",
+    "role": "Teaching Assistant",
     "file": "brand/faculty_photos/rana_hazem.png",
     "size": [
       300,

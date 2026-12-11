@@ -307,11 +307,12 @@ def export_excel_workbook(xlsx_path: Path = QUEUE_XLSX_PATH) -> Path:
     ws.auto_filter.ref = f"A3:{get_column_letter(len(headers))}{len(df) + 3}"
 
     # ------------------------------------------------------------------
-    # Sheet 2: Verified Faculty Directory
+    # Sheet 2: Verified Faculty & Teaching Staff Directory
     # ------------------------------------------------------------------
+    teaching_assistants: list[dict[str, Any]] = raw_dir.get("teaching_assistants", [])
     ws_fac = wb.create_sheet(title="Faculty_Directory")
-    ws_fac.merge_cells("A1:I1")
-    ws_fac["A1"] = "ACU Pharmaceutics Department — Verified Faculty Titles Directory"
+    ws_fac.merge_cells("A1:J1")
+    ws_fac["A1"] = "ACU Pharmaceutics Department — Verified Academic & Teaching Staff Directory"
     ws_fac["A1"].font = title_font
     ws_fac["A1"].fill = gold_fill
     ws_fac["A1"].alignment = Alignment(horizontal="left", vertical="center", indent=1)
@@ -321,6 +322,7 @@ def export_excel_workbook(xlsx_path: Path = QUEUE_XLSX_PATH) -> Path:
         "Canonical Name",
         "Post Prefix",
         "Verified Academic Title",
+        "Administrative Role",
         "Degree Label",
         "Papers in Queue",
         "Joint Papers",
@@ -336,7 +338,23 @@ def export_excel_workbook(xlsx_path: Path = QUEUE_XLSX_PATH) -> Path:
         c.alignment = Alignment(horizontal="center", vertical="center", wrap_text=True)
         c.border = thin_border
 
-    for row_i, m in enumerate(members, start=3):
+    all_staff = list(members) + [
+        {
+            "canonical_name": ta["canonical_name"],
+            "prefix": ta.get("prefix", "TA"),
+            "academic_title": ta.get("academic_title", "Teaching Assistant"),
+            "administrative_role": "",
+            "degree_label": "B.Pharm./Teaching Assistant",
+            "orcid": "",
+            "email": "",
+            "research_focus": "",
+            "verification_source": ta.get("verification_source", ""),
+            "needs_rank_confirmation": False,
+        }
+        for ta in teaching_assistants
+    ]
+
+    for row_i, m in enumerate(all_staff, start=3):
         name = m["canonical_name"]
         contact = " | ".join(p for p in (m.get("orcid", ""), m.get("email", "")) if p)
         note = m.get("confirmation_note") or m.get("verification_source", "")
@@ -344,6 +362,7 @@ def export_excel_workbook(xlsx_path: Path = QUEUE_XLSX_PATH) -> Path:
             name,
             m.get("prefix", "Dr."),
             m.get("academic_title", ""),
+            m.get("administrative_role", ""),
             m.get("degree_label", ""),
             paper_counts.get(name, 0),
             joint_counts.get(name, 0),
@@ -355,10 +374,10 @@ def export_excel_workbook(xlsx_path: Path = QUEUE_XLSX_PATH) -> Path:
         needs_confirm = bool(m.get("needs_rank_confirmation"))
         for col_i, val in enumerate(vals, start=1):
             c = ws_fac.cell(row=row_i, column=col_i, value=val)
-            c.font = bold_font if col_i in (1, 2) else body_font
+            c.font = bold_font if col_i in (1, 2, 4) and val else body_font
             c.border = thin_border
             c.alignment = Alignment(
-                horizontal="center" if col_i in (2, 5, 6) else "left",
+                horizontal="center" if col_i in (2, 6, 7) else "left",
                 vertical="center",
                 wrap_text=True,
             )
@@ -367,7 +386,7 @@ def export_excel_workbook(xlsx_path: Path = QUEUE_XLSX_PATH) -> Path:
             elif row_i % 2 == 1:
                 c.fill = zebra_fill
 
-    fac_widths = [32, 13, 34, 28, 14, 13, 28, 46, 48]
+    fac_widths = [32, 13, 30, 34, 24, 14, 13, 28, 44, 48]
     for idx, w in enumerate(fac_widths, start=1):
         ws_fac.column_dimensions[get_column_letter(idx)].width = w
     ws_fac.freeze_panes = "B3"
