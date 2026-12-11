@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" fill="none">
+  <!-- 1. PRECISION MOLECULAR TRIAD (3 clean geometric nodes + bond lines) -->
+  <g stroke="#C59B43" stroke-width="11" stroke-linecap="round" stroke-linejoin="round">
+    <line x1="256" y1="84" x2="188" y2="128"/>
+    <line x1="256" y1="84" x2="316" y2="122"/>
+    <line x1="188" y1="128" x2="220" y2="188"/>
+  </g>
+  <circle cx="256" cy="84" r="19" fill="#C59B43"/>
+  <circle cx="188" cy="128" r="15" fill="#F7F4EE"/>
+  <circle cx="316" cy="122" r="13" fill="#C59B43"/>
+  <circle cx="220" cy="188" r="13" fill="#F7F4EE"/>
+
+  <!-- 2. MODERNIST PESTLE (clean angled flat silhouette, zero fake 3D ball highlights) -->
+  <path d="M 278 214 L 352 126 C 361 115 377 114 388 123 C 399 132 400 148 391 159 L 330 214 Z" fill="#C59B43"/>
+
+  <!-- 3. GEOMETRIC MORTAR BOWL (clean rim + sculptural negative-space curve) -->
+  <rect x="138" y="220" width="236" height="22" rx="11" fill="#F7F4EE"/>
+  <path d="M 154 252 H 358 C 354 328 310 374 256 382 C 202 374 158 328 154 252 Z" fill="#F7F4EE"/>
+  <!-- Refined subtle gold inner contour line inside mortar -->
+  <path d="M 184 274 C 192 318 220 346 256 353" stroke="#C59B43" stroke-width="9" stroke-linecap="round"/>
+
+  <!-- 4. ARCHITECTURAL OPEN BOOK BASE (symmetrical editorial wings) -->
+  <!-- Upper left & right open pages -->
+  <path d="M 74 334 C 134 332 198 354 246 396 L 246 420 C 192 382 132 364 68 368 Z" fill="#F7F4EE"/>
+  <path d="M 438 334 C 378 332 314 354 266 396 L 266 420 C 320 382 380 364 444 368 Z" fill="#F7F4EE"/>
+  <!-- Lower gold editorial binding arc -->
+  <path d="M 60 392 C 132 386 196 406 256 446 C 316 406 380 386 452 392 L 444 414 C 378 408 316 428 256 468 C 196 428 134 408 68 414 Z" fill="#C59B43"/>
+</svg>
