@@ -30,6 +30,7 @@ PREVIEWS_DIR = BRAND_SYSTEM_DIR / "previews"
 TEMPLATES_DIR = BRAND_SYSTEM_DIR / "templates"
 FONTS_DIR = BRAND_DIR / "fonts"
 PHOTOS_DIR = BRAND_DIR / "editorial_photos"
+FACULTY_PHOTOS_DIR = BRAND_DIR / "faculty_photos"
 
 MASTER_BRAND_DNA: dict[str, Any] = {
     "brand_name": "ACU PharmaceutX Hub",
@@ -413,4 +414,22 @@ def load_all_media_uris() -> dict[str, str]:
             b64 = base64.b64encode(p.read_bytes()).decode("ascii")
             media[key] = f"data:image/jpeg;base64,{b64}"
 
+    # Load all transparent official ACU faculty cutout portraits as data URIs (keyed by stem e.g. 'fac_fady_adel')
+    if FACULTY_PHOTOS_DIR.exists():
+        for fp in FACULTY_PHOTOS_DIR.glob("*.png"):
+            b64 = base64.b64encode(fp.read_bytes()).decode("ascii")
+            media[f"fac_{fp.stem}"] = f"data:image/png;base64,{b64}"
+
     return media
+
+
+def load_faculty_photo_uri(rel_photo_path: str) -> str:
+    """Return a base64 PNG data URI for a faculty member's official transparent portrait, or empty string."""
+    if not rel_photo_path:
+        return ""
+    p = BRAND_DIR.parent / rel_photo_path
+    if not p.exists():
+        return ""
+    b64 = base64.b64encode(p.read_bytes()).decode("ascii")
+    mime = "image/png" if p.suffix.lower() == ".png" else "image/jpeg"
+    return f"data:{mime};base64,{b64}"

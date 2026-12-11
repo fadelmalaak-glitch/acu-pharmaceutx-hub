@@ -15,7 +15,7 @@ TEMPLATES_P4_P6: dict[str, str] = {
     background: #0B3D2E;
     color: #FFFFFF;
     font-family: 'Plus Jakarta Sans', sans-serif;
-    padding: 44px 48px 36px;
+    padding: 30px 34px 24px;
     display: flex;
     flex-direction: column;
     justify-content: space-between;
@@ -42,47 +42,47 @@ TEMPLATES_P4_P6: dict[str, str] = {
     font-weight: 700;
   }
   .prompt {
-    margin-top: 26px;
+    margin-top: 18px;
     font-family: 'Bricolage Grotesque', sans-serif;
-    font-size: 56px;
+    font-size: 64px;
     font-weight: 800;
-    line-height: 1.06;
+    line-height: 1.03;
     letter-spacing: -0.03em;
     color: #FFFFFF;
   }
   .prompt span { color: #C8F542; }
   .context {
-    margin-top: 14px;
-    font-size: 19px;
-    color: rgba(255, 255, 255, 0.8);
-    font-weight: 500;
+    margin-top: 12px;
+    font-size: 22px;
+    color: rgba(255, 255, 255, 0.86);
+    font-weight: 600;
   }
   .options {
-    margin-top: 28px;
+    margin-top: 20px;
     display: grid;
     grid-template-columns: 1fr 1fr;
-    gap: 18px;
+    gap: 16px;
     flex: 1;
   }
   .opt {
     background: #FFFFFF;
     color: #111614;
     border-radius: 16px;
-    padding: 26px 26px;
+    padding: 24px 26px;
     display: flex;
     flex-direction: column;
     justify-content: center;
-    gap: 16px;
+    gap: 14px;
     border: 2px solid transparent;
   }
   .opt-letter {
-    width: 48px;
-    height: 48px;
-    border-radius: 10px;
+    width: 52px;
+    height: 52px;
+    border-radius: 11px;
     background: #0B3D2E;
     color: #C8F542;
     font-family: 'Space Grotesk', sans-serif;
-    font-size: 24px;
+    font-size: 26px;
     font-weight: 700;
     display: flex;
     align-items: center;
@@ -90,17 +90,17 @@ TEMPLATES_P4_P6: dict[str, str] = {
   }
   .opt-title {
     font-family: 'Bricolage Grotesque', sans-serif;
-    font-size: 29px;
+    font-size: 33px;
     font-weight: 800;
     color: #0B3D2E;
-    line-height: 1.14;
+    line-height: 1.12;
   }
   .opt-sub {
     margin-top: 6px;
-    font-size: 16.5px;
-    color: #42544E;
-    font-weight: 500;
-    line-height: 1.4;
+    font-size: 19px;
+    color: #32443E;
+    font-weight: 600;
+    line-height: 1.38;
   }
   .cta-bar {
     margin-top: 24px;
@@ -540,7 +540,7 @@ TEMPLATES_P4_P6: dict[str, str] = {
     background: #FFFFFF;
     color: #111614;
     font-family: 'Plus Jakarta Sans', sans-serif;
-    padding: 44px 50px 34px;
+    padding: 30px 36px 24px;
     display: flex;
     flex-direction: column;
     justify-content: space-between;
@@ -552,7 +552,7 @@ TEMPLATES_P4_P6: dict[str, str] = {
   }
   .tag {
     font-family: 'JetBrains Mono', monospace;
-    font-size: 12.5px;
+    font-size: 13px;
     font-weight: 700;
     color: #0B3D2E;
     background: #E7F3EC;
@@ -561,36 +561,37 @@ TEMPLATES_P4_P6: dict[str, str] = {
     letter-spacing: 0.08em;
   }
   .headline {
-    margin-top: 22px;
+    margin-top: 16px;
     font-family: 'Bricolage Grotesque', sans-serif;
-    font-size: 56px;
+    font-size: 64px;
     font-weight: 800;
-    line-height: 1.04;
+    line-height: 1.02;
     letter-spacing: -0.03em;
     color: #111614;
   }
   .headline span { color: #0B3D2E; }
   .timeline {
-    margin-top: 28px;
+    margin-top: 20px;
     flex: 1;
     display: flex;
     flex-direction: column;
     justify-content: space-between;
     position: relative;
     padding-left: 26px;
-    border-left: 3px solid #0B3D2E;
-    margin-left: 18px;
-    gap: 16px;
+    border-left: 3.5px solid #0B3D2E;
+    margin-left: 14px;
+    gap: 14px;
   }
   .step {
+    flex: 1;
     position: relative;
-    background: #F7F8F7;
-    border: 1px solid #DDE4E0;
-    border-radius: 12px;
-    padding: 18px 22px;
+    background: #F4F7F5;
+    border: 1.5px solid #D2DDD7;
+    border-radius: 14px;
+    padding: 18px 24px;
     display: flex;
     align-items: center;
-    gap: 20px;
+    gap: 22px;
   }
   .step::before {
     content: "";
@@ -598,23 +599,23 @@ TEMPLATES_P4_P6: dict[str, str] = {
     left: -35px;
     top: 50%;
     transform: translateY(-50%);
-    width: 14px;
-    height: 14px;
+    width: 15px;
+    height: 15px;
     border-radius: 50%;
     background: #C59B43;
     border: 3px solid #0B3D2E;
   }
   .step-num {
     font-family: 'Space Grotesk', sans-serif;
-    font-size: 32px;
+    font-size: 40px;
     font-weight: 700;
     color: #0B3D2E;
-    min-width: 54px;
+    min-width: 60px;
   }
-  .step-t { font-size: 20px; font-weight: 800; color: #111614; }
-  .step-d { font-size: 15px; color: #4A5C56; margin-top: 3px; font-weight: 500; }
+  .step-t { font-size: 24px; font-weight: 800; color: #111614; line-height: 1.18; }
+  .step-d { font-size: 18px; color: #364842; margin-top: 5px; font-weight: 600; line-height: 1.38; }
   .pro-tip {
-    margin-top: 22px;
+    margin-top: 16px;
     background: #F6EFE0;
     border: 1.5px solid #C59B43;
     border-radius: 10px;
@@ -624,8 +625,8 @@ TEMPLATES_P4_P6: dict[str, str] = {
     justify-content: space-between;
     gap: 16px;
   }
-  .pro-tip .k { font-family: 'JetBrains Mono', monospace; font-size: 12px; font-weight: 700; color: #8A6216; white-space: nowrap; }
-  .pro-tip .v { font-size: 15.5px; font-weight: 700; color: #1A221F; }
+  .pro-tip .k { font-family: 'JetBrains Mono', monospace; font-size: 13px; font-weight: 700; color: #8A6216; white-space: nowrap; }
+  .pro-tip .v { font-size: 18px; font-weight: 800; color: #1A221F; }
   .foot {
     margin-top: 16px;
     display: flex;
@@ -706,7 +707,7 @@ TEMPLATES_P4_P6: dict[str, str] = {
     flex-direction: column;
   }
   .photo-top {
-    height: 455px;
+    height: 485px;
     position: relative;
     overflow: hidden;
   }
@@ -738,7 +739,7 @@ TEMPLATES_P4_P6: dict[str, str] = {
   }
   .lower {
     flex: 1;
-    padding: 36px 46px 32px;
+    padding: 28px 36px 24px;
     display: flex;
     flex-direction: column;
     justify-content: space-between;
@@ -746,40 +747,41 @@ TEMPLATES_P4_P6: dict[str, str] = {
   }
   .kicker {
     font-family: 'JetBrains Mono', monospace;
-    font-size: 12.5px;
+    font-size: 13px;
     color: #C8F542;
     letter-spacing: 0.14em;
     font-weight: 700;
   }
   .serif-title {
-    margin-top: 12px;
+    margin-top: 10px;
     font-family: 'Instrument Serif', serif;
-    font-size: 66px;
-    line-height: 0.98;
+    font-size: 74px;
+    line-height: 0.96;
     font-weight: 400;
     color: #FFFFFF;
   }
   .serif-title em { color: #C8F542; font-style: italic; }
   .lead {
     margin-top: 14px;
-    font-size: 18px;
-    color: rgba(246, 243, 236, 0.84);
-    line-height: 1.45;
+    font-size: 20.5px;
+    color: rgba(246, 243, 236, 0.9);
+    line-height: 1.42;
+    font-weight: 500;
   }
   .event-strip {
-    margin-top: 22px;
+    margin-top: 18px;
     display: grid;
     grid-template-columns: repeat(3, 1fr);
     gap: 12px;
   }
   .ev {
-    background: rgba(255, 255, 255, 0.08);
-    border: 1px solid rgba(246, 243, 236, 0.2);
+    background: rgba(255, 255, 255, 0.09);
+    border: 1.5px solid rgba(246, 243, 236, 0.24);
     border-radius: 10px;
-    padding: 14px 16px;
+    padding: 15px 18px;
   }
-  .ev .k { font-family: 'JetBrains Mono', monospace; font-size: 10.5px; color: #C8F542; letter-spacing: 0.1em; }
-  .ev .v { font-size: 16px; font-weight: 700; color: #FFFFFF; margin-top: 4px; }
+  .ev .k { font-family: 'JetBrains Mono', monospace; font-size: 11.5px; color: #C8F542; letter-spacing: 0.1em; }
+  .ev .v { font-size: 19px; font-weight: 800; color: #FFFFFF; margin-top: 4px; }
   .foot {
     margin-top: 18px;
     display: flex;
@@ -1096,20 +1098,20 @@ TEMPLATES_P4_P6: dict[str, str] = {
   .cover-main-story h2 {
     margin-top: 6px;
     font-family: 'Bricolage Grotesque', sans-serif;
-    font-size: 40px;
+    font-size: 46px;
     font-weight: 800;
-    line-height: 1.05;
+    line-height: 1.03;
     letter-spacing: -0.025em;
   }
   .cover-teasers {
-    border-left: 2px solid #C59B43;
+    border-left: 2.5px solid #C59B43;
     padding-left: 18px;
     display: flex;
     flex-direction: column;
-    gap: 10px;
+    gap: 11px;
   }
-  .teaser { font-size: 14.5px; line-height: 1.3; font-weight: 600; color: rgba(255, 255, 255, 0.94); }
-  .teaser span { color: #DFC077; font-family: 'JetBrains Mono', monospace; font-size: 11px; display: block; }
+  .teaser { font-size: 16.5px; line-height: 1.28; font-weight: 700; color: rgba(255, 255, 255, 0.96); }
+  .teaser span { color: #DFC077; font-family: 'JetBrains Mono', monospace; font-size: 11.5px; display: block; }
   .bottom-strip {
     background: #07261D;
     color: #DFC077;
@@ -1172,7 +1174,7 @@ TEMPLATES_P4_P6: dict[str, str] = {
     background: #F3EFE6;
     color: #161D1A;
     font-family: 'Plus Jakarta Sans', sans-serif;
-    padding: 40px 46px 34px;
+    padding: 28px 34px 24px;
     display: flex;
     flex-direction: column;
     justify-content: space-between;
@@ -1181,7 +1183,7 @@ TEMPLATES_P4_P6: dict[str, str] = {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    padding-bottom: 16px;
+    padding-bottom: 12px;
     border-bottom: 2px solid #0B3D2E;
   }
   .dept-pill {
@@ -1190,11 +1192,12 @@ TEMPLATES_P4_P6: dict[str, str] = {
     gap: 10px;
   }
   .red-bar { width: 10px; height: 28px; background: #9E2A2B; border-radius: 3px; }
-  .dept-txt { font-family: 'JetBrains Mono', monospace; font-size: 13px; font-weight: 700; color: #0B3D2E; letter-spacing: 0.1em; }
+  .dept-txt { font-family: 'JetBrains Mono', monospace; font-size: 13.5px; font-weight: 700; color: #0B3D2E; letter-spacing: 0.1em; }
   .photo-card {
-    margin-top: 24px;
-    height: 495px;
-    border-radius: 18px;
+    margin-top: 18px;
+    flex: 1;
+    min-height: 0;
+    border-radius: 16px;
     overflow: hidden;
     position: relative;
     box-shadow: 0 18px 42px rgba(22, 29, 26, 0.14);
@@ -1208,38 +1211,38 @@ TEMPLATES_P4_P6: dict[str, str] = {
   }
   .loc-stamp {
     position: absolute;
-    bottom: 18px;
-    left: 18px;
-    background: rgba(243, 239, 230, 0.94);
+    bottom: 16px;
+    left: 16px;
+    background: rgba(243, 239, 230, 0.95);
     color: #0B3D2E;
     font-family: 'JetBrains Mono', monospace;
-    font-size: 12px;
+    font-size: 12.5px;
     font-weight: 700;
     padding: 8px 14px;
     border-radius: 6px;
   }
   .story-block {
-    margin-top: 26px;
+    margin-top: 20px;
   }
   .story-block h1 {
     font-family: 'Bricolage Grotesque', sans-serif;
-    font-size: 46px;
+    font-size: 54px;
     font-weight: 800;
-    line-height: 1.07;
+    line-height: 1.04;
     letter-spacing: -0.025em;
     color: #0B3D2E;
   }
   .story-block p {
-    margin-top: 12px;
-    font-size: 18px;
-    line-height: 1.5;
-    color: #34433E;
-    font-weight: 500;
+    margin-top: 10px;
+    font-size: 20.5px;
+    line-height: 1.44;
+    color: #25342F;
+    font-weight: 600;
   }
   .foot {
-    margin-top: 20px;
-    padding-top: 16px;
-    border-top: 1px solid rgba(11, 61, 46, 0.2);
+    margin-top: 16px;
+    padding-top: 12px;
+    border-top: 1.5px solid rgba(11, 61, 46, 0.2);
     display: flex;
     align-items: center;
     justify-content: space-between;

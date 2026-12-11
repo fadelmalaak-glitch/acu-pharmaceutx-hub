@@ -221,8 +221,10 @@ def parse_researchers_and_degrees(researchers_str: str, degrees_str: str) -> lis
             role = member["academic_title"]
             deg = member["degree_label"]
             orcid = member.get("orcid", "")
+            photo = member.get("photo", "")
         else:
             canonical = name
+            photo = ""
             if idx < len(raw_degrees):
                 deg = raw_degrees[idx]
             elif len(raw_degrees) == 1:
@@ -248,6 +250,13 @@ def parse_researchers_and_degrees(researchers_str: str, degrees_str: str) -> lis
                 role = deg or "Assistant Professor of Pharmaceutics"
             orcid = ""
 
+        name_parts = [p for p in canonical.split() if p]
+        initials = (
+            (name_parts[0][0] + name_parts[-1][0]).upper()
+            if len(name_parts) >= 2
+            else canonical[:2].upper()
+        )
+
         entries.append(
             {
                 "name": canonical,
@@ -255,8 +264,10 @@ def parse_researchers_and_degrees(researchers_str: str, degrees_str: str) -> lis
                 "prefix": prefix,
                 "role": role,
                 "titled_name": f"{prefix} {canonical}",
-                "surname": canonical.split()[-1] if canonical.split() else canonical,
+                "surname": name_parts[-1] if name_parts else canonical,
+                "initials": initials,
                 "orcid": orcid,
+                "photo": photo,
             }
         )
     return entries

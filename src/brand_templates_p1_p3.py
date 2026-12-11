@@ -98,50 +98,50 @@ TEMPLATES_P1_P3: dict[str, str] = {
     font-family: 'Plus Jakarta Sans', sans-serif;
     display: flex;
     flex-direction: column;
-    padding: 44px 48px 36px;
+    padding: 30px 34px 24px;
   }
   .top-meta {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    padding-bottom: 20px;
-    border-bottom: 1.5px solid #111614;
+    padding-bottom: 14px;
+    border-bottom: 2px solid #111614;
   }
   .tag-lime {
     background: #C8F542;
     color: #0B3D2E;
     font-family: 'JetBrains Mono', monospace;
-    font-size: 13px;
+    font-size: 13.5px;
     font-weight: 700;
     letter-spacing: 0.08em;
     text-transform: uppercase;
-    padding: 7px 14px;
-    border-radius: 4px;
-    border: 1px solid #0B3D2E;
+    padding: 7px 15px;
+    border-radius: 5px;
+    border: 1.5px solid #0B3D2E;
   }
   .issue-idx {
     font-family: 'JetBrains Mono', monospace;
-    font-size: 13px;
+    font-size: 13.5px;
     font-weight: 700;
     color: #4E5F59;
     letter-spacing: 0.08em;
   }
   .headline {
-    margin-top: 30px;
+    margin-top: 20px;
     font-family: 'Space Grotesk', sans-serif;
-    font-size: 64px;
+    font-size: 70px;
     font-weight: 700;
-    line-height: 1.03;
+    line-height: 1.01;
     letter-spacing: -0.035em;
     color: #0B3D2E;
   }
   .headline span.ink { color: #111614; }
   .mid-grid {
-    margin-top: 34px;
+    margin-top: 22px;
     flex: 1;
     display: grid;
-    grid-template-columns: 1.35fr 0.65fr;
-    gap: 24px;
+    grid-template-columns: 1.32fr 0.68fr;
+    gap: 20px;
     min-height: 0;
   }
   .photo-frame {
@@ -195,17 +195,17 @@ TEMPLATES_P1_P3: dict[str, str] = {
   }
   .stat-big {
     font-family: 'Space Grotesk', sans-serif;
-    font-size: 56px;
+    font-size: 66px;
     font-weight: 700;
     line-height: 1;
     letter-spacing: -0.03em;
-    margin: 14px 0 10px;
+    margin: 12px 0 10px;
     color: #FFFFFF;
   }
   .stat-desc {
-    font-size: 16px;
-    line-height: 1.45;
-    color: rgba(247, 246, 242, 0.88);
+    font-size: 19px;
+    line-height: 1.42;
+    color: rgba(247, 246, 242, 0.92);
     font-weight: 500;
   }
   .takeaway-mini {
@@ -216,7 +216,7 @@ TEMPLATES_P1_P3: dict[str, str] = {
   }
   .takeaway-mini .lbl {
     font-family: 'JetBrains Mono', monospace;
-    font-size: 11px;
+    font-size: 12px;
     font-weight: 700;
     text-transform: uppercase;
     letter-spacing: 0.1em;
@@ -224,15 +224,15 @@ TEMPLATES_P1_P3: dict[str, str] = {
   }
   .takeaway-mini p {
     margin-top: 8px;
-    font-size: 15.5px;
-    line-height: 1.45;
+    font-size: 17.5px;
+    line-height: 1.44;
     color: #1F2B27;
-    font-weight: 500;
+    font-weight: 600;
   }
   .foot {
-    margin-top: 26px;
-    padding-top: 18px;
-    border-top: 1px solid rgba(17, 22, 20, 0.18);
+    margin-top: 18px;
+    padding-top: 14px;
+    border-top: 1.5px solid rgba(17, 22, 20, 0.18);
     display: flex;
     align-items: center;
     justify-content: space-between;
@@ -606,165 +606,81 @@ TEMPLATES_P1_P3: dict[str, str] = {
 <html lang="en"><head><meta charset="utf-8"><style>
 """ + BASE_RESET + """
   .canvas {
-    background: #F7F5EF;
+    background: #F6F3EC;
     color: #111614;
     font-family: 'Plus Jakarta Sans', sans-serif;
-    padding: 42px 46px 34px;
+    padding: 28px 32px 24px;
     display: flex;
     flex-direction: column;
     justify-content: space-between;
   }
-  .top-bar {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-  }
+  .top-bar { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
   .series-tag {
-    display: inline-flex;
-    align-items: center;
-    gap: 10px;
-    background: #0B3D2E;
-    color: #FFFFFF;
-    font-family: 'JetBrains Mono', monospace;
-    font-size: 12.5px;
-    font-weight: 700;
-    padding: 8px 15px;
-    border-radius: 999px;
-    letter-spacing: 0.08em;
+    display: inline-flex; align-items: center; gap: 10px;
+    background: #0B3D2E; color: #FFFFFF;
+    font-family: 'JetBrains Mono', monospace; font-size: 13.5px; font-weight: 700;
+    padding: 8px 16px; border-radius: 999px; letter-spacing: 0.07em;
   }
-  .series-tag .dot { width: 8px; height: 8px; border-radius: 50%; background: #C8F542; }
+  .series-tag .dot { width: 9px; height: 9px; border-radius: 50%; background: #C8F542; }
   .q-pill {
-    font-family: 'JetBrains Mono', monospace;
-    font-size: 13px;
-    font-weight: 700;
-    color: #0B3D2E;
-    background: #C8F542;
-    padding: 7px 14px;
-    border-radius: 999px;
+    font-family: 'JetBrains Mono', monospace; font-size: 14px; font-weight: 700;
+    color: #0B3D2E; background: #C8F542; padding: 8px 16px; border-radius: 999px;
   }
-  .hero-split {
-    margin-top: 26px;
-    display: grid;
-    grid-template-columns: 1.12fr 0.88fr;
-    gap: 28px;
-    align-items: stretch;
-    flex: 1;
-  }
-  .copy-col {
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
-    gap: 20px;
-  }
+  .hero-header { margin-top: 16px; }
   .big-q {
-    font-family: 'Bricolage Grotesque', sans-serif;
-    font-size: 62px;
-    font-weight: 800;
-    line-height: 1.02;
-    letter-spacing: -0.032em;
-    color: #111614;
+    font-family: 'Bricolage Grotesque', sans-serif; font-size: 64px; font-weight: 800;
+    line-height: 1.01; letter-spacing: -0.032em; color: #111614;
   }
-  .big-q mark {
-    background: #C8F542;
-    color: #0B3D2E;
-    padding: 0 8px;
-    border-radius: 6px;
-  }
-  .micro-specs {
-    display: flex;
-    gap: 10px;
-    flex-wrap: wrap;
-  }
+  .big-q mark { background: #C8F542; color: #0B3D2E; padding: 1px 10px; border-radius: 7px; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+  .micro-specs { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 14px; }
   .micro-chip {
-    font-family: 'JetBrains Mono', monospace;
-    font-size: 12px;
-    font-weight: 700;
-    color: #0B3D2E;
-    background: #E5F2EB;
-    border: 1px solid rgba(11, 61, 46, 0.25);
-    padding: 7px 12px;
-    border-radius: 6px;
+    font-family: 'JetBrains Mono', monospace; font-size: 12.5px; font-weight: 700;
+    color: #0B3D2E; background: #E2F1E9; border: 1.5px solid rgba(11, 61, 46, 0.28);
+    padding: 7px 13px; border-radius: 7px;
   }
+  .main-stage {
+    margin-top: 18px; flex: 1; min-height: 0;
+    display: grid; grid-template-columns: 1.12fr 0.88fr; gap: 20px; align-items: stretch;
+  }
+  .left-stack { display: flex; flex-direction: column; gap: 16px; min-height: 0; }
   .what-solved {
-    margin-top: 22px;
-    background: #FFFFFF;
-    border-left: 5px solid #0B3D2E;
-    border-radius: 0 12px 12px 0;
-    padding: 20px 22px;
-    box-shadow: 0 6px 20px rgba(11, 61, 46, 0.06);
+    flex: 1; min-height: 0; background: #FFFFFF;
+    border-left: 6px solid #0B3D2E; border-radius: 0 16px 16px 0;
+    padding: 26px 26px; box-shadow: 0 8px 24px rgba(11, 61, 46, 0.07);
+    display: flex; flex-direction: column; justify-content: center;
   }
-  .what-solved .k {
-    font-family: 'JetBrains Mono', monospace;
-    font-size: 11.5px;
-    font-weight: 700;
-    color: #0B3D2E;
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
+  .what-solved .k { font-family: 'JetBrains Mono', monospace; font-size: 13.5px; font-weight: 700; color: #0B3D2E; letter-spacing: 0.11em; }
+  .what-solved p { margin-top: 12px; font-size: 26px; line-height: 1.35; color: #15221E; font-weight: 700; }
+  .author-card {
+    background: #0B3D2E; color: #FFFFFF; border-radius: 16px; padding: 22px 24px; flex-shrink: 0;
   }
-  .what-solved p {
-    margin-top: 7px;
-    font-size: 17px;
-    line-height: 1.48;
-    color: #21302B;
-    font-weight: 500;
+  .author-card .ey { font-family: 'JetBrains Mono', monospace; font-size: 12px; font-weight: 700; color: #C8F542; letter-spacing: 0.11em; margin-bottom: 12px; }
+  .author-row { display: flex; align-items: center; gap: 18px; }
+  .avatar-box {
+    width: 132px; height: 132px; border-radius: 16px; flex-shrink: 0;
+    background: radial-gradient(circle at 50% 35%, #F2F8F4 0%, #C8DFD3 100%);
+    border: 2.5px solid #C8F542; overflow: hidden;
   }
-  .photo-col {
-    display: flex;
-    flex-direction: column;
-    gap: 14px;
+  .avatar-box img { width: 100%; height: 100%; object-fit: cover; object-position: center 14%; display: block; mix-blend-mode: normal !important; }
+  .au-name { font-family: 'Bricolage Grotesque', sans-serif; font-size: 27px; font-weight: 800; line-height: 1.14; color: #FFFFFF; }
+  .au-role { margin-top: 4px; font-size: 15.5px; color: rgba(246, 243, 236, 0.82); font-weight: 500; }
+  .photo-stage {
+    border-radius: 16px; overflow: hidden; border: 2px solid rgba(11, 61, 46, 0.22);
+    position: relative; min-height: 0;
   }
-  .doc-photo {
-    flex: 1;
-    border-radius: 16px;
-    overflow: hidden;
-    border: 1.5px solid rgba(11, 61, 46, 0.2);
+  .photo-stage img { width: 100%; height: 100%; object-fit: cover; object-position: center 22%; display: block; }
+  .journal-dock {
+    position: absolute; left: 0; right: 0; bottom: 0;
+    background: linear-gradient(180deg, rgba(7,38,29,0) 0%, rgba(7,38,29,0.88) 36%, rgba(7,38,29,0.96) 100%);
+    padding: 36px 20px 18px; color: #FFFFFF;
   }
-  .doc-photo img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    object-position: center 20%;
-    display: block;
-  }
-  .author-badge {
-    background: #0B3D2E;
-    color: #FFFFFF;
-    border-radius: 14px;
-    padding: 18px 20px;
-  }
-  .author-badge .ey {
-    font-family: 'JetBrains Mono', monospace;
-    font-size: 11px;
-    color: #C8F542;
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
-  }
-  .author-badge .nm {
-    margin-top: 4px;
-    font-family: 'Bricolage Grotesque', sans-serif;
-    font-size: 21px;
-    font-weight: 700;
-    line-height: 1.2;
-  }
-  .author-badge .jn {
-    margin-top: 4px;
-    font-size: 13.5px;
-    color: rgba(255, 255, 255, 0.8);
-  }
+  .journal-dock .jk { font-family: 'JetBrains Mono', monospace; font-size: 11px; font-weight: 700; color: #C8F542; letter-spacing: 0.12em; }
+  .journal-dock .jv { margin-top: 4px; font-size: 17.5px; font-weight: 700; }
   .foot {
-    margin-top: 24px;
-    padding-top: 16px;
-    border-top: 1px solid rgba(17, 22, 20, 0.15);
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
+    margin-top: 16px; padding-top: 12px; border-top: 1.5px solid rgba(17, 22, 20, 0.16);
+    display: flex; align-items: center; justify-content: space-between;
   }
-  .cta-note {
-    font-family: 'JetBrains Mono', monospace;
-    font-size: 12px;
-    font-weight: 700;
-    color: #0B3D2E;
-  }
+  .cta-note { font-family: 'JetBrains Mono', monospace; font-size: 11.5px; font-weight: 700; color: #4E5F59; margin-top: 2px; }
 </style></head>
 <body>
 <div class="canvas grain">
@@ -772,39 +688,45 @@ TEMPLATES_P1_P3: dict[str, str] = {
     <span class="series-tag"><span class="dot"></span>FROM OUR LABS &bull; PHX-002</span>
     <span class="q-pill">Q1 &bull; IF 6.0 &bull; 2026</span>
   </div>
-
-  <div class="hero-split">
-    <div class="copy-col">
-      <div>
-        <h1 class="big-q">Why swallow a pill when you can <mark>breathe it</mark> straight to the lungs?</h1>
-        <div class="micro-specs" style="margin-top:26px;">
-          <span class="micro-chip">ROUTE // DRY POWDER INHALER</span>
-          <span class="micro-chip">CARRIER // CHITOSOMES</span>
-          <span class="micro-chip">TARGET // PULMONARY HYPERTENSION</span>
-        </div>
-      </div>
+  <div class="hero-header">
+    <h1 class="big-q">Why swallow a pill when you can <mark>breathe it</mark> straight to the lungs?</h1>
+    <div class="micro-specs">
+      <span class="micro-chip">ROUTE // DRY POWDER INHALER</span>
+      <span class="micro-chip">CARRIER // CHITOSOMES</span>
+      <span class="micro-chip">TARGET // PULMONARY HYPERTENSION</span>
+    </div>
+  </div>
+  <div class="main-stage">
+    <div class="left-stack">
       <div class="what-solved">
         <div class="k">THE ACU BREAKTHROUGH</div>
         <p>Oral ambrisentan causes whole-body side effects in pulmonary hypertension. Our lab engineered <strong>breath-activated chitosomes</strong>—inhalable lipid-chitosan nanocarriers aimed right at lung tissue.</p>
       </div>
-    </div>
-
-    <div class="photo-col">
-      <div class="doc-photo"><img src="{{ media.nci }}" alt="Laboratory researcher"></div>
-      <div class="author-badge">
+      <div class="author-card">
         <div class="ey">ACU RESEARCHER</div>
-        <div class="nm">Ass. Prof. Moustafa Said Ibrahim Ali</div>
-        <div class="jn">Int. Journal of Pharmaceutics (2026)</div>
+        <div class="author-row">
+          <div class="avatar-box"><img src="{{ media.fac_moustafa_said }}" alt="Ass. Prof. Moustafa Said Ibrahim Ali"></div>
+          <div>
+            <div class="au-name">Ass. Prof. Moustafa Said Ibrahim Ali</div>
+            <div class="au-role">Assistant Professor of Pharmaceutics</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="photo-stage">
+      <img src="{{ media.nci }}" alt="Laboratory researcher">
+      <div class="journal-dock">
+        <div class="jk">PUBLISHED IN // 2026</div>
+        <div class="jv">International Journal of Pharmaceutics</div>
       </div>
     </div>
   </div>
-
   <div class="foot">
     <div class="brand-mini">
       <img class="emb" src="{{ media.logo_emblem }}" alt="">
       <div>
-        <div style="font-weight:800;font-size:15px;color:#0B3D2E;">ACU PharmaceutX Hub</div>
-        <div class="cta-note" style="font-size:11px;">READ FULL PAPER &amp; DOI IN CAPTION &darr;</div>
+        <div style="font-weight:800;font-size:16px;color:#0B3D2E;">ACU PharmaceutX Hub</div>
+        <div class="cta-note">READ FULL PAPER &amp; DOI IN CAPTION &darr;</div>
       </div>
     </div>
     <div class="inst-lockup">
@@ -1138,7 +1060,7 @@ TEMPLATES_P1_P3: dict[str, str] = {
     background-size: 24px 24px;
     color: #141A18;
     font-family: 'Plus Jakarta Sans', sans-serif;
-    padding: 42px 46px 34px;
+    padding: 28px 34px 24px;
     display: flex;
     flex-direction: column;
     justify-content: space-between;
@@ -1169,33 +1091,33 @@ TEMPLATES_P1_P3: dict[str, str] = {
     border: 1.5px solid #141A18;
   }
   .title {
-    margin-top: 22px;
+    margin-top: 14px;
     font-family: 'Bricolage Grotesque', sans-serif;
-    font-size: 58px;
+    font-size: 68px;
     font-weight: 800;
-    line-height: 1.03;
+    line-height: 1.0;
     letter-spacing: -0.03em;
     color: #141A18;
   }
   .title span { color: #0B3D2E; }
   .subtitle {
-    margin-top: 10px;
-    font-size: 19px;
+    margin-top: 8px;
+    font-size: 21px;
     font-weight: 600;
     color: #4A5C56;
   }
   .vs-grid {
-    margin-top: 26px;
+    margin-top: 18px;
     flex: 1;
     display: grid;
     grid-template-columns: 1fr 1fr;
-    gap: 24px;
+    gap: 20px;
   }
   .card {
     background: #FFFFFF;
     border: 2px solid #141A18;
     border-radius: 16px;
-    padding: 24px 24px 20px;
+    padding: 20px 22px 18px;
     display: flex;
     flex-direction: column;
     justify-content: space-between;
@@ -1209,17 +1131,17 @@ TEMPLATES_P1_P3: dict[str, str] = {
   }
   .card-name {
     font-family: 'Bricolage Grotesque', sans-serif;
-    font-size: 32px;
+    font-size: 38px;
     font-weight: 800;
     color: #0B3D2E;
   }
   .svg-wrap {
-    margin: 10px 0;
+    margin: 4px 0;
     display: flex;
     justify-content: center;
     align-items: center;
     flex: 1;
-    min-height: 255px;
+    min-height: 295px;
   }
   .facts {
     list-style: none;
@@ -1230,36 +1152,36 @@ TEMPLATES_P1_P3: dict[str, str] = {
     padding-top: 14px;
   }
   .facts li {
-    font-size: 15.5px;
+    font-size: 18px;
     line-height: 1.35;
     font-weight: 600;
     color: #1D2824;
   }
   .facts li strong { color: #0B3D2E; }
   .exam-bar {
-    margin-top: 24px;
+    margin-top: 18px;
     background: #F5D547;
     border: 2px solid #141A18;
     border-radius: 10px;
-    padding: 15px 22px;
+    padding: 15px 20px;
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: 16px;
+    gap: 14px;
   }
   .exam-bar .k {
     font-family: 'JetBrains Mono', monospace;
-    font-size: 12px;
+    font-size: 13px;
     font-weight: 700;
     background: #141A18;
     color: #F5D547;
-    padding: 5px 10px;
-    border-radius: 4px;
+    padding: 6px 11px;
+    border-radius: 5px;
     white-space: nowrap;
   }
   .exam-bar .v {
-    font-size: 16px;
-    font-weight: 700;
+    font-size: 18px;
+    font-weight: 800;
     color: #141A18;
   }
   .foot {
@@ -1289,7 +1211,7 @@ TEMPLATES_P1_P3: dict[str, str] = {
         <span style="font-family:'JetBrains Mono',monospace;font-size:12px;font-weight:700;color:#4E5F59;">01</span>
       </div>
       <div class="svg-wrap">
-        <svg width="260" height="275" viewBox="0 0 240 265">
+        <svg width="310" height="315" viewBox="0 0 240 265">
           <!-- Outer phospholipid bilayer ring -->
           <circle cx="120" cy="118" r="98" fill="#E6F4EC" stroke="#0B3D2E" stroke-width="5"/>
           <circle cx="120" cy="118" r="84" fill="none" stroke="#0B3D2E" stroke-width="10" stroke-dasharray="3 11"/>
@@ -1320,7 +1242,7 @@ TEMPLATES_P1_P3: dict[str, str] = {
         <span style="font-family:'JetBrains Mono',monospace;font-size:12px;font-weight:700;color:#4E5F59;">02</span>
       </div>
       <div class="svg-wrap">
-        <svg width="260" height="275" viewBox="0 0 240 265">
+        <svg width="310" height="315" viewBox="0 0 240 265">
           <!-- Outer non-ionic surfactant bilayer -->
           <circle cx="120" cy="118" r="98" fill="#F8F0DB" stroke="#C59B43" stroke-width="6"/>
           <circle cx="120" cy="118" r="84" fill="none" stroke="#C59B43" stroke-width="10" stroke-dasharray="4 10"/>
@@ -1539,7 +1461,7 @@ TEMPLATES_P1_P3: dict[str, str] = {
     background: #ECEEEB;
     color: #151917;
     font-family: 'Plus Jakarta Sans', sans-serif;
-    padding: 42px 46px 34px;
+    padding: 28px 34px 24px;
     display: flex;
     flex-direction: column;
     justify-content: space-between;
@@ -1548,7 +1470,7 @@ TEMPLATES_P1_P3: dict[str, str] = {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    padding-bottom: 18px;
+    padding-bottom: 14px;
     border-bottom: 2px solid #151917;
   }
   .dot-ind {
@@ -1556,14 +1478,14 @@ TEMPLATES_P1_P3: dict[str, str] = {
     align-items: center;
     gap: 10px;
     font-family: 'JetBrains Mono', monospace;
-    font-size: 13px;
+    font-size: 13.5px;
     font-weight: 700;
     letter-spacing: 0.1em;
     color: #151917;
   }
   .dot-ind .led { width: 12px; height: 12px; border-radius: 50%; background: #E8563A; }
   .title-block {
-    margin-top: 24px;
+    margin-top: 16px;
     display: flex;
     align-items: flex-end;
     justify-content: space-between;
@@ -1571,24 +1493,25 @@ TEMPLATES_P1_P3: dict[str, str] = {
   }
   .inst-name {
     font-family: 'Space Grotesk', sans-serif;
-    font-size: 92px;
+    font-size: 106px;
     font-weight: 700;
-    line-height: 0.9;
+    line-height: 0.88;
     letter-spacing: -0.04em;
     color: #0B3D2E;
   }
   .inst-sub {
-    max-width: 520px;
-    font-size: 20px;
+    max-width: 580px;
+    font-size: 23px;
     font-weight: 700;
-    line-height: 1.3;
+    line-height: 1.28;
     color: #151917;
     text-align: right;
   }
   .macro-frame {
-    margin-top: 24px;
-    height: 365px;
-    border-radius: 10px;
+    margin-top: 18px;
+    flex: 1;
+    min-height: 0;
+    border-radius: 12px;
     overflow: hidden;
     border: 2px solid #151917;
     position: relative;
@@ -1611,7 +1534,7 @@ TEMPLATES_P1_P3: dict[str, str] = {
     border-radius: 4px;
   }
   .specs-3 {
-    margin-top: 22px;
+    margin-top: 18px;
     display: grid;
     grid-template-columns: repeat(3, 1fr);
     gap: 14px;
@@ -1619,12 +1542,12 @@ TEMPLATES_P1_P3: dict[str, str] = {
   .sp {
     background: #FFFFFF;
     border: 1.5px solid #151917;
-    border-radius: 8px;
-    padding: 16px 18px;
+    border-radius: 10px;
+    padding: 18px 20px;
   }
   .sp .k {
     font-family: 'JetBrains Mono', monospace;
-    font-size: 11px;
+    font-size: 12px;
     font-weight: 700;
     color: #E8563A;
     letter-spacing: 0.1em;
@@ -1632,15 +1555,16 @@ TEMPLATES_P1_P3: dict[str, str] = {
   }
   .sp .v {
     margin-top: 6px;
-    font-size: 17px;
+    font-size: 21px;
     font-weight: 800;
     color: #0B3D2E;
   }
   .sp .d {
-    margin-top: 4px;
-    font-size: 13.5px;
-    color: #4A5A55;
-    line-height: 1.35;
+    margin-top: 5px;
+    font-size: 16px;
+    color: #2F3E39;
+    line-height: 1.38;
+    font-weight: 500;
   }
   .foot {
     margin-top: 18px;

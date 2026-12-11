@@ -83,165 +83,81 @@
   }
 
   .canvas {
-    background: #F7F5EF;
+    background: #F6F3EC;
     color: #111614;
     font-family: 'Plus Jakarta Sans', sans-serif;
-    padding: 42px 46px 34px;
+    padding: 28px 32px 24px;
     display: flex;
     flex-direction: column;
     justify-content: space-between;
   }
-  .top-bar {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-  }
+  .top-bar { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
   .series-tag {
-    display: inline-flex;
-    align-items: center;
-    gap: 10px;
-    background: #0B3D2E;
-    color: #FFFFFF;
-    font-family: 'JetBrains Mono', monospace;
-    font-size: 12.5px;
-    font-weight: 700;
-    padding: 8px 15px;
-    border-radius: 999px;
-    letter-spacing: 0.08em;
+    display: inline-flex; align-items: center; gap: 10px;
+    background: #0B3D2E; color: #FFFFFF;
+    font-family: 'JetBrains Mono', monospace; font-size: 13.5px; font-weight: 700;
+    padding: 8px 16px; border-radius: 999px; letter-spacing: 0.07em;
   }
-  .series-tag .dot { width: 8px; height: 8px; border-radius: 50%; background: #C8F542; }
+  .series-tag .dot { width: 9px; height: 9px; border-radius: 50%; background: #C8F542; }
   .q-pill {
-    font-family: 'JetBrains Mono', monospace;
-    font-size: 13px;
-    font-weight: 700;
-    color: #0B3D2E;
-    background: #C8F542;
-    padding: 7px 14px;
-    border-radius: 999px;
+    font-family: 'JetBrains Mono', monospace; font-size: 14px; font-weight: 700;
+    color: #0B3D2E; background: #C8F542; padding: 8px 16px; border-radius: 999px;
   }
-  .hero-split {
-    margin-top: 26px;
-    display: grid;
-    grid-template-columns: 1.12fr 0.88fr;
-    gap: 28px;
-    align-items: stretch;
-    flex: 1;
-  }
-  .copy-col {
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
-    gap: 20px;
-  }
+  .hero-header { margin-top: 16px; }
   .big-q {
-    font-family: 'Bricolage Grotesque', sans-serif;
-    font-size: 62px;
-    font-weight: 800;
-    line-height: 1.02;
-    letter-spacing: -0.032em;
-    color: #111614;
+    font-family: 'Bricolage Grotesque', sans-serif; font-size: 64px; font-weight: 800;
+    line-height: 1.01; letter-spacing: -0.032em; color: #111614;
   }
-  .big-q mark {
-    background: #C8F542;
-    color: #0B3D2E;
-    padding: 0 8px;
-    border-radius: 6px;
-  }
-  .micro-specs {
-    display: flex;
-    gap: 10px;
-    flex-wrap: wrap;
-  }
+  .big-q mark { background: #C8F542; color: #0B3D2E; padding: 1px 10px; border-radius: 7px; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+  .micro-specs { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 14px; }
   .micro-chip {
-    font-family: 'JetBrains Mono', monospace;
-    font-size: 12px;
-    font-weight: 700;
-    color: #0B3D2E;
-    background: #E5F2EB;
-    border: 1px solid rgba(11, 61, 46, 0.25);
-    padding: 7px 12px;
-    border-radius: 6px;
+    font-family: 'JetBrains Mono', monospace; font-size: 12.5px; font-weight: 700;
+    color: #0B3D2E; background: #E2F1E9; border: 1.5px solid rgba(11, 61, 46, 0.28);
+    padding: 7px 13px; border-radius: 7px;
   }
+  .main-stage {
+    margin-top: 18px; flex: 1; min-height: 0;
+    display: grid; grid-template-columns: 1.12fr 0.88fr; gap: 20px; align-items: stretch;
+  }
+  .left-stack { display: flex; flex-direction: column; gap: 16px; min-height: 0; }
   .what-solved {
-    margin-top: 22px;
-    background: #FFFFFF;
-    border-left: 5px solid #0B3D2E;
-    border-radius: 0 12px 12px 0;
-    padding: 20px 22px;
-    box-shadow: 0 6px 20px rgba(11, 61, 46, 0.06);
+    flex: 1; min-height: 0; background: #FFFFFF;
+    border-left: 6px solid #0B3D2E; border-radius: 0 16px 16px 0;
+    padding: 26px 26px; box-shadow: 0 8px 24px rgba(11, 61, 46, 0.07);
+    display: flex; flex-direction: column; justify-content: center;
   }
-  .what-solved .k {
-    font-family: 'JetBrains Mono', monospace;
-    font-size: 11.5px;
-    font-weight: 700;
-    color: #0B3D2E;
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
+  .what-solved .k { font-family: 'JetBrains Mono', monospace; font-size: 13.5px; font-weight: 700; color: #0B3D2E; letter-spacing: 0.11em; }
+  .what-solved p { margin-top: 12px; font-size: 26px; line-height: 1.35; color: #15221E; font-weight: 700; }
+  .author-card {
+    background: #0B3D2E; color: #FFFFFF; border-radius: 16px; padding: 22px 24px; flex-shrink: 0;
   }
-  .what-solved p {
-    margin-top: 7px;
-    font-size: 17px;
-    line-height: 1.48;
-    color: #21302B;
-    font-weight: 500;
+  .author-card .ey { font-family: 'JetBrains Mono', monospace; font-size: 12px; font-weight: 700; color: #C8F542; letter-spacing: 0.11em; margin-bottom: 12px; }
+  .author-row { display: flex; align-items: center; gap: 18px; }
+  .avatar-box {
+    width: 132px; height: 132px; border-radius: 16px; flex-shrink: 0;
+    background: radial-gradient(circle at 50% 35%, #F2F8F4 0%, #C8DFD3 100%);
+    border: 2.5px solid #C8F542; overflow: hidden;
   }
-  .photo-col {
-    display: flex;
-    flex-direction: column;
-    gap: 14px;
+  .avatar-box img { width: 100%; height: 100%; object-fit: cover; object-position: center 14%; display: block; mix-blend-mode: normal !important; }
+  .au-name { font-family: 'Bricolage Grotesque', sans-serif; font-size: 27px; font-weight: 800; line-height: 1.14; color: #FFFFFF; }
+  .au-role { margin-top: 4px; font-size: 15.5px; color: rgba(246, 243, 236, 0.82); font-weight: 500; }
+  .photo-stage {
+    border-radius: 16px; overflow: hidden; border: 2px solid rgba(11, 61, 46, 0.22);
+    position: relative; min-height: 0;
   }
-  .doc-photo {
-    flex: 1;
-    border-radius: 16px;
-    overflow: hidden;
-    border: 1.5px solid rgba(11, 61, 46, 0.2);
+  .photo-stage img { width: 100%; height: 100%; object-fit: cover; object-position: center 22%; display: block; }
+  .journal-dock {
+    position: absolute; left: 0; right: 0; bottom: 0;
+    background: linear-gradient(180deg, rgba(7,38,29,0) 0%, rgba(7,38,29,0.88) 36%, rgba(7,38,29,0.96) 100%);
+    padding: 36px 20px 18px; color: #FFFFFF;
   }
-  .doc-photo img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    object-position: center 20%;
-    display: block;
-  }
-  .author-badge {
-    background: #0B3D2E;
-    color: #FFFFFF;
-    border-radius: 14px;
-    padding: 18px 20px;
-  }
-  .author-badge .ey {
-    font-family: 'JetBrains Mono', monospace;
-    font-size: 11px;
-    color: #C8F542;
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
-  }
-  .author-badge .nm {
-    margin-top: 4px;
-    font-family: 'Bricolage Grotesque', sans-serif;
-    font-size: 21px;
-    font-weight: 700;
-    line-height: 1.2;
-  }
-  .author-badge .jn {
-    margin-top: 4px;
-    font-size: 13.5px;
-    color: rgba(255, 255, 255, 0.8);
-  }
+  .journal-dock .jk { font-family: 'JetBrains Mono', monospace; font-size: 11px; font-weight: 700; color: #C8F542; letter-spacing: 0.12em; }
+  .journal-dock .jv { margin-top: 4px; font-size: 17.5px; font-weight: 700; }
   .foot {
-    margin-top: 24px;
-    padding-top: 16px;
-    border-top: 1px solid rgba(17, 22, 20, 0.15);
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
+    margin-top: 16px; padding-top: 12px; border-top: 1.5px solid rgba(17, 22, 20, 0.16);
+    display: flex; align-items: center; justify-content: space-between;
   }
-  .cta-note {
-    font-family: 'JetBrains Mono', monospace;
-    font-size: 12px;
-    font-weight: 700;
-    color: #0B3D2E;
-  }
+  .cta-note { font-family: 'JetBrains Mono', monospace; font-size: 11.5px; font-weight: 700; color: #4E5F59; margin-top: 2px; }
 </style></head>
 <body>
 <div class="canvas grain">
@@ -249,39 +165,45 @@
     <span class="series-tag"><span class="dot"></span>FROM OUR LABS &bull; PHX-002</span>
     <span class="q-pill">Q1 &bull; IF 6.0 &bull; 2026</span>
   </div>
-
-  <div class="hero-split">
-    <div class="copy-col">
-      <div>
-        <h1 class="big-q">Why swallow a pill when you can <mark>breathe it</mark> straight to the lungs?</h1>
-        <div class="micro-specs" style="margin-top:26px;">
-          <span class="micro-chip">ROUTE // DRY POWDER INHALER</span>
-          <span class="micro-chip">CARRIER // CHITOSOMES</span>
-          <span class="micro-chip">TARGET // PULMONARY HYPERTENSION</span>
-        </div>
-      </div>
+  <div class="hero-header">
+    <h1 class="big-q">Why swallow a pill when you can <mark>breathe it</mark> straight to the lungs?</h1>
+    <div class="micro-specs">
+      <span class="micro-chip">ROUTE // DRY POWDER INHALER</span>
+      <span class="micro-chip">CARRIER // CHITOSOMES</span>
+      <span class="micro-chip">TARGET // PULMONARY HYPERTENSION</span>
+    </div>
+  </div>
+  <div class="main-stage">
+    <div class="left-stack">
       <div class="what-solved">
         <div class="k">THE ACU BREAKTHROUGH</div>
         <p>Oral ambrisentan causes whole-body side effects in pulmonary hypertension. Our lab engineered <strong>breath-activated chitosomes</strong>—inhalable lipid-chitosan nanocarriers aimed right at lung tissue.</p>
       </div>
-    </div>
-
-    <div class="photo-col">
-      <div class="doc-photo"><img src="{{ media.nci }}" alt="Laboratory researcher"></div>
-      <div class="author-badge">
+      <div class="author-card">
         <div class="ey">ACU RESEARCHER</div>
-        <div class="nm">Ass. Prof. Moustafa Said Ibrahim Ali</div>
-        <div class="jn">Int. Journal of Pharmaceutics (2026)</div>
+        <div class="author-row">
+          <div class="avatar-box"><img src="{{ media.fac_moustafa_said }}" alt="Ass. Prof. Moustafa Said Ibrahim Ali"></div>
+          <div>
+            <div class="au-name">Ass. Prof. Moustafa Said Ibrahim Ali</div>
+            <div class="au-role">Assistant Professor of Pharmaceutics</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="photo-stage">
+      <img src="{{ media.nci }}" alt="Laboratory researcher">
+      <div class="journal-dock">
+        <div class="jk">PUBLISHED IN // 2026</div>
+        <div class="jv">International Journal of Pharmaceutics</div>
       </div>
     </div>
   </div>
-
   <div class="foot">
     <div class="brand-mini">
       <img class="emb" src="{{ media.logo_emblem }}" alt="">
       <div>
-        <div style="font-weight:800;font-size:15px;color:#0B3D2E;">ACU PharmaceutX Hub</div>
-        <div class="cta-note" style="font-size:11px;">READ FULL PAPER &amp; DOI IN CAPTION &darr;</div>
+        <div style="font-weight:800;font-size:16px;color:#0B3D2E;">ACU PharmaceutX Hub</div>
+        <div class="cta-note">READ FULL PAPER &amp; DOI IN CAPTION &darr;</div>
       </div>
     </div>
     <div class="inst-lockup">
