@@ -1,21 +1,23 @@
 """Render agency-grade 1080x1350 Facebook launch visuals for Post One & Post Two.
 
 Generates:
-  - Post One (The Welcome Post):
-      output/launch_posts/post1_welcome_cover.png
-  - Post Two (Meet the Department — 6-Slide Editorial Carousel):
-      output/launch_posts/post2_slide01_cover.png
-      output/launch_posts/post2_slide02_leadership_professors.png
-      output/launch_posts/post2_slide03_associate_professors.png
-      output/launch_posts/post2_slide04_assistant_professors.png
-      output/launch_posts/post2_slide05_lecturers_and_tas.png
-      output/launch_posts/post2_slide06_closing.png
+  - Post One (The Welcome Post — 2-Slide Flagship Launch Set):
+      output/launch_posts/post1_slide01_welcome_cover.png  (also mirrored as post1_welcome_cover.png)
+      output/launch_posts/post1_slide02_six_pathways.png   (All 6 Pathways Clear, Highlighted & Photo-Matched)
+  - Post Two (Meet the Department — 7-Slide Editorial Carousel, 25 Active Staff in Official Seniority Order):
+      output/launch_posts/post2_slide01_cover.png                (Real Department Portrait Mosaic Hero)
+      output/launch_posts/post2_slide02_leadership_professors.png (Head of Dept + 2 Professors)
+      output/launch_posts/post2_slide03_associate_professors.png  (3 Assoc. Profs — Seniority Triptych)
+      output/launch_posts/post2_slide04_assistant_professors.png  (8 Ass. Profs — 2x4 Seniority Grid)
+      output/launch_posts/post2_slide05_assistant_lecturers.png   (3 Ass. Lects — Seniority Triptych)
+      output/launch_posts/post2_slide06_teaching_assistants.png   (8 TAs — 2x4 Seniority Grid)
+      output/launch_posts/post2_slide07_closing.png               (Closing Community CTA)
   - Combined Visual Contact Sheet:
       output/launch_posts/LAUNCH_POSTS_PREVIEW_BOARD.png
 
 Uses locally bundled WOFF2 fonts, official ACU University & Faculty of Pharmacy logos,
-authentic editorial lab photography, and transparent cutout portraits loaded dynamically
-from data/faculty_directory.json (zero departed staff).
+content-matched editorial photography, and transparent cutout portraits loaded dynamically
+from data/faculty_directory.json in exact departmental seniority order.
 """
 
 from __future__ import annotations
@@ -147,9 +149,10 @@ PORTRAIT_BASE_CSS = """
   }
   .foot-bar.dark {
     border-top-color: rgba(197, 155, 67, 0.42);
-    color: rgba(246, 243, 236, 0.78);
+    color: rgba(246, 243, 236, 0.80);
   }
   .foot-bar .accent-gold { color: #E2C16B; }
+  .foot-bar .accent-lime { color: #C8F542; }
   .foot-bar .accent-emerald { color: #0B3D2E; }
   .monogram-stage {
     width: 100%;
@@ -166,7 +169,7 @@ PORTRAIT_BASE_CSS = """
     content: "";
     position: absolute;
     inset: 10px;
-    border: 1px solid rgba(197, 155, 67, 0.42);
+    border: 1px solid rgba(197, 155, 67, 0.45);
     border-radius: 10px;
     pointer-events: none;
   }
@@ -183,7 +186,7 @@ PORTRAIT_BASE_CSS = """
     font-size: 11px;
     font-weight: 700;
     letter-spacing: 0.14em;
-    color: rgba(246, 243, 236, 0.76);
+    color: rgba(246, 243, 236, 0.78);
     text-transform: uppercase;
   }
 """
@@ -198,7 +201,7 @@ def _initials(name: str) -> str:
     return (parts[0][0] + parts[-1][0]).upper()
 
 
-def _prep_member(m: dict[str, Any], prefix_override: str | None = None) -> dict[str, Any]:
+def _prep_member(m: dict[str, Any], prefix_override: str | None = None, rank_index: int = 1) -> dict[str, Any]:
     prefix = prefix_override if prefix_override is not None else m.get("prefix", "")
     name = m["canonical_name"]
     display_name = f"{prefix} {name}".strip() if prefix and prefix != "TA" else name
@@ -209,15 +212,17 @@ def _prep_member(m: dict[str, Any], prefix_override: str | None = None) -> dict[
         "prefix": prefix,
         "academic_title": m.get("academic_title", ""),
         "administrative_role": m.get("administrative_role", ""),
+        "research_focus": m.get("research_focus", ""),
         "photo_uri": photo_uri,
         "initials": _initials(name),
+        "rank_idx": f"{rank_index:02d}",
     }
 
 
 # =============================================================================
-# POST ONE — THE WELCOME POST (1080x1350 Flagship Scientific Magazine Cover)
+# POST ONE — SLIDE 01: FLAGSHIP WELCOME COVER (1080x1350)
 # =============================================================================
-POST1_WELCOME_TMPL = (
+POST1_SLIDE01_TMPL = (
     """<!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><style>
 """
@@ -233,7 +238,7 @@ POST1_WELCOME_TMPL = (
   .photo-zone {
     position: relative;
     width: 1080px;
-    height: 625px;
+    height: 615px;
     flex-shrink: 0;
     overflow: hidden;
     background: #07261D;
@@ -256,8 +261,8 @@ POST1_WELCOME_TMPL = (
   .scrim-bottom {
     position: absolute;
     bottom: 0; left: 0; right: 0;
-    height: 200px;
-    background: linear-gradient(180deg, rgba(11, 61, 46, 0) 0%, rgba(11, 61, 46, 0.82) 68%, #0B3D2E 100%);
+    height: 205px;
+    background: linear-gradient(180deg, rgba(11, 61, 46, 0) 0%, rgba(11, 61, 46, 0.84) 68%, #0B3D2E 100%);
     z-index: 2;
   }
   .hero-header {
@@ -267,7 +272,7 @@ POST1_WELCOME_TMPL = (
   }
   .editorial-zone {
     flex: 1;
-    padding: 4px 44px 30px;
+    padding: 4px 44px 28px;
     display: flex;
     flex-direction: column;
     justify-content: space-between;
@@ -283,9 +288,9 @@ POST1_WELCOME_TMPL = (
     text-transform: uppercase;
   }
   .headline {
-    margin-top: 10px;
+    margin-top: 8px;
     font-family: 'Bricolage Grotesque', sans-serif;
-    font-size: 100px;
+    font-size: 98px;
     font-weight: 800;
     line-height: 0.95;
     letter-spacing: -0.032em;
@@ -295,32 +300,32 @@ POST1_WELCOME_TMPL = (
     font-family: 'Instrument Serif', serif;
     font-style: italic;
     font-weight: 400;
-    font-size: 116px;
+    font-size: 114px;
     color: #C8F542;
     letter-spacing: -0.01em;
   }
   .subcopy {
     margin-top: 14px;
-    font-size: 23.5px;
+    font-size: 23px;
     font-weight: 600;
-    line-height: 1.36;
+    line-height: 1.35;
     color: rgba(246, 243, 236, 0.94);
     max-width: 980px;
   }
   .audience-grid {
-    margin-top: 18px;
+    margin-top: 16px;
     display: grid;
     grid-template-columns: 1fr 1fr;
-    gap: 16px;
+    gap: 15px;
   }
   .aud-card {
     background: #07261D;
     border: 1.5px solid rgba(197, 155, 67, 0.45);
     border-radius: 16px;
-    padding: 21px 22px;
+    padding: 19px 22px;
     display: flex;
     align-items: center;
-    gap: 18px;
+    gap: 16px;
   }
   .aud-num {
     font-family: 'JetBrains Mono', monospace;
@@ -338,17 +343,17 @@ POST1_WELCOME_TMPL = (
   }
   .aud-title {
     font-family: 'Bricolage Grotesque', sans-serif;
-    font-size: 25px;
+    font-size: 24px;
     font-weight: 800;
     color: #FFFFFF;
     line-height: 1.12;
   }
   .aud-desc {
-    margin-top: 4px;
-    font-size: 16px;
+    margin-top: 3px;
+    font-size: 15.5px;
     font-weight: 500;
     color: rgba(246, 243, 236, 0.82);
-    line-height: 1.28;
+    line-height: 1.26;
   }
 </style></head>
 <body>
@@ -363,7 +368,7 @@ POST1_WELCOME_TMPL = (
         <span class="inst-div"></span>
         <div class="seal-wrap"><img src="{{ media.faculty_seal }}" alt="Faculty of Pharmacy Seal"></div>
       </div>
-      <span class="slide-pill lime">ISSUE 01 &middot; WELCOME</span>
+      <span class="slide-pill lime">01 / 02 &middot; WELCOME</span>
     </div>
   </div>
 
@@ -407,7 +412,7 @@ POST1_WELCOME_TMPL = (
 
     <div class="foot-bar dark">
       <span class="accent-gold">EDUCATION &bull; RESEARCH &bull; INNOVATION &bull; COMMUNITY</span>
-      <span>fb.com/acu.pharmaceutx.hub.2026</span>
+      <span class="accent-lime">SWIPE FOR OUR 6 PATHWAYS &rarr;</span>
     </div>
   </div>
 </div>
@@ -415,7 +420,273 @@ POST1_WELCOME_TMPL = (
 )
 
 # =============================================================================
-# POST TWO — SLIDE 01: COVER (1080x1350)
+# POST ONE — SLIDE 02: ALL SIX CONTENT PATHWAYS HIGHLIGHTED & PHOTO-MATCHED
+# =============================================================================
+POST1_SLIDE02_PATHWAYS_TMPL = (
+    """<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><style>
+"""
+    + PORTRAIT_BASE_CSS
+    + """
+  .canvas {
+    background: #F6F3EC;
+    color: #111614;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    padding: 30px 40px 26px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 16px;
+  }
+  .head-banner {
+    background: #0B3D2E;
+    border-radius: 20px;
+    padding: 22px 28px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    border-bottom: 4px solid #C8F542;
+    flex-shrink: 0;
+  }
+  .hb-kicker {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 13px;
+    font-weight: 700;
+    color: #C8F542;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+  }
+  .hb-title {
+    margin-top: 4px;
+    font-family: 'Bricolage Grotesque', sans-serif;
+    font-size: 48px;
+    font-weight: 800;
+    line-height: 1.0;
+    letter-spacing: -0.028em;
+    color: #FFFFFF;
+  }
+  .hb-title em {
+    font-family: 'Instrument Serif', serif;
+    font-style: italic;
+    font-weight: 400;
+    font-size: 56px;
+    color: #E2C16B;
+  }
+  .hb-count {
+    text-align: right;
+    flex-shrink: 0;
+  }
+  .hb-num {
+    font-family: 'Instrument Serif', serif;
+    font-style: italic;
+    font-size: 70px;
+    line-height: 0.85;
+    color: #C8F542;
+  }
+  .hb-lbl {
+    margin-top: 4px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11.5px;
+    font-weight: 700;
+    letter-spacing: 0.10em;
+    color: rgba(246, 243, 236, 0.82);
+  }
+  .pw-grid {
+    flex: 1;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: repeat(3, 1fr);
+    gap: 16px;
+    min-height: 0;
+  }
+  .pw-card {
+    background: #FFFFFF;
+    border-radius: 18px;
+    overflow: hidden;
+    border: 1.5px solid #D5D0C3;
+    display: flex;
+    flex-direction: column;
+    box-shadow: 0 8px 20px rgba(11, 61, 46, 0.06);
+  }
+  .pw-media {
+    position: relative;
+    height: 168px;
+    overflow: hidden;
+    flex-shrink: 0;
+    background: #0B3D2E;
+  }
+  .pw-media img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    filter: contrast(1.04);
+  }
+  .pw-scrim {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(180deg, rgba(7, 38, 29, 0.52) 0%, rgba(7, 38, 29, 0.05) 55%, rgba(7, 38, 29, 0.45) 100%);
+  }
+  .pw-pill {
+    position: absolute;
+    top: 12px;
+    left: 14px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12.5px;
+    font-weight: 700;
+    letter-spacing: 0.10em;
+    padding: 6px 13px;
+    border-radius: 999px;
+    text-transform: uppercase;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.22);
+  }
+  .pw-bar {
+    height: 5px;
+    width: 100%;
+    flex-shrink: 0;
+  }
+  .pw-body {
+    flex: 1;
+    padding: 14px 18px 14px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+  .pw-name {
+    font-family: 'Bricolage Grotesque', sans-serif;
+    font-size: 25px;
+    font-weight: 800;
+    line-height: 1.08;
+    letter-spacing: -0.02em;
+    color: #0B3D2E;
+  }
+  .pw-desc {
+    margin-top: 6px;
+    font-size: 14.5px;
+    font-weight: 600;
+    line-height: 1.32;
+    color: #465751;
+  }
+</style></head>
+<body>
+<div class="canvas grain">
+  <div class="top-bar">
+    <div class="inst-lockup">
+      <img class="uni-logo" src="{{ media.acu_uni_full }}" alt="Ahram Canadian University">
+      <span class="inst-div"></span>
+      <div class="seal-wrap"><img src="{{ media.faculty_seal }}" alt="Faculty of Pharmacy Seal"></div>
+    </div>
+    <span class="slide-pill emerald">02 / 02 &middot; 6 EDITORIAL PATHWAYS</span>
+  </div>
+
+  <div class="head-banner">
+    <div>
+      <div class="hb-kicker">WHAT YOU WILL FIND ON ACU PHARMACEUTX HUB</div>
+      <h1 class="hb-title">Six Pathways. <em>One Magazine.</em></h1>
+    </div>
+    <div class="hb-count">
+      <div class="hb-num">06</div>
+      <div class="hb-lbl">DISTINCT SERIES</div>
+    </div>
+  </div>
+
+  <div class="pw-grid">
+    <!-- PATHWAY 01 -->
+    <div class="pw-card">
+      <div class="pw-media">
+        <img src="{{ media.pharma_3d }}" style="object-position: center 55%;" alt="3D-Printed Medicines">
+        <div class="pw-scrim"></div>
+        <span class="pw-pill" style="background: #C8F542; color: #07261D;">PATHWAY 01</span>
+      </div>
+      <div class="pw-bar" style="background: #C8F542;"></div>
+      <div class="pw-body">
+        <div class="pw-name">Future Frontiers</div>
+        <div class="pw-desc">3D-printed tablets, AI-guided formulation, microneedles &amp; next-gen drug delivery.</div>
+      </div>
+    </div>
+
+    <!-- PATHWAY 02 -->
+    <div class="pw-card">
+      <div class="pw-media">
+        <img src="{{ media.pulmonary }}" style="object-position: center 45%;" alt="Pulmonary Nanomedicine Research">
+        <div class="pw-scrim"></div>
+        <span class="pw-pill" style="background: #0B3D2E; color: #C8F542;">PATHWAY 02</span>
+      </div>
+      <div class="pw-bar" style="background: #0B3D2E;"></div>
+      <div class="pw-body">
+        <div class="pw-name">Research Spotlight</div>
+        <div class="pw-desc">Peer-reviewed Q1 &amp; Q2 publications and discoveries directly from ACU faculty labs.</div>
+      </div>
+    </div>
+
+    <!-- PATHWAY 03 -->
+    <div class="pw-card">
+      <div class="pw-media">
+        <img src="{{ media.hplc }}" style="object-position: center 50%;" alt="HPLC Lab Instrument">
+        <div class="pw-scrim"></div>
+        <span class="pw-pill" style="background: #2454FF; color: #FFFFFF;">PATHWAY 03</span>
+      </div>
+      <div class="pw-bar" style="background: #2454FF;"></div>
+      <div class="pw-body">
+        <div class="pw-name">Learning 101 &amp; Instruments</div>
+        <div class="pw-desc">Saveable study cheat-sheets plus HPLC, Zetasizer, DSC, XRD &amp; FTIR breakdowns.</div>
+      </div>
+    </div>
+
+    <!-- PATHWAY 04 -->
+    <div class="pw-card">
+      <div class="pw-media">
+        <img src="{{ media.students }}" style="object-position: center 22%;" alt="ACU Pharmacy Students">
+        <div class="pw-scrim"></div>
+        <span class="pw-pill" style="background: #E8563A; color: #FFFFFF;">PATHWAY 04</span>
+      </div>
+      <div class="pw-bar" style="background: #E8563A;"></div>
+      <div class="pw-body">
+        <div class="pw-name">Student Corner &amp; Quizzes</div>
+        <div class="pw-desc">Weekly formulation challenges, interactive polls &amp; standout graduation projects.</div>
+      </div>
+    </div>
+
+    <!-- PATHWAY 05 -->
+    <div class="pw-card">
+      <div class="pw-media">
+        <img src="{{ media.desk }}" style="object-position: center 45%;" alt="Research Skills and Workshops">
+        <div class="pw-scrim"></div>
+        <span class="pw-pill" style="background: #C59B43; color: #07261D;">PATHWAY 05</span>
+      </div>
+      <div class="pw-bar" style="background: #C59B43;"></div>
+      <div class="pw-body">
+        <div class="pw-name">Career &amp; Research Skills</div>
+        <div class="pw-desc">PubMed mastery, DoE workshops, paper-reading guides &amp; MSc/PhD career prep.</div>
+      </div>
+    </div>
+
+    <!-- PATHWAY 06 -->
+    <div class="pw-card">
+      <div class="pw-media">
+        <img src="{{ media.colon_capsules }}" style="object-position: center 65%;" alt="Department Magazine & Highlights">
+        <div class="pw-scrim"></div>
+        <span class="pw-pill" style="background: #9E2A2B; color: #FFFFFF;">PATHWAY 06</span>
+      </div>
+      <div class="pw-bar" style="background: #9E2A2B;"></div>
+      <div class="pw-body">
+        <div class="pw-name">Department &amp; Magazine</div>
+        <div class="pw-desc">Faculty spotlights, MSc/PhD defenses, events &amp; quarterly digital magazine issues.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="foot-bar">
+    <span class="accent-emerald">FOLLOW ACU PHARMACEUTX HUB &middot; NEVER MISS A PATHWAY</span>
+    <span>fb.com/acu.pharmaceutx.hub.2026</span>
+  </div>
+</div>
+</body></html>"""
+)
+
+# =============================================================================
+# POST TWO — SLIDE 01: COVER WITH REAL ACU DEPARTMENT PORTRAIT MOSAIC HERO
 # =============================================================================
 POST2_SLIDE01_TMPL = (
     """<!DOCTYPE html>
@@ -427,7 +698,7 @@ POST2_SLIDE01_TMPL = (
     background: #0B3D2E;
     color: #FFFFFF;
     font-family: 'Plus Jakarta Sans', sans-serif;
-    padding: 34px 44px 30px;
+    padding: 32px 42px 28px;
     display: flex;
     flex-direction: column;
     justify-content: space-between;
@@ -441,11 +712,11 @@ POST2_SLIDE01_TMPL = (
     text-transform: uppercase;
   }
   .headline {
-    margin-top: 10px;
+    margin-top: 8px;
     font-family: 'Bricolage Grotesque', sans-serif;
-    font-size: 88px;
+    font-size: 86px;
     font-weight: 800;
-    line-height: 0.97;
+    line-height: 0.96;
     letter-spacing: -0.03em;
     color: #FFFFFF;
   }
@@ -453,47 +724,89 @@ POST2_SLIDE01_TMPL = (
     font-family: 'Instrument Serif', serif;
     font-style: italic;
     font-weight: 400;
-    font-size: 102px;
+    font-size: 100px;
     color: #E2C16B;
   }
   .subcopy {
-    margin-top: 14px;
-    font-size: 21px;
+    margin-top: 12px;
+    font-size: 20.5px;
     font-weight: 600;
-    color: rgba(246, 243, 236, 0.88);
+    color: rgba(246, 243, 236, 0.90);
     line-height: 1.35;
   }
-  .photo-frame {
+  .mosaic-frame {
     position: relative;
-    height: 410px;
-    border-radius: 18px;
+    height: 430px;
+    border-radius: 20px;
     overflow: hidden;
     border: 2px solid #C59B43;
     background: #07261D;
+    padding: 14px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
   }
-  .photo-frame img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    object-position: center 55%;
+  .mosaic-grid {
+    flex: 1;
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    grid-template-rows: repeat(3, 1fr);
+    gap: 9px;
+    min-height: 0;
+  }
+  .m-tile {
+    background: linear-gradient(180deg, #E8EFEA 0%, #D5E2DB 100%);
+    border-radius: 11px;
+    overflow: hidden;
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    padding: 4px 4px 0;
+    border: 1px solid rgba(197, 155, 67, 0.38);
+  }
+  .m-tile img {
+    height: 98%;
+    max-width: 96%;
+    object-fit: contain;
+    object-position: bottom center;
     display: block;
-    filter: contrast(1.05);
   }
-  .photo-badge {
-    position: absolute;
-    bottom: 18px;
-    left: 18px;
-    background: rgba(7, 38, 29, 0.92);
-    border: 1.5px solid #C59B43;
-    color: #FFFFFF;
-    padding: 11px 18px;
-    border-radius: 10px;
+  .m-tile.count-tile {
+    background: linear-gradient(135deg, #0B3D2E 0%, #125440 100%);
+    border: 1.5px solid #C8F542;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 6px;
+    text-align: center;
+  }
+  .m-tile.count-tile .big {
+    font-family: 'Instrument Serif', serif;
+    font-style: italic;
+    font-size: 46px;
+    line-height: 0.9;
+    color: #C8F542;
+  }
+  .m-tile.count-tile .sm {
+    margin-top: 4px;
     font-family: 'JetBrains Mono', monospace;
-    font-size: 14px;
+    font-size: 9.5px;
     font-weight: 700;
     letter-spacing: 0.08em;
+    color: #F6F3EC;
   }
-  .photo-badge span { color: #C8F542; }
+  .mosaic-caption {
+    margin-top: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12.5px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    color: #E2C16B;
+  }
+  .mosaic-caption span { color: #C8F542; }
   .tier-grid {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
@@ -501,9 +814,9 @@ POST2_SLIDE01_TMPL = (
   }
   .tier-chip {
     background: #07261D;
-    border: 1.5px solid rgba(197, 155, 67, 0.36);
+    border: 1.5px solid rgba(197, 155, 67, 0.38);
     border-radius: 12px;
-    padding: 14px 16px;
+    padding: 13px 16px;
   }
   .tier-idx {
     font-family: 'JetBrains Mono', monospace;
@@ -513,7 +826,7 @@ POST2_SLIDE01_TMPL = (
     letter-spacing: 0.10em;
   }
   .tier-name {
-    margin-top: 5px;
+    margin-top: 4px;
     font-family: 'Bricolage Grotesque', sans-serif;
     font-size: 20px;
     font-weight: 800;
@@ -524,20 +837,20 @@ POST2_SLIDE01_TMPL = (
     margin-top: 3px;
     font-size: 13.5px;
     font-weight: 500;
-    color: rgba(246, 243, 236, 0.72);
+    color: rgba(246, 243, 236, 0.76);
   }
   .swipe-bar {
     background: #C8F542;
     color: #07261D;
     border-radius: 14px;
-    padding: 18px 26px;
+    padding: 17px 26px;
     display: flex;
     align-items: center;
     justify-content: space-between;
   }
   .swipe-txt {
     font-family: 'Bricolage Grotesque', sans-serif;
-    font-size: 24px;
+    font-size: 23.5px;
     font-weight: 800;
     letter-spacing: -0.01em;
   }
@@ -559,7 +872,7 @@ POST2_SLIDE01_TMPL = (
       <span class="inst-div"></span>
       <div class="seal-wrap"><img src="{{ media.faculty_seal }}" alt="Faculty of Pharmacy Seal"></div>
     </div>
-    <span class="slide-pill outline-gold">01 / 06 &middot; OFFICIAL ROSTER</span>
+    <span class="slide-pill outline-gold">01 / 07 &middot; OFFICIAL ROSTER</span>
   </div>
 
   <div>
@@ -568,9 +881,20 @@ POST2_SLIDE01_TMPL = (
     <p class="subcopy">Department of Pharmaceutics &amp; Pharmaceutical Technology &middot; Faculty of Pharmacy, Ahram Canadian University</p>
   </div>
 
-  <div class="photo-frame">
-    <img src="{{ media.tablets }}" alt="Pharmaceutical Dosage Forms">
-    <div class="photo-badge"><span>{{ total_staff }}</span> ACTIVE SCHOLARS, EDUCATORS &amp; TEACHING STAFF</div>
+  <div class="mosaic-frame">
+    <div class="mosaic-grid">
+      {% for uri in mosaic_uris %}
+      <div class="m-tile"><img src="{{ uri }}" alt="ACU Pharmaceutics Staff Member"></div>
+      {% endfor %}
+      <div class="m-tile count-tile">
+        <div class="big">{{ total_staff }}</div>
+        <div class="sm">ACTIVE<br>MEMBERS</div>
+      </div>
+    </div>
+    <div class="mosaic-caption">
+      <span>OUR ACADEMIC &amp; TEACHING TEAM</span>
+      <span>ORDERED BY OFFICIAL DEPARTMENTAL SENIORITY</span>
+    </div>
   </div>
 
   <div class="tier-grid">
@@ -607,7 +931,7 @@ POST2_SLIDE01_TMPL = (
   </div>
 
   <div class="swipe-bar">
-    <span class="swipe-txt">Swipe to meet the full academic &amp; teaching hierarchy</span>
+    <span class="swipe-txt">Swipe to meet every member in seniority order</span>
     <span class="swipe-arrow">SWIPE &rarr;</span>
   </div>
 </div>
@@ -615,7 +939,7 @@ POST2_SLIDE01_TMPL = (
 )
 
 # =============================================================================
-# POST TWO — SLIDE 02: HEAD OF DEPARTMENT & PROFESSORS (1080x1350)
+# POST TWO — SLIDE 02: HEAD OF DEPARTMENT & PROFESSORS (02 / 07)
 # =============================================================================
 POST2_SLIDE02_TMPL = (
     """<!DOCTYPE html>
@@ -809,7 +1133,7 @@ POST2_SLIDE02_TMPL = (
       <span class="inst-div"></span>
       <div class="seal-wrap"><img src="{{ media.faculty_seal }}" alt="Faculty of Pharmacy Seal"></div>
     </div>
-    <span class="slide-pill emerald">02 / 06 &middot; LEADERSHIP</span>
+    <span class="slide-pill emerald">02 / 07 &middot; LEADERSHIP</span>
   </div>
 
   <div class="hod-card">
@@ -870,7 +1194,7 @@ POST2_SLIDE02_TMPL = (
 )
 
 # =============================================================================
-# POST TWO — SLIDE 03: ASSOCIATE PROFESSORS (2x2 Portrait Grid, 1080x1350)
+# POST TWO — SLIDE 03: ASSOCIATE PROFESSORS (3-Row Horizontal Prestige Cards)
 # =============================================================================
 POST2_SLIDE03_TMPL = (
     """<!DOCTYPE html>
@@ -918,72 +1242,101 @@ POST2_SLIDE03_TMPL = (
     color: #0B3D2E;
     line-height: 1;
   }
-  .grid-2x2 {
+  .stack-3 {
     flex: 1;
     display: grid;
-    grid-template-columns: 1fr 1fr;
-    grid-template-rows: 1fr 1fr;
-    gap: 22px;
+    grid-template-rows: repeat(3, 1fr);
+    gap: 20px;
     min-height: 0;
   }
-  .card {
+  .row-card {
     background: #FFFFFF;
     border: 1.5px solid #D7D3C7;
-    border-radius: 20px;
+    border-radius: 22px;
     overflow: hidden;
     display: flex;
-    flex-direction: column;
-    box-shadow: 0 8px 22px rgba(11, 61, 46, 0.06);
+    align-items: stretch;
+    box-shadow: 0 10px 26px rgba(11, 61, 46, 0.07);
   }
-  .stage {
-    height: 338px;
-    background: linear-gradient(180deg, #E8EFEA 0%, #D9E5DF 100%);
+  .row-stage {
+    position: relative;
+    width: 285px;
+    background: linear-gradient(180deg, #E8EFEA 0%, #D5E2DB 100%);
     display: flex;
     align-items: flex-end;
     justify-content: center;
-    padding: 14px 14px 0;
-    border-bottom: 3px solid #0B3D2E;
+    padding: 14px 12px 0;
+    border-right: 4px solid #0B3D2E;
     overflow: hidden;
     flex-shrink: 0;
   }
-  .stage img {
-    height: 100%;
-    max-width: 94%;
+  .row-stage img {
+    height: 98%;
+    max-width: 96%;
     object-fit: contain;
     object-position: bottom center;
     display: block;
   }
-  .info {
+  .rank-tag {
+    position: absolute;
+    top: 14px;
+    left: 14px;
+    z-index: 5;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 13px;
+    font-weight: 700;
+    background: #0B3D2E;
+    color: #C8F542;
+    padding: 5px 11px;
+    border-radius: 8px;
+  }
+  .row-info {
     flex: 1;
-    padding: 16px 24px;
+    padding: 24px 32px;
     display: flex;
     flex-direction: column;
     justify-content: center;
   }
-  .name {
+  .row-kicker {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.11em;
+    color: #C59B43;
+    text-transform: uppercase;
+  }
+  .row-name {
+    margin-top: 8px;
     font-family: 'Bricolage Grotesque', sans-serif;
-    font-size: 29px;
+    font-size: 38px;
     font-weight: 800;
-    line-height: 1.12;
-    letter-spacing: -0.02em;
+    line-height: 1.08;
+    letter-spacing: -0.025em;
     color: #0B3D2E;
   }
-  .role {
-    margin-top: 6px;
-    font-size: 16.5px;
+  .row-role {
+    margin-top: 8px;
+    font-size: 19px;
     font-weight: 600;
     color: #4E5F59;
   }
+  .row-focus {
+    margin-top: 10px;
+    font-size: 15.5px;
+    font-weight: 500;
+    line-height: 1.38;
+    color: #364842;
+  }
   .admin-pill {
-    margin-top: 9px;
+    margin-top: 12px;
     align-self: flex-start;
     background: #0B3D2E;
     color: #E2C16B;
-    border-radius: 7px;
-    padding: 6px 12px;
-    font-size: 13.5px;
+    border-left: 4px solid #C59B43;
+    border-radius: 8px;
+    padding: 8px 14px;
+    font-size: 14.5px;
     font-weight: 700;
-    letter-spacing: 0.01em;
   }
 </style></head>
 <body>
@@ -994,35 +1347,39 @@ POST2_SLIDE03_TMPL = (
       <span class="inst-div"></span>
       <div class="seal-wrap"><img src="{{ media.faculty_seal }}" alt="Faculty of Pharmacy Seal"></div>
     </div>
-    <span class="slide-pill emerald">03 / 06 &middot; FACULTY</span>
+    <span class="slide-pill emerald">03 / 07 &middot; FACULTY</span>
   </div>
 
   <div class="tier-header">
     <div>
-      <div class="tier-kicker">TIER 03 // PHARMACEUTICS &amp; PHARMACEUTICAL TECHNOLOGY</div>
+      <div class="tier-kicker">TIER 03 // ORDERED BY DEPARTMENTAL SENIORITY</div>
       <h1 class="tier-title">Associate Professors</h1>
     </div>
-    <div class="tier-count">04 Scholars</div>
+    <div class="tier-count">03 Scholars</div>
   </div>
 
-  <div class="grid-2x2">
+  <div class="stack-3">
     {% for m in assoc_profs %}
-    <div class="card">
-      <div class="stage">
+    <div class="row-card">
+      <div class="row-stage">
+        <span class="rank-tag">{{ m.rank_idx }}</span>
         {% if m.photo_uri %}
         <img src="{{ m.photo_uri }}" alt="{{ m.display_name }}">
         {% else %}
-        <div class="monogram-stage" style="border-radius: 12px; margin-bottom: 12px;">
-          <div class="monogram-initials" style="font-size: 82px;">{{ m.initials }}</div>
+        <div class="monogram-stage" style="border-radius: 14px; margin-bottom: 14px;">
+          <div class="monogram-initials" style="font-size: 92px;">{{ m.initials }}</div>
           <div class="monogram-sub">ASSOC. PROF.</div>
         </div>
         {% endif %}
       </div>
-      <div class="info">
-        <div class="name">{{ m.display_name }}</div>
-        <div class="role">{{ m.academic_title }}</div>
+      <div class="row-info">
+        <div class="row-kicker">{{ m.rank_idx }} &middot; ASSOCIATE PROFESSOR &middot; PH.D.</div>
+        <div class="row-name">{{ m.display_name }}</div>
+        <div class="row-role">{{ m.academic_title }}</div>
         {% if m.administrative_role %}
         <div class="admin-pill">{{ m.administrative_role }}</div>
+        {% elif m.research_focus %}
+        <div class="row-focus">{{ m.research_focus }}</div>
         {% endif %}
       </div>
     </div>
@@ -1038,7 +1395,7 @@ POST2_SLIDE03_TMPL = (
 )
 
 # =============================================================================
-# POST TWO — SLIDE 04: ASSISTANT PROFESSORS (2x4 Balanced Horizontal Grid)
+# POST TWO — SLIDE 04: ASSISTANT PROFESSORS (8 Scholars, Exact 2x4 Grid!)
 # =============================================================================
 POST2_SLIDE04_TMPL = (
     """<!DOCTYPE html>
@@ -1139,9 +1496,9 @@ POST2_SLIDE04_TMPL = (
   .h-name {
     margin-top: 6px;
     font-family: 'Bricolage Grotesque', sans-serif;
-    font-size: 25px;
+    font-size: 24.5px;
     font-weight: 800;
-    line-height: 1.14;
+    line-height: 1.13;
     letter-spacing: -0.02em;
     color: #0B3D2E;
   }
@@ -1150,38 +1507,6 @@ POST2_SLIDE04_TMPL = (
     font-size: 14.5px;
     font-weight: 600;
     color: #4E5F59;
-  }
-  .anchor-card {
-    background: #0B3D2E;
-    border: 2px solid #C59B43;
-    border-radius: 18px;
-    padding: 20px 24px;
-    display: flex;
-    align-items: center;
-    gap: 20px;
-    color: #FFFFFF;
-  }
-  .anchor-num {
-    font-family: 'Instrument Serif', serif;
-    font-style: italic;
-    font-size: 86px;
-    line-height: 0.9;
-    color: #C8F542;
-    flex-shrink: 0;
-  }
-  .anchor-title {
-    font-family: 'Bricolage Grotesque', sans-serif;
-    font-size: 24px;
-    font-weight: 800;
-    color: #FFFFFF;
-    line-height: 1.12;
-  }
-  .anchor-sub {
-    margin-top: 6px;
-    font-size: 15px;
-    font-weight: 500;
-    line-height: 1.35;
-    color: rgba(246, 243, 236, 0.84);
   }
 </style></head>
 <body>
@@ -1192,15 +1517,15 @@ POST2_SLIDE04_TMPL = (
       <span class="inst-div"></span>
       <div class="seal-wrap"><img src="{{ media.faculty_seal }}" alt="Faculty of Pharmacy Seal"></div>
     </div>
-    <span class="slide-pill emerald">04 / 06 &middot; FACULTY</span>
+    <span class="slide-pill emerald">04 / 07 &middot; FACULTY</span>
   </div>
 
   <div class="tier-header">
     <div>
-      <div class="tier-kicker">TIER 04 // PHARMACEUTICS &amp; PHARMACEUTICAL TECHNOLOGY</div>
+      <div class="tier-kicker">TIER 04 // ORDERED BY DEPARTMENTAL SENIORITY</div>
       <h1 class="tier-title">Assistant Professors</h1>
     </div>
-    <div class="tier-count">07 Scholars</div>
+    <div class="tier-count">08 Scholars</div>
   </div>
 
   <div class="grid-2x4">
@@ -1217,32 +1542,24 @@ POST2_SLIDE04_TMPL = (
         {% endif %}
       </div>
       <div class="h-info">
-        <div class="h-tag">ASS. PROF. &middot; PH.D.</div>
+        <div class="h-tag">{{ m.rank_idx }} &middot; ASS. PROF. &middot; PH.D.</div>
         <div class="h-name">{{ m.display_name }}</div>
         <div class="h-role">Assistant Professor of Pharmaceutics</div>
       </div>
     </div>
     {% endfor %}
-
-    <div class="anchor-card">
-      <div class="anchor-num">07</div>
-      <div>
-        <div class="anchor-title">Research &amp; Formulation Faculty</div>
-        <div class="anchor-sub">Advancing nanomedicine, pulmonary &amp; ocular delivery, PBPK modeling, and AI-guided formulation at ACU.</div>
-      </div>
-    </div>
   </div>
 
   <div class="foot-bar">
     <span class="accent-emerald">ACU PHARMACEUTX HUB &middot; MEET THE DEPARTMENT</span>
-    <span>NEXT: ASSISTANT LECTURERS &amp; TAs &rarr;</span>
+    <span>NEXT: ASSISTANT LECTURERS &rarr;</span>
   </div>
 </div>
 </body></html>"""
 )
 
 # =============================================================================
-# POST TWO — SLIDE 05: ASSISTANT LECTURERS (3) & TEACHING ASSISTANTS (6)
+# POST TWO — SLIDE 05: ASSISTANT LECTURERS (3-Row Horizontal Prestige Cards)
 # =============================================================================
 POST2_SLIDE05_TMPL = (
     """<!DOCTYPE html>
@@ -1254,113 +1571,310 @@ POST2_SLIDE05_TMPL = (
     background: #F6F3EC;
     color: #111614;
     font-family: 'Plus Jakarta Sans', sans-serif;
-    padding: 28px 40px 24px;
+    padding: 32px 44px 28px;
     display: flex;
     flex-direction: column;
     justify-content: space-between;
-    gap: 16px;
+    gap: 18px;
   }
-  .band-head {
+  .tier-header {
+    border-bottom: 2.5px solid #0B3D2E;
+    padding-bottom: 14px;
     display: flex;
-    align-items: center;
-    gap: 14px;
+    align-items: flex-end;
+    justify-content: space-between;
+  }
+  .tier-kicker {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 14px;
+    font-weight: 700;
+    color: #C59B43;
+    letter-spacing: 0.12em;
+  }
+  .tier-title {
+    margin-top: 4px;
+    font-family: 'Bricolage Grotesque', sans-serif;
+    font-size: 54px;
+    font-weight: 800;
+    line-height: 1.0;
+    letter-spacing: -0.028em;
+    color: #0B3D2E;
+  }
+  .tier-count {
+    font-family: 'Instrument Serif', serif;
+    font-style: italic;
+    font-size: 44px;
+    color: #0B3D2E;
+    line-height: 1;
+  }
+  .stack-3 {
+    flex: 1;
+    display: grid;
+    grid-template-rows: repeat(3, 1fr);
+    gap: 18px;
+    min-height: 0;
+  }
+  .row-card {
+    background: #FFFFFF;
+    border: 1.5px solid #D7D3C7;
+    border-radius: 22px;
+    overflow: hidden;
+    display: flex;
+    align-items: stretch;
+    box-shadow: 0 10px 26px rgba(11, 61, 46, 0.07);
+  }
+  .row-stage {
+    position: relative;
+    width: 265px;
+    background: linear-gradient(180deg, #E8EFEA 0%, #D5E2DB 100%);
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    padding: 12px 12px 0;
+    border-right: 4px solid #C59B43;
+    overflow: hidden;
     flex-shrink: 0;
   }
-  .band-badge {
+  .row-stage img {
+    height: 98%;
+    max-width: 96%;
+    object-fit: contain;
+    object-position: bottom center;
+    display: block;
+  }
+  .rank-tag {
+    position: absolute;
+    top: 14px;
+    left: 14px;
+    z-index: 5;
     font-family: 'JetBrains Mono', monospace;
     font-size: 13px;
     font-weight: 700;
-    background: #0B3D2E;
-    color: #C8F542;
-    padding: 6px 12px;
+    background: #C59B43;
+    color: #07261D;
+    padding: 5px 11px;
     border-radius: 8px;
-    letter-spacing: 0.08em;
   }
-  .band-title {
-    font-family: 'Bricolage Grotesque', sans-serif;
-    font-size: 36px;
-    font-weight: 800;
-    color: #0B3D2E;
-    letter-spacing: -0.025em;
-    white-space: nowrap;
-  }
-  .band-line {
+  .row-info {
     flex: 1;
-    height: 2px;
-    background: linear-gradient(90deg, #C59B43 0%, rgba(197, 155, 67, 0.14) 100%);
+    padding: 22px 32px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
   }
-  .lect-grid {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 18px;
-    height: 360px;
+  .row-kicker {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.11em;
+    color: #C59B43;
+    text-transform: uppercase;
+  }
+  .row-name {
+    margin-top: 8px;
+    font-family: 'Bricolage Grotesque', sans-serif;
+    font-size: 38px;
+    font-weight: 800;
+    line-height: 1.08;
+    letter-spacing: -0.025em;
+    color: #0B3D2E;
+  }
+  .row-role {
+    margin-top: 8px;
+    font-size: 19px;
+    font-weight: 600;
+    color: #4E5F59;
+  }
+  .row-focus {
+    margin-top: 10px;
+    font-size: 15.5px;
+    font-weight: 500;
+    line-height: 1.38;
+    color: #364842;
+  }
+  .dept-note {
+    background: #0B3D2E;
+    color: #F6F3EC;
+    border-left: 5px solid #C8F542;
+    border-radius: 16px;
+    padding: 18px 26px;
     flex-shrink: 0;
   }
-  .ta-grid {
+  .dn-txt {
+    font-size: 17.5px;
+    font-weight: 600;
+    line-height: 1.36;
+  }
+  .dn-txt strong { color: #C8F542; }
+</style></head>
+<body>
+<div class="canvas grain">
+  <div class="top-bar">
+    <div class="inst-lockup">
+      <img class="uni-logo" src="{{ media.acu_uni_full }}" alt="Ahram Canadian University">
+      <span class="inst-div"></span>
+      <div class="seal-wrap"><img src="{{ media.faculty_seal }}" alt="Faculty of Pharmacy Seal"></div>
+    </div>
+    <span class="slide-pill emerald">05 / 07 &middot; EDUCATORS</span>
+  </div>
+
+  <div class="tier-header">
+    <div>
+      <div class="tier-kicker">TIER 05 // ORDERED BY DEPARTMENTAL SENIORITY</div>
+      <h1 class="tier-title">Assistant Lecturers</h1>
+    </div>
+    <div class="tier-count">03 Educators</div>
+  </div>
+
+  <div class="stack-3">
+    {% for m in ass_lects %}
+    <div class="row-card">
+      <div class="row-stage" {% if not m.photo_uri %}style="padding: 14px; align-items: stretch;"{% endif %}>
+        <span class="rank-tag">{{ m.rank_idx }}</span>
+        {% if m.photo_uri %}
+        <img src="{{ m.photo_uri }}" alt="{{ m.display_name }}">
+        {% else %}
+        <div class="monogram-stage" style="border-radius: 14px;">
+          <div class="monogram-initials" style="font-size: 94px;">{{ m.initials }}</div>
+          <div class="monogram-sub">ASS. LECT. &middot; M.SC.</div>
+        </div>
+        {% endif %}
+      </div>
+      <div class="row-info">
+        <div class="row-kicker">{{ m.rank_idx }} &middot; ASSISTANT LECTURER &middot; M.SC.</div>
+        <div class="row-name">{{ m.display_name }}</div>
+        <div class="row-role">Assistant Lecturer of Pharmaceutics</div>
+        {% if m.research_focus %}
+        <div class="row-focus">{{ m.research_focus }}</div>
+        {% endif %}
+      </div>
+    </div>
+    {% endfor %}
+  </div>
+
+  <div class="dept-note">
+    <div class="dn-txt"><strong>Bridging lectures &amp; bench-side mastery:</strong> Guiding practical pharmaceutics labs and contributing to peer-reviewed drug delivery research at ACU.</div>
+  </div>
+
+  <div class="foot-bar">
+    <span class="accent-emerald">ACU PHARMACEUTX HUB &middot; MEET THE DEPARTMENT</span>
+    <span>NEXT: TEACHING ASSISTANTS &rarr;</span>
+  </div>
+</div>
+</body></html>"""
+)
+
+# =============================================================================
+# POST TWO — SLIDE 06: TEACHING ASSISTANTS (8 Mentors, Exact 2x4 Grid, 06 / 07)
+# =============================================================================
+POST2_SLIDE06_TMPL = (
+    """<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><style>
+"""
+    + PORTRAIT_BASE_CSS
+    + """
+  .canvas {
+    background: #F6F3EC;
+    color: #111614;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    padding: 32px 42px 26px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 18px;
+  }
+  .tier-header {
+    border-bottom: 2.5px solid #0B3D2E;
+    padding-bottom: 14px;
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+  }
+  .tier-kicker {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 14px;
+    font-weight: 700;
+    color: #C59B43;
+    letter-spacing: 0.12em;
+  }
+  .tier-title {
+    margin-top: 4px;
+    font-family: 'Bricolage Grotesque', sans-serif;
+    font-size: 54px;
+    font-weight: 800;
+    line-height: 1.0;
+    letter-spacing: -0.028em;
+    color: #0B3D2E;
+  }
+  .tier-count {
+    font-family: 'Instrument Serif', serif;
+    font-style: italic;
+    font-size: 44px;
+    color: #0B3D2E;
+    line-height: 1;
+  }
+  .grid-2x4 {
     flex: 1;
     display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    grid-template-rows: 1fr 1fr;
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: repeat(4, 1fr);
     gap: 16px;
     min-height: 0;
   }
-  .p-card {
+  .h-card {
     background: #FFFFFF;
     border: 1.5px solid #D7D3C7;
     border-radius: 18px;
     overflow: hidden;
     display: flex;
-    flex-direction: column;
-    box-shadow: 0 6px 16px rgba(11, 61, 46, 0.05);
+    align-items: stretch;
+    box-shadow: 0 6px 18px rgba(11, 61, 46, 0.05);
   }
-  .lect-stage {
-    height: 235px;
+  .h-stage {
+    width: 174px;
     background: linear-gradient(180deg, #E8EFEA 0%, #D9E5DF 100%);
     display: flex;
     align-items: flex-end;
     justify-content: center;
-    padding: 10px 10px 0;
-    border-bottom: 3px solid #C59B43;
-    overflow: hidden;
+    padding: 10px 8px 0;
+    border-right: 3px solid #0B3D2E;
     flex-shrink: 0;
-  }
-  .ta-stage {
-    height: 215px;
-    background: linear-gradient(180deg, #E8EFEA 0%, #D9E5DF 100%);
-    display: flex;
-    align-items: flex-end;
-    justify-content: center;
-    padding: 8px 10px 0;
-    border-bottom: 3px solid #0B3D2E;
     overflow: hidden;
-    flex-shrink: 0;
   }
-  .lect-stage img, .ta-stage img {
+  .h-stage img {
     height: 100%;
-    max-width: 94%;
+    max-width: 96%;
     object-fit: contain;
     object-position: bottom center;
     display: block;
   }
-  .p-info {
+  .h-info {
     flex: 1;
-    padding: 12px 16px;
+    padding: 14px 20px;
     display: flex;
     flex-direction: column;
     justify-content: center;
-    text-align: center;
   }
-  .p-name {
+  .h-tag {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.10em;
+    color: #C59B43;
+    text-transform: uppercase;
+  }
+  .h-name {
+    margin-top: 6px;
     font-family: 'Bricolage Grotesque', sans-serif;
-    font-size: 22px;
+    font-size: 26px;
     font-weight: 800;
-    line-height: 1.14;
+    line-height: 1.13;
     letter-spacing: -0.02em;
     color: #0B3D2E;
   }
-  .p-role {
-    margin-top: 4px;
-    font-size: 13.5px;
+  .h-role {
+    margin-top: 6px;
+    font-size: 15px;
     font-weight: 600;
     color: #4E5F59;
   }
@@ -1373,58 +1887,34 @@ POST2_SLIDE05_TMPL = (
       <span class="inst-div"></span>
       <div class="seal-wrap"><img src="{{ media.faculty_seal }}" alt="Faculty of Pharmacy Seal"></div>
     </div>
-    <span class="slide-pill emerald">05 / 06 &middot; EDUCATORS &amp; TAs</span>
+    <span class="slide-pill emerald">06 / 07 &middot; TEACHING STAFF</span>
   </div>
 
-  <div class="band-head">
-    <span class="band-badge">TIER 05</span>
-    <h2 class="band-title">Assistant Lecturers</h2>
-    <div class="band-line"></div>
+  <div class="tier-header">
+    <div>
+      <div class="tier-kicker">TIER 06 // ORDERED BY DEPARTMENTAL SENIORITY</div>
+      <h1 class="tier-title">Teaching Assistants</h1>
+    </div>
+    <div class="tier-count">08 Mentors</div>
   </div>
 
-  <div class="lect-grid">
-    {% for m in ass_lects %}
-    <div class="p-card">
-      <div class="lect-stage" {% if not m.photo_uri %}style="padding: 10px; align-items: stretch;"{% endif %}>
+  <div class="grid-2x4">
+    {% for m in tas %}
+    <div class="h-card">
+      <div class="h-stage" {% if not m.photo_uri %}style="padding: 10px; align-items: stretch;"{% endif %}>
         {% if m.photo_uri %}
         <img src="{{ m.photo_uri }}" alt="{{ m.display_name }}">
         {% else %}
         <div class="monogram-stage" style="border-radius: 12px;">
-          <div class="monogram-initials" style="font-size: 74px;">{{ m.initials }}</div>
-          <div class="monogram-sub">ASS. LECT.</div>
+          <div class="monogram-initials" style="font-size: 62px;">{{ m.initials }}</div>
+          <div class="monogram-sub" style="font-size: 9.5px;">TEACHING ASST.</div>
         </div>
         {% endif %}
       </div>
-      <div class="p-info">
-        <div class="p-name">{{ m.display_name }}</div>
-        <div class="p-role">Assistant Lecturer</div>
-      </div>
-    </div>
-    {% endfor %}
-  </div>
-
-  <div class="band-head">
-    <span class="band-badge">TIER 06</span>
-    <h2 class="band-title">Teaching Assistants</h2>
-    <div class="band-line"></div>
-  </div>
-
-  <div class="ta-grid">
-    {% for m in tas %}
-    <div class="p-card">
-      <div class="ta-stage">
-        {% if m.photo_uri %}
-        <img src="{{ m.photo_uri }}" alt="{{ m.display_name }}">
-        {% else %}
-        <div class="monogram-stage" style="border-radius: 12px; margin-bottom: 8px;">
-          <div class="monogram-initials" style="font-size: 64px;">{{ m.initials }}</div>
-          <div class="monogram-sub">TEACHING ASST.</div>
-        </div>
-        {% endif %}
-      </div>
-      <div class="p-info">
-        <div class="p-name">{{ m.display_name }}</div>
-        <div class="p-role">Teaching Assistant</div>
+      <div class="h-info">
+        <div class="h-tag">{{ m.rank_idx }} &middot; TEACHING ASSISTANT</div>
+        <div class="h-name">{{ m.display_name }}</div>
+        <div class="h-role">Pharmaceutics &amp; Pharmaceutical Technology</div>
       </div>
     </div>
     {% endfor %}
@@ -1439,9 +1929,9 @@ POST2_SLIDE05_TMPL = (
 )
 
 # =============================================================================
-# POST TWO — SLIDE 06: CLOSING COMMUNITY INVITATION (1080x1350)
+# POST TWO — SLIDE 07: CLOSING COMMUNITY INVITATION (07 / 07)
 # =============================================================================
-POST2_SLIDE06_TMPL = (
+POST2_SLIDE07_TMPL = (
     """<!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><style>
 """
@@ -1556,7 +2046,7 @@ POST2_SLIDE06_TMPL = (
       <span class="inst-div"></span>
       <div class="seal-wrap"><img src="{{ media.faculty_seal }}" alt="Faculty of Pharmacy Seal"></div>
     </div>
-    <span class="slide-pill lime">06 / 06 &middot; JOIN US</span>
+    <span class="slide-pill lime">07 / 07 &middot; JOIN US</span>
   </div>
 
   <div>
@@ -1575,15 +2065,15 @@ POST2_SLIDE06_TMPL = (
       <div class="stat-lbl">Peer-Reviewed<br>Department Papers</div>
     </div>
     <div class="stat-col">
-      <div class="stat-val">ACU</div>
-      <div class="stat-lbl">Open-Door<br>Mentorship</div>
+      <div class="stat-val">06</div>
+      <div class="stat-lbl">Distinct Editorial<br>Content Pathways</div>
     </div>
   </div>
 
   <div class="cta-box">
     <div class="cta-kicker">SHARE THE PRIDE IN THE COMMENTS</div>
     <div class="cta-headline">Who taught your favorite pharmaceutics lecture or lab at ACU?</div>
-    <div class="cta-sub">Give your mentor a shout-out below and follow ACU PharmaceutX Hub for what comes next. &darr;</div>
+    <div class="cta-sub">Give your mentor a shout-out below and follow ACU PharmaceutX Hub for all six pathways ahead. &darr;</div>
   </div>
 
   <div class="foot-bar dark">
@@ -1595,77 +2085,54 @@ POST2_SLIDE06_TMPL = (
 )
 
 
-def _build_preview_board(post1_path: Path, post2_paths: list[Path], out_path: Path) -> None:
-    """Assemble a clean executive showcase board showing Post One + all 6 Post Two slides."""
-    thumb_w, thumb_h = 360, 450  # exact 4:5 portrait scale
+def _build_preview_board(post1_paths: list[Path], post2_paths: list[Path], out_path: Path) -> None:
+    """Assemble a clean 3x3 executive showcase board showing Post One (2 slides) + Post Two (7 slides)."""
+    thumb_w, thumb_h = 360, 450
     pad = 24
     header_h = 110
     sub_h = 46
 
-    # Row 1: Post 1 featured + slides 1-3; Row 2: slides 4-6 + caption summary card
-    cols = 4
-    rows = 2
+    cols, rows = 3, 3
     board_w = pad + cols * (thumb_w + pad)
-    board_h = header_h + pad + rows * (thumb_h + sub_h + pad) + 14
+    board_h = header_h + pad + rows * (thumb_h + sub_h + pad) + 12
 
     board = Image.new("RGB", (board_w, board_h), (244, 241, 234))
     draw = ImageDraw.Draw(board)
     draw.rectangle([0, 0, board_w, header_h], fill=(11, 61, 46))
 
     try:
-        f_h1 = ImageFont.truetype("arialbd.ttf", 34)
-        f_sub = ImageFont.truetype("arial.ttf", 18)
-        f_lbl = ImageFont.truetype("arialbd.ttf", 15)
-        f_card_h = ImageFont.truetype("arialbd.ttf", 24)
-        f_card_b = ImageFont.truetype("arial.ttf", 17)
+        f_h1 = ImageFont.truetype("arialbd.ttf", 32)
+        f_sub = ImageFont.truetype("arial.ttf", 17)
+        f_lbl = ImageFont.truetype("arialbd.ttf", 14)
     except Exception:
-        f_h1 = f_sub = f_lbl = f_card_h = f_card_b = ImageFont.load_default()
+        f_h1 = f_sub = f_lbl = ImageFont.load_default()
 
-    draw.text((28, 22), "ACU PHARMACEUTX HUB — LAUNCH CAMPAIGN VISUAL SUITE (7 ARTWORKS)", fill=(255, 255, 255), font=f_h1)
-    draw.text((28, 66), "Post One (Flagship 4:5 Cover) + Post Two (6-Slide Meet the Department Carousel) · 1080×1350 PNG", fill=(200, 245, 66), font=f_sub)
+    draw.text((28, 22), "ACU PHARMACEUTX HUB — LAUNCH SUITE (9 ARTWORKS · 25 STAFF)", fill=(255, 255, 255), font=f_h1)
+    draw.text((28, 66), "Post 1 (2 Slides: Welcome + All 6 Pathways) · Post 2 (7 Slides: Official Seniority Order) · 1080×1350 PNG", fill=(200, 245, 66), font=f_sub)
 
     items = [
-        ("POST 1 · THE WELCOME POST", post1_path),
-        ("POST 2 · SLIDE 01 (COVER)", post2_paths[0]),
-        ("POST 2 · SLIDE 02 (HOD & PROFS)", post2_paths[1]),
-        ("POST 2 · SLIDE 03 (ASSOC. PROFS)", post2_paths[2]),
-        ("POST 2 · SLIDE 04 (ASS. PROFS)", post2_paths[3]),
-        ("POST 2 · SLIDE 05 (LECTS & TAs)", post2_paths[4]),
-        ("POST 2 · SLIDE 06 (CLOSING CTA)", post2_paths[5]),
+        ("POST 1 · SLIDE 01 (WELCOME)", post1_paths[0], True),
+        ("POST 1 · SLIDE 02 (ALL 6 PATHWAYS)", post1_paths[1], True),
+        ("POST 2 · SLIDE 01 (TEAM MOSAIC COVER)", post2_paths[0], False),
+        ("POST 2 · SLIDE 02 (HOD & 2 PROFS)", post2_paths[1], False),
+        ("POST 2 · SLIDE 03 (3 ASSOC. PROFS)", post2_paths[2], False),
+        ("POST 2 · SLIDE 04 (8 ASS. PROFS)", post2_paths[3], False),
+        ("POST 2 · SLIDE 05 (3 ASS. LECTS)", post2_paths[4], False),
+        ("POST 2 · SLIDE 06 (8 TEACHING ASSTS)", post2_paths[5], False),
+        ("POST 2 · SLIDE 07 (CLOSING CTA)", post2_paths[6], False),
     ]
 
-    for idx, (label, path) in enumerate(items):
+    for idx, (label, path, is_p1) in enumerate(items):
         r, c = divmod(idx, cols)
         x0 = pad + c * (thumb_w + pad)
         y0 = header_h + pad + r * (thumb_h + sub_h + pad)
         draw.rounded_rectangle([x0 - 2, y0 - 2, x0 + thumb_w + 2, y0 + thumb_h + sub_h], radius=12, fill=(255, 255, 255), outline=(210, 206, 196), width=2)
         im = Image.open(path).convert("RGB").resize((thumb_w, thumb_h), Image.Resampling.LANCZOS)
         board.paste(im, (x0, y0))
-        tag_bg = (11, 61, 46) if idx == 0 else (246, 243, 236)
-        tag_fg = (200, 245, 66) if idx == 0 else (11, 61, 46)
+        tag_bg = (11, 61, 46) if is_p1 else (246, 243, 236)
+        tag_fg = (200, 245, 66) if is_p1 else (11, 61, 46)
         draw.rectangle([x0, y0 + thumb_h, x0 + thumb_w, y0 + thumb_h + sub_h - 4], fill=tag_bg)
-        draw.text((x0 + 14, y0 + thumb_h + 13), label, fill=tag_fg, font=f_lbl)
-
-    # Slot 8 (bottom-right): Executive summary card
-    x0 = pad + 3 * (thumb_w + pad)
-    y0 = header_h + pad + 1 * (thumb_h + sub_h + pad)
-    draw.rounded_rectangle([x0 - 2, y0 - 2, x0 + thumb_w + 2, y0 + thumb_h + sub_h], radius=12, fill=(11, 61, 46), outline=(197, 155, 67), width=3)
-    draw.text((x0 + 26, y0 + 40), "READY FOR FACEBOOK", fill=(200, 245, 66), font=f_lbl)
-    draw.text((x0 + 26, y0 + 74), "Launch Pack Specs", fill=(255, 255, 255), font=f_card_h)
-    notes = [
-        "• Format: 1080×1350 (4:5 Portrait)",
-        "• Post 1: 1 Flagship Magazine Cover",
-        "• Post 2: 6-Slide Carousel (23 Staff)",
-        "• Exact 6-Tier Academic Hierarchy",
-        "• Official ACU & Pharmacy Logos",
-        "• 19 Real Transparent Cutouts",
-        "• 4 Monogram Badges (Ready to Swap)",
-        "• Zero Departed Staff / Zero AI Slop",
-    ]
-    cy = y0 + 130
-    for n in notes:
-        draw.text((x0 + 26, cy), n, fill=(246, 243, 236), font=f_card_b)
-        cy += 38
+        draw.text((x0 + 12, y0 + thumb_h + 14), label, fill=tag_fg, font=f_lbl)
 
     board.save(out_path, "PNG", optimize=True)
     logger.info("Saved preview board -> %s", out_path)
@@ -1677,23 +2144,26 @@ def generate_all(artifact_preview_dir: Path | None = None) -> dict[str, Any]:
     members = raw.get("members", [])
     raw_tas = raw.get("teaching_assistants", [])
 
-    # Partition strictly in exact 6-tier hierarchy (zero duplicates)
+    # Partition strictly in exact 6-tier hierarchy preserving seniority order in JSON
     hod_raw = next(m for m in members if m.get("administrative_role", "").lower() == "head of department")
     professors_raw = [m for m in members if m.get("prefix") == "Prof." and m is not hod_raw]
     assoc_profs_raw = [m for m in members if m.get("prefix") == "Assoc. Prof."]
     ass_profs_raw = [m for m in members if m.get("prefix") == "Ass. Prof."]
     ass_lects_raw = [m for m in members if m.get("prefix") in ("Asst. Lect.", "Ass. Lect.")]
 
-    hod = _prep_member(hod_raw)
-    professors = [_prep_member(m) for m in professors_raw]
-    assoc_profs = [_prep_member(m) for m in assoc_profs_raw]
-    ass_profs = [_prep_member(m) for m in ass_profs_raw]
-    # Harmonize Assistant Lecturer display prefix cleanly to 'Ass. Lect.' matching Post Two caption
-    ass_lects = [_prep_member(m, prefix_override="Ass. Lect.") for m in ass_lects_raw]
-    tas = [_prep_member(t, prefix_override="") for t in raw_tas]
+    hod = _prep_member(hod_raw, rank_index=1)
+    professors = [_prep_member(m, rank_index=i) for i, m in enumerate(professors_raw, 1)]
+    assoc_profs = [_prep_member(m, rank_index=i) for i, m in enumerate(assoc_profs_raw, 1)]
+    ass_profs = [_prep_member(m, rank_index=i) for i, m in enumerate(ass_profs_raw, 1)]
+    ass_lects = [_prep_member(m, prefix_override="Ass. Lect.", rank_index=i) for i, m in enumerate(ass_lects_raw, 1)]
+    tas = [_prep_member(t, prefix_override="", rank_index=i) for i, t in enumerate(raw_tas, 1)]
 
     total_staff = 1 + len(professors) + len(assoc_profs) + len(ass_profs) + len(ass_lects) + len(tas)
-    assert total_staff == 23, f"Expected 23 active members, found {total_staff}"
+    assert total_staff == 25, f"Expected 25 active members, found {total_staff}"
+
+    # Collect first 17 available verified real portraits for the 6x3 Cover Mosaic (slot 18 = '25 ACTIVE MEMBERS' badge)
+    all_ordered = [hod, *professors, *assoc_profs, *ass_profs, *ass_lects, *tas]
+    mosaic_uris = [m["photo_uri"] for m in all_ordered if m["photo_uri"]][:17]
 
     paper_count = len(load_queue(QUEUE_CSV_PATH)) if QUEUE_CSV_PATH.exists() else 105
     font_css = load_font_face_css()
@@ -1709,6 +2179,7 @@ def generate_all(artifact_preview_dir: Path | None = None) -> dict[str, Any]:
         "ass_profs": ass_profs,
         "ass_lects": ass_lects,
         "tas": tas,
+        "mosaic_uris": mosaic_uris,
         "total_staff": total_staff,
         "paper_count": paper_count,
         "counts": {
@@ -1721,14 +2192,22 @@ def generate_all(artifact_preview_dir: Path | None = None) -> dict[str, Any]:
     }
 
     renders = [
-        ("post1_welcome_cover.png", POST1_WELCOME_TMPL),
+        ("post1_slide01_welcome_cover.png", POST1_SLIDE01_TMPL),
+        ("post1_slide02_six_pathways.png", POST1_SLIDE02_PATHWAYS_TMPL),
         ("post2_slide01_cover.png", POST2_SLIDE01_TMPL),
         ("post2_slide02_leadership_professors.png", POST2_SLIDE02_TMPL),
         ("post2_slide03_associate_professors.png", POST2_SLIDE03_TMPL),
         ("post2_slide04_assistant_professors.png", POST2_SLIDE04_TMPL),
-        ("post2_slide05_lecturers_and_tas.png", POST2_SLIDE05_TMPL),
-        ("post2_slide06_closing.png", POST2_SLIDE06_TMPL),
+        ("post2_slide05_assistant_lecturers.png", POST2_SLIDE05_TMPL),
+        ("post2_slide06_teaching_assistants.png", POST2_SLIDE06_TMPL),
+        ("post2_slide07_closing.png", POST2_SLIDE07_TMPL),
     ]
+
+    # Remove old superseded 6-slide filenames cleanly if present
+    for legacy in ("post2_slide05_lecturers_and_tas.png", "post2_slide06_closing.png"):
+        lp = LAUNCH_DIR / legacy
+        if lp.exists():
+            lp.unlink()
 
     output_paths: list[Path] = []
     with sync_playwright() as p:
@@ -1752,17 +2231,24 @@ def generate_all(artifact_preview_dir: Path | None = None) -> dict[str, Any]:
             context.close()
             browser.close()
 
+    # Keep backwards-compatible alias copy for post1_welcome_cover.png
+    shutil.copy2(output_paths[0], LAUNCH_DIR / "post1_welcome_cover.png")
+
     board_path = LAUNCH_DIR / "LAUNCH_POSTS_PREVIEW_BOARD.png"
-    _build_preview_board(output_paths[0], output_paths[1:], board_path)
+    _build_preview_board(output_paths[:2], output_paths[2:], board_path)
 
     if artifact_preview_dir is not None:
         artifact_preview_dir.mkdir(parents=True, exist_ok=True)
-        for pth in [*output_paths, board_path]:
+        for legacy in ("post2_slide05_lecturers_and_tas.png", "post2_slide06_closing.png"):
+            lp = artifact_preview_dir / legacy
+            if lp.exists():
+                lp.unlink()
+        for pth in [*output_paths, LAUNCH_DIR / "post1_welcome_cover.png", board_path]:
             shutil.copy2(pth, artifact_preview_dir / pth.name)
 
     return {
-        "post1": output_paths[0],
-        "post2_slides": output_paths[1:],
+        "post1_slides": output_paths[:2],
+        "post2_slides": output_paths[2:],
         "board": board_path,
         "total_staff": total_staff,
     }
@@ -1771,4 +2257,4 @@ def generate_all(artifact_preview_dir: Path | None = None) -> dict[str, Any]:
 if __name__ == "__main__":
     art_dir = Path(r"C:\Users\Fady\.gemini\antigravity\brain\b6a0eff8-b507-4ed8-bd20-7b522c864fa0\launch_posts_previews")
     res = generate_all(artifact_preview_dir=art_dir)
-    print("GENERATED:", res["post1"].name, "+", len(res["post2_slides"]), "slides +", res["board"].name)
+    print("GENERATED:", len(res["post1_slides"]), "Post1 slides +", len(res["post2_slides"]), "Post2 slides +", res["board"].name)

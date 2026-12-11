@@ -59,21 +59,22 @@
       "photo": "brand/faculty_photos/alaa_hamed.png"
     },
     {
-      "canonical_name": "Nabil A. Shoman",
+      "canonical_name": "Samar Mamdouh Kamal Abouelatta",
       "aliases": [
-        "Nabil Shoman",
-        "Nabil Ahmed Shoman"
+        "Samar M. Abouelatta",
+        "Samar Abouelatta",
+        "Samar Mamdouh"
       ],
       "prefix": "Assoc. Prof.",
       "academic_title": "Associate Professor of Pharmaceutics",
-      "administrative_role": "",
+      "administrative_role": "Director of the Mandatory Training Unit",
       "degree_label": "Ph.D./Associate Professor",
-      "orcid": "0000-0002-2817-645X",
+      "orcid": "0000-0002-9225-7852",
       "email": "",
-      "research_focus": "Nose-to-brain nanocarriers, floating raft systems, cubosomes, green nanotechnology & AI-guided delivery",
-      "verification_source": "ACU Bio Page + Queue CSV + ResearchGate + ORCID",
+      "research_focus": "Lipid nanoconstructs, spanlastics, colon-targeted trehalosomes, gastroretentive & dermatokinetic delivery",
+      "verification_source": "Department seniority order + ACU Bio Page (Director of Mandatory Training Unit) + Queue CSV + ORCID",
       "needs_rank_confirmation": false,
-      "photo": "brand/faculty_photos/nabil_shoman.png"
+      "photo": "brand/faculty_photos/samar_mamdouh.png"
     },
     {
       "canonical_name": "Reem Ragaey Ibrahim",
@@ -89,130 +90,26 @@
       "orcid": "0000-0002-2389-6511",
       "email": "",
       "research_focus": "Colon-targeted nanoparticles & micelles, intranasal CNS delivery, ocular & antifungal nanocarriers",
-      "verification_source": "ACU Bio Page + Queue CSV + ORCID + OpenAlex",
+      "verification_source": "Department seniority order + ACU Bio Page + Queue CSV + ORCID + OpenAlex",
       "needs_rank_confirmation": false,
       "photo": "brand/faculty_photos/reem_ragaey.png"
     },
     {
-      "canonical_name": "Samar Mamdouh Kamal Abouelatta",
+      "canonical_name": "Nabil A. Shoman",
       "aliases": [
-        "Samar M. Abouelatta",
-        "Samar Abouelatta"
-      ],
-      "prefix": "Assoc. Prof.",
-      "academic_title": "Associate Professor of Pharmaceutics",
-      "administrative_role": "Director of the Mandatory Training Unit",
-      "degree_label": "Ph.D./Associate Professor",
-      "orcid": "0000-0002-9225-7852",
-      "email": "",
-      "research_focus": "Lipid nanoconstructs, spanlastics, colon-targeted trehalosomes, gastroretentive & dermatokinetic delivery",
-      "verification_source": "ACU Bio Page (Director of Mandatory Training Unit) + Queue CSV + ORCID (PhD Cairo Univ.)",
-      "needs_rank_confirmation": false,
-      "photo": "brand/faculty_photos/samar_mamdouh.png"
-    },
-    {
-      "canonical_name": "Aya Mohamed Adel",
-      "aliases": [
-        "Aya M. Adel",
-        "Aya Adel",
-        "Aya Elfouly",
-        "Aya Adel Fouly"
+        "Nabil Shoman",
+        "Nabil Ahmed Shoman"
       ],
       "prefix": "Assoc. Prof.",
       "academic_title": "Associate Professor of Pharmaceutics",
       "administrative_role": "",
       "degree_label": "Ph.D./Associate Professor",
-      "orcid": "0000-0001-8397-7025",
+      "orcid": "0000-0002-2817-645X",
       "email": "",
-      "research_focus": "PEGylated nanoliposomes for lung cancer, ocular keratitis nanovesicles, ultrasound-mediated transdermal bilosomal gels",
-      "verification_source": "ORCID public employment record (Associate Professor, ACU; Aya Adel Fouly) + ACU Portrait",
+      "research_focus": "Nose-to-brain nanocarriers, floating raft systems, cubosomes, green nanotechnology & AI-guided delivery",
+      "verification_source": "Department seniority order + ACU Bio Page + Queue CSV + ResearchGate + ORCID",
       "needs_rank_confirmation": false,
-      "photo": "brand/faculty_photos/aya_elfouly.png"
-    },
-    {
-      "canonical_name": "Fady Adel Malaak",
-      "aliases": [
-        "Fady A. Malaak",
-        "Fady Malaak"
-      ],
-      "prefix": "Ass. Prof.",
-      "academic_title": "Assistant Professor of Pharmaceutics",
-      "administrative_role": "",
-      "degree_label": "Ph.D./Ass. Prof.",
-      "orcid": "0000-0002-3774-5714",
-      "email": "",
-      "research_focus": "AI-guided green & circular nanotechnology, inhalable delivery, PBPK modeling, solid dispersions & ODTs",
-      "verification_source": "Department confirmation (Ass. Prof.) + ACU Bio Page + ORCID public employment record",
-      "needs_rank_confirmation": false,
-      "photo": "brand/faculty_photos/fady_adel.png"
-    },
-    {
-      "canonical_name": "Moustafa Said Ibrahim Ali",
-      "aliases": [
-        "Moustafa Said",
-        "Moustafa S. I. Ali"
-      ],
-      "prefix": "Ass. Prof.",
-      "academic_title": "Assistant Professor of Pharmaceutics",
-      "administrative_role": "",
-      "degree_label": "Ph.D./Ass. Prof.",
-      "orcid": "0000-0001-9172-5899",
-      "email": "",
-      "research_focus": "Pulmonary nanomedicine (chitosomes), microfluidics for LNPs, nanodiamonds, placenta-on-a-chip",
-      "verification_source": "Department confirmation (Ass. Prof.) + ACU Bio Page + ORCID public employment record",
-      "needs_rank_confirmation": false,
-      "photo": "brand/faculty_photos/moustafa_said.png"
-    },
-    {
-      "canonical_name": "Hala Nehad Elshagea",
-      "aliases": [
-        "Hala Elshagea",
-        "Hala N. Elshagea"
-      ],
-      "prefix": "Ass. Prof.",
-      "academic_title": "Assistant Professor of Pharmaceutics",
-      "administrative_role": "",
-      "degree_label": "Ph.D./Ass. Prof.",
-      "orcid": "0000-0002-0873-8662",
-      "email": "",
-      "research_focus": "Zein-hybrid invasomes, smart light-responsive nanofibers, intranasal & transdermal nanovesicles",
-      "verification_source": "Department confirmation (Ass. Prof.) + ACU Bio Page + ORCID + Queue CSV",
-      "needs_rank_confirmation": false,
-      "photo": "brand/faculty_photos/hala_elshagea.png"
-    },
-    {
-      "canonical_name": "Ghada Abdelsabour Moubarak",
-      "aliases": [
-        "Ghada Moubarak",
-        "Ghada A. Moubarak"
-      ],
-      "prefix": "Ass. Prof.",
-      "academic_title": "Assistant Professor of Pharmaceutics",
-      "administrative_role": "",
-      "degree_label": "Ph.D./Ass. Prof.",
-      "orcid": "",
-      "email": "",
-      "research_focus": "Chitosan-coated bilosomes, leciplex oral carriers, targeted pulmonary & CNS drug delivery",
-      "verification_source": "Department confirmation (Ass. Prof.) + Queue CSV + PubMed",
-      "needs_rank_confirmation": false,
-      "photo": ""
-    },
-    {
-      "canonical_name": "Kholoud Mohy Eldeen Ali",
-      "aliases": [
-        "Kholoud Mohy",
-        "Kholoud Ali Mohy Eldeen"
-      ],
-      "prefix": "Ass. Prof.",
-      "academic_title": "Assistant Professor of Pharmaceutics",
-      "administrative_role": "",
-      "degree_label": "Ph.D./Ass. Prof.",
-      "orcid": "",
-      "email": "",
-      "research_focus": "Trans-ocular bilosomal drug delivery, allergic conjunctivitis therapeutics",
-      "verification_source": "Department confirmation (Ass. Prof.) + ACU Bio Page + Queue CSV + ResearchGate",
-      "needs_rank_confirmation": false,
-      "photo": "brand/faculty_photos/kholoud_mohy.png"
+      "photo": "brand/faculty_photos/nabil_shoman.png"
     },
     {
       "canonical_name": "Rana Refaat Makar",
@@ -227,9 +124,64 @@
       "orcid": "",
       "email": "",
       "research_focus": "Intranasal nanocrystals, transferosomal/novasomal Parkinson's therapies, hyaluosomes, amorphization & spheronization",
-      "verification_source": "Department confirmation (Ass. Prof.) + ACU Bio Page + Queue CSV + OpenAlex",
+      "verification_source": "Department confirmation (Ass. Prof., seniority #1) + ACU Bio Page + Queue CSV + OpenAlex",
       "needs_rank_confirmation": false,
       "photo": "brand/faculty_photos/rana_makar.png"
+    },
+    {
+      "canonical_name": "Aya Mohamed Adel Elfouly",
+      "aliases": [
+        "Aya Mohamed Adel",
+        "Aya M. Adel",
+        "Aya Adel",
+        "Aya Elfouly",
+        "Aya Adel Fouly"
+      ],
+      "prefix": "Ass. Prof.",
+      "academic_title": "Assistant Professor of Pharmaceutics",
+      "administrative_role": "",
+      "degree_label": "Ph.D./Ass. Prof.",
+      "orcid": "0000-0001-8397-7025",
+      "email": "",
+      "research_focus": "PEGylated nanoliposomes for lung cancer, ocular keratitis nanovesicles, ultrasound-mediated transdermal bilosomal gels",
+      "verification_source": "Department confirmation (Ass. Prof., seniority #2) + ORCID + ACU Portrait",
+      "needs_rank_confirmation": false,
+      "photo": "brand/faculty_photos/aya_elfouly.png"
+    },
+    {
+      "canonical_name": "Hala Nehad Elshagea",
+      "aliases": [
+        "Hala Elshagea",
+        "Hala N. Elshagea",
+        "Hala Nehad"
+      ],
+      "prefix": "Ass. Prof.",
+      "academic_title": "Assistant Professor of Pharmaceutics",
+      "administrative_role": "",
+      "degree_label": "Ph.D./Ass. Prof.",
+      "orcid": "0000-0002-0873-8662",
+      "email": "",
+      "research_focus": "Zein-hybrid invasomes, smart light-responsive nanofibers, intranasal & transdermal nanovesicles",
+      "verification_source": "Department confirmation (Ass. Prof., seniority #3) + ACU Bio Page + ORCID + Queue CSV",
+      "needs_rank_confirmation": false,
+      "photo": "brand/faculty_photos/hala_elshagea.png"
+    },
+    {
+      "canonical_name": "Fady Adel Malaak",
+      "aliases": [
+        "Fady A. Malaak",
+        "Fady Malaak"
+      ],
+      "prefix": "Ass. Prof.",
+      "academic_title": "Assistant Professor of Pharmaceutics",
+      "administrative_role": "",
+      "degree_label": "Ph.D./Ass. Prof.",
+      "orcid": "0000-0002-3774-5714",
+      "email": "",
+      "research_focus": "AI-guided green & circular nanotechnology, inhalable delivery, PBPK modeling, solid dispersions & ODTs",
+      "verification_source": "Department confirmation (Ass. Prof., seniority #4) + ACU Bio Page + ORCID",
+      "needs_rank_confirmation": false,
+      "photo": "brand/faculty_photos/fady_adel.png"
     },
     {
       "canonical_name": "Shaymaa Mohamed ElHady",
@@ -245,9 +197,95 @@
       "orcid": "0000-0001-5360-9942",
       "email": "",
       "research_focus": "Nanomixed micelles, orally disintegrating freeze-dried tablets, colon-targeted pulsatile systems",
-      "verification_source": "Department confirmation (Ass. Prof.) + ACU Bio Page + ORCID + OpenAlex",
+      "verification_source": "Department confirmation (Ass. Prof., seniority #5) + ACU Bio Page + ORCID + OpenAlex",
       "needs_rank_confirmation": false,
       "photo": "brand/faculty_photos/shaymaa_elhady.png"
+    },
+    {
+      "canonical_name": "Moustafa Said Ibrahim Ali",
+      "aliases": [
+        "Moustafa Said",
+        "Moustafa S. I. Ali"
+      ],
+      "prefix": "Ass. Prof.",
+      "academic_title": "Assistant Professor of Pharmaceutics",
+      "administrative_role": "",
+      "degree_label": "Ph.D./Ass. Prof.",
+      "orcid": "0000-0001-9172-5899",
+      "email": "",
+      "research_focus": "Pulmonary nanomedicine (chitosomes), microfluidics for LNPs, nanodiamonds, placenta-on-a-chip",
+      "verification_source": "Department confirmation (Ass. Prof., seniority #6) + ACU Bio Page + ORCID",
+      "needs_rank_confirmation": false,
+      "photo": "brand/faculty_photos/moustafa_said.png"
+    },
+    {
+      "canonical_name": "Kholoud Mohy Eldeen Ali",
+      "aliases": [
+        "Kholoud Mohy",
+        "Kholod Mohy",
+        "Kholoud Ali Mohy Eldeen"
+      ],
+      "prefix": "Ass. Prof.",
+      "academic_title": "Assistant Professor of Pharmaceutics",
+      "administrative_role": "",
+      "degree_label": "Ph.D./Ass. Prof.",
+      "orcid": "",
+      "email": "",
+      "research_focus": "Trans-ocular bilosomal drug delivery, allergic conjunctivitis therapeutics",
+      "verification_source": "Department confirmation (Ass. Prof., seniority #7) + ACU Bio Page + Queue CSV + ResearchGate",
+      "needs_rank_confirmation": false,
+      "photo": "brand/faculty_photos/kholoud_mohy.png"
+    },
+    {
+      "canonical_name": "Ghada Abdelsabour Moubarak",
+      "aliases": [
+        "Ghada Moubarak",
+        "Ghada A. Moubarak",
+        "Ghada Abdelsabour"
+      ],
+      "prefix": "Ass. Prof.",
+      "academic_title": "Assistant Professor of Pharmaceutics",
+      "administrative_role": "",
+      "degree_label": "Ph.D./Ass. Prof.",
+      "orcid": "",
+      "email": "",
+      "research_focus": "Chitosan-coated bilosomes, leciplex oral carriers, targeted pulmonary & CNS drug delivery",
+      "verification_source": "Department confirmation (Ass. Prof., seniority #8) + Queue CSV + PubMed",
+      "needs_rank_confirmation": false,
+      "photo": ""
+    },
+    {
+      "canonical_name": "Shery Adel",
+      "aliases": [
+        "Sherry Adel",
+        "Shery A."
+      ],
+      "prefix": "Asst. Lect.",
+      "academic_title": "Assistant Lecturer of Pharmaceutics",
+      "administrative_role": "",
+      "degree_label": "M.Sc./Assistant Lecturer",
+      "orcid": "0009-0001-1849-4892",
+      "email": "",
+      "research_focus": "Colon-targeted zein-based nanoparticles & nanomixed micelles in coated capsules",
+      "verification_source": "Department confirmation (Assistant Lecturer, seniority #1) + OpenAlex + ORCID",
+      "needs_rank_confirmation": false,
+      "photo": ""
+    },
+    {
+      "canonical_name": "Lina Khaled",
+      "aliases": [
+        "Lina K."
+      ],
+      "prefix": "Ass. Lect.",
+      "academic_title": "Assistant Lecturer of Pharmaceutics",
+      "administrative_role": "",
+      "degree_label": "M.Sc./Assistant Lecturer",
+      "orcid": "",
+      "email": "",
+      "research_focus": "",
+      "verification_source": "Department confirmation (Assistant Lecturer, seniority #2); not yet listed on pharm.acu.edu.eg",
+      "needs_rank_confirmation": false,
+      "photo": ""
     },
     {
       "canonical_name": "Shaimaa Hassan AbdElaziz",
@@ -265,53 +303,21 @@
       "orcid": "",
       "email": "Shaimaa.Hassan@acu.edu.eg",
       "research_focus": "Nebulized proniosomes, lung cancer targeting & bioavailability enhancement",
-      "verification_source": "Department confirmation (Assistant Lecturer) + ACU Bio Page + OpenAlex + PubMed",
+      "verification_source": "Department confirmation (Assistant Lecturer, seniority #3) + ACU Bio Page + OpenAlex + PubMed",
       "needs_rank_confirmation": false,
       "photo": "brand/faculty_photos/shaimaa_hassan.png"
-    },
-    {
-      "canonical_name": "Shery Adel",
-      "aliases": [
-        "Sherry Adel",
-        "Shery A."
-      ],
-      "prefix": "Asst. Lect.",
-      "academic_title": "Assistant Lecturer of Pharmaceutics",
-      "administrative_role": "",
-      "degree_label": "M.Sc./Assistant Lecturer",
-      "orcid": "0009-0001-1849-4892",
-      "email": "",
-      "research_focus": "Colon-targeted zein-based nanoparticles & nanomixed micelles in coated capsules",
-      "verification_source": "Department confirmation (Assistant Lecturer) + OpenAlex + ORCID (0009-0001-1849-4892)",
-      "needs_rank_confirmation": false,
-      "photo": ""
-    },
-    {
-      "canonical_name": "Lina Khaled",
-      "aliases": [
-        "Lina K."
-      ],
-      "prefix": "Ass. Lect.",
-      "academic_title": "Assistant Lecturer of Pharmaceutics",
-      "administrative_role": "",
-      "degree_label": "M.Sc./Assistant Lecturer",
-      "orcid": "",
-      "email": "",
-      "research_focus": "",
-      "verification_source": "Department confirmation (Ass. Lect. Lina Khaled); not yet listed on pharm.acu.edu.eg page 298",
-      "needs_rank_confirmation": false,
-      "photo": ""
     }
   ],
   "teaching_assistants": [
     {
       "canonical_name": "Shereen Bakr Elwardany",
       "aliases": [
-        "Shereen Elwardany"
+        "Shereen Elwardany",
+        "Shereen Bakr"
       ],
       "prefix": "TA",
       "academic_title": "Teaching Assistant",
-      "verification_source": "ACU Pharmaceutics Page 298 & ACU Bio Page (B.Pharm ACU 2021, Pre-Master in Pharmaceutics)",
+      "verification_source": "Department seniority #1 + ACU Page 298 & Bio Page (B.Pharm ACU 2021)",
       "photo": "brand/faculty_photos/shereen_elwardany.png"
     },
     {
@@ -319,7 +325,7 @@
       "aliases": [],
       "prefix": "TA",
       "academic_title": "Teaching Assistant",
-      "verification_source": "ACU Pharmaceutics Page 298 & ACU Bio Page (B.Pharm ACU 2022, GPA 3.96)",
+      "verification_source": "Department seniority #2 + ACU Page 298 & Bio Page (B.Pharm ACU 2022, GPA 3.96)",
       "photo": "brand/faculty_photos/ahmed_ali.png"
     },
     {
@@ -327,15 +333,17 @@
       "aliases": [],
       "prefix": "TA",
       "academic_title": "Teaching Assistant",
-      "verification_source": "ACU Pharmaceutics Page 298 & ACU Bio Page (B.Pharm ACU 2021)",
+      "verification_source": "Department seniority #3 + ACU Page 298 & Bio Page (B.Pharm ACU 2021)",
       "photo": "brand/faculty_photos/asmaa_samir.png"
     },
     {
-      "canonical_name": "Basma Nagi",
-      "aliases": [],
+      "canonical_name": "Basma Nagy",
+      "aliases": [
+        "Basma Nagi"
+      ],
       "prefix": "TA",
       "academic_title": "Teaching Assistant",
-      "verification_source": "ACU Pharmaceutics Page 298 & ACU Bio Page (B.Pharm ACU 2023, GPA 3.91)",
+      "verification_source": "Department seniority #4 + ACU Page 298 & Bio Page (B.Pharm ACU 2023, GPA 3.91)",
       "photo": "brand/faculty_photos/basma_nagi.png"
     },
     {
@@ -345,7 +353,7 @@
       ],
       "prefix": "TA",
       "academic_title": "Teaching Assistant",
-      "verification_source": "ACU Pharmaceutics Page 298 & ACU Bio Page (B.Pharm ACU 2023, TA since 2024)",
+      "verification_source": "Department seniority #5 + ACU Page 298 & Bio Page (B.Pharm ACU 2023, TA since 2024)",
       "photo": "brand/faculty_photos/shrouk_gamal.png"
     },
     {
@@ -353,8 +361,28 @@
       "aliases": [],
       "prefix": "TA",
       "academic_title": "Teaching Assistant",
-      "verification_source": "ACU Pharmaceutics Page 298 & ACU Bio Page (B.Pharm ACU 2024, GPA 3.92)",
+      "verification_source": "Department seniority #6 + ACU Page 298 & Bio Page (B.Pharm ACU 2024, GPA 3.92)",
       "photo": "brand/faculty_photos/rana_hazem.png"
+    },
+    {
+      "canonical_name": "Marina Micheal",
+      "aliases": [
+        "Marina Michael"
+      ],
+      "prefix": "TA",
+      "academic_title": "Teaching Assistant",
+      "verification_source": "Department confirmation (Teaching Assistant, seniority #7); portrait pending",
+      "photo": ""
+    },
+    {
+      "canonical_name": "Nouran Mohamed",
+      "aliases": [
+        "Nouran Mohammed"
+      ],
+      "prefix": "TA",
+      "academic_title": "Teaching Assistant",
+      "verification_source": "Department confirmation (Teaching Assistant, seniority #8); portrait pending",
+      "photo": ""
     }
   ]
 }

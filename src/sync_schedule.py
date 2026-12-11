@@ -62,7 +62,7 @@ JOINT_UPDATES: dict[str, dict[str, str]] = {
         "Joint_Paper": "Yes",
     },
     "PHX-035": {
-        "Researchers": "Reem Ragaey Ibrahim; Samar Mamdouh Kamal Abouelatta; Aya Mohamed Adel",
+        "Researchers": "Reem Ragaey Ibrahim; Samar Mamdouh Kamal Abouelatta; Aya Mohamed Adel Elfouly",
         "Department_Authors_Count": "3",
         "Joint_Paper": "Yes",
     },

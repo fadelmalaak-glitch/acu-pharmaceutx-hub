@@ -243,16 +243,16 @@ TEMPLATES_P1_P3: dict[str, str] = {
 <body>
 <div class="canvas grain">
   <div class="top-meta">
-    <span class="tag-lime">PHARM FUTURE // 03</span>
-    <span class="issue-idx">DRUG DELIVERY FRONTIERS &bull; ACU</span>
+    <span class="tag-lime">PATHWAY 01 &middot; FUTURE FRONTIERS</span>
+    <span class="issue-idx">PHARM FUTURE // 03 &bull; ACU</span>
   </div>
 
   <h1 class="headline">Your next prescription <span class="ink">might come out of a 3D printer.</span></h1>
 
   <div class="mid-grid">
     <div class="photo-frame">
-      <img src="{{ media.tablets }}" alt="Clinical tablets">
-      <div class="photo-caption">FIG 01 &mdash; LAYER-BY-LAYER DOSAGE ENGINEERING</div>
+      <img src="{{ media.pharma_3d }}" alt="3D-Printed Pharmaceutical Tablets">
+      <div class="photo-caption">FIG 01 &mdash; LAYER-BY-LAYER 3D TABLET EXTRUSION</div>
     </div>
     <div class="side-col">
       <div class="stat-card">
@@ -685,7 +685,7 @@ TEMPLATES_P1_P3: dict[str, str] = {
 <body>
 <div class="canvas grain">
   <div class="top-bar">
-    <span class="series-tag"><span class="dot"></span>FROM OUR LABS &bull; PHX-002</span>
+    <span class="series-tag"><span class="dot"></span>PATHWAY 02 &middot; RESEARCH SPOTLIGHT &bull; PHX-002</span>
     <span class="q-pill">Q1 &bull; IF 6.0 &bull; 2026</span>
   </div>
   <div class="hero-header">
@@ -714,7 +714,7 @@ TEMPLATES_P1_P3: dict[str, str] = {
       </div>
     </div>
     <div class="photo-stage">
-      <img src="{{ media.nci }}" alt="Laboratory researcher">
+      <img src="{{ media.pulmonary }}" alt="Dry-powder inhaler and nebulizer formulation">
       <div class="journal-dock">
         <div class="jk">PUBLISHED IN // 2026</div>
         <div class="jv">International Journal of Pharmaceutics</div>
@@ -1194,7 +1194,7 @@ TEMPLATES_P1_P3: dict[str, str] = {
 <body>
 <div class="canvas">
   <div class="top">
-    <span class="nb-tag">FORMULATION 101 // CHEAT-SHEET #16</span>
+    <span class="nb-tag" style="background:#2454FF;color:#FFFFFF;">PATHWAY 03 &middot; LEARNING 101 // CHEAT-SHEET #16</span>
     <span class="save-pill">SAVE FOR FINALS</span>
   </div>
 
@@ -1576,8 +1576,8 @@ TEMPLATES_P1_P3: dict[str, str] = {
 <body>
 <div class="canvas grain">
   <div class="top-head">
-    <span class="dot-ind"><span class="led"></span>INSTRUMENT OF THE MONTH // SPEC 02</span>
-    <span style="font-family:'JetBrains Mono',monospace;font-size:12.5px;font-weight:700;color:#0B3D2E;">ACU LAB HARDWARE</span>
+    <span class="dot-ind" style="background:#2454FF;color:#FFFFFF;padding:8px 16px;border-radius:6px;"><span class="led" style="background:#C8F542;"></span>PATHWAY 03 &middot; LAB INSTRUMENTS // HPLC</span>
+    <span style="font-family:'JetBrains Mono',monospace;font-size:12.5px;font-weight:700;color:#0B3D2E;">SPEC 02 &bull; ACU LAB HARDWARE</span>
   </div>
 
   <div class="title-block">

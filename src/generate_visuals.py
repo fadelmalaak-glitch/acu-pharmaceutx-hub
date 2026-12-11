@@ -61,7 +61,7 @@ CURATED_PAPER_CARDS: dict[str, dict[str, Any]] = {
             "Our faculty review maps how AI formulation tools and circular, biodegradable "
             "materials cut lab waste while boosting targeted delivery."
         ),
-        "photo": "students",
+        "photo": "green_ai",
     },
     "PHX-002": {
         "hook_html": "Why swallow a pill when you can <mark>breathe it</mark> straight to the lungs?",
@@ -71,7 +71,7 @@ CURATED_PAPER_CARDS: dict[str, dict[str, Any]] = {
             "Our lab engineered <strong>breath-activated chitosomes</strong>—inhalable "
             "lipid-chitosan nanocarriers aimed right at lung tissue."
         ),
-        "photo": "nci",
+        "photo": "pulmonary",
     },
     "PHX-003": {
         "hook_html": "What if a <mark>corn-protein</mark> nanocarrier crossed straight into skin?",
@@ -81,7 +81,7 @@ CURATED_PAPER_CARDS: dict[str, dict[str, Any]] = {
             "stable hybrid nanovesicles that slip past the skin barrier—delivering "
             "poorly soluble drugs steadily without oral GI irritation."
         ),
-        "photo": "tablets",
+        "photo": "transdermal",
     },
     "PHX-004": {
         "hook_html": "Beyond plaques: where is <mark>Alzheimer's</mark> therapy headed next?",
@@ -101,7 +101,7 @@ CURATED_PAPER_CARDS: dict[str, dict[str, Any]] = {
             "bilosomes to ferry olmesartan directly from the nasal cavity to brain tissue—"
             "bypassing the blood-brain barrier preclinically."
         ),
-        "photo": "students",
+        "photo": "intranasal",
     },
     "PHX-017": {
         "hook_html": "A blood thinner that melts in <mark>seconds</mark> via nanomixed micelles.",
@@ -121,7 +121,7 @@ CURATED_PAPER_CARDS: dict[str, dict[str, Any]] = {
             "Box-Behnken optimization, our ACU team built nebulized proniosomes that "
             "boosted bioavailability and A-549 lung-cancer cell targeting preclinically."
         ),
-        "photo": "tablets",
+        "photo": "nebulizer",
     },
     "PHX-031": {
         "hook_html": "How do you guide an antifungal <mark>safely to the colon</mark> intact?",
@@ -131,7 +131,7 @@ CURATED_PAPER_CARDS: dict[str, dict[str, Any]] = {
             "Our ACU team encapsulated itraconazole-loaded zein nanoparticles inside "
             "pH-responsive coated capsules for targeted colonic delivery."
         ),
-        "photo": "tablets",
+        "photo": "colon_capsules",
     },
     "PHX-034": {
         "hook_html": "Nanomixed micelles in <mark>coated capsules</mark> for colon targeting.",
@@ -151,22 +151,36 @@ CURATED_PAPER_CARDS: dict[str, dict[str, Any]] = {
             "Our ACU faculty formulated hyaluronic-acid-enriched hyaluosomes to boost "
             "localized pirfenidone penetration and skin delivery."
         ),
-        "photo": "students",
+        "photo": "topical_gel",
     },
 }
 
 
 def _select_photo_key(title: str, is_joint: bool, author_count: int) -> str:
     t = title.lower()
+    if any(k in t for k in ("nebuliz", "proniosome", "small cell lung", "a549")):
+        return "nebulizer"
+    if any(k in t for k in ("dry powder", "inhal", "pulmonary", "lung", "chitosome")):
+        return "pulmonary"
+    if any(k in t for k in ("intranasal", "nose-to-brain", "nasal", "bilosome")):
+        return "intranasal"
+    if any(k in t for k in ("colon", "colonic", "capsule", "enteric", "coated")):
+        return "colon_capsules"
+    if any(k in t for k in ("hyaluosome", "scleroderma", "ointment", "cream", "topical gel")):
+        return "topical_gel"
+    if any(k in t for k in ("transdermal", "topical", "skin", "invasome", "zein", "dermal", "ultrasound")):
+        return "transdermal"
+    if any(k in t for k in ("artificial intelligence", "green", "circular", "sustainable", "eco")):
+        return "green_ai"
+    if any(k in t for k in ("3d print", "additive manufacturing")):
+        return "pharma_3d"
     if any(k in t for k in ("hplc", "uplc", "lc-ms", "chromatograph", "micelle", "assay")):
         return "hplc"
-    if author_count >= 3 or any(k in t for k in ("artificial intelligence", "green", "circular", "team", "students")):
-        return "students"
-    if any(k in t for k in ("inhal", "pulmonary", "alzheimer", "brain", "neuro", "parkinson", "ocular", "eye", "cell")):
+    if any(k in t for k in ("alzheimer", "brain", "neuro", "parkinson", "ocular", "eye", "cell", "cancer")):
         return "nci"
-    if any(k in t for k in ("tablet", "capsule", "oral", "proniosome", "solid dispersion", "colon", "raft", "pellet")):
+    if any(k in t for k in ("tablet", "oral", "solid dispersion", "raft", "pellet", "orodispersible")):
         return "tablets"
-    return "students" if is_joint else "nci"
+    return "green_ai" if is_joint else "nci"
 
 
 def _infer_spec_chips(title: str, abstract: str) -> list[str]:
@@ -728,7 +742,7 @@ def build_card_context(
 
     # Adaptive bold full-bleed typography & portrait sizing by author count (zero dead space!)
     if author_count >= 3:
-        series_label = f"JOINT ACU RESEARCH ({author_count} AUTHORS) • {post_id}"
+        series_label = f"PATHWAY 02 · RESEARCH SPOTLIGHT • JOINT ({author_count}) • {post_id}"
         author_eyebrow = f"ACU DEPARTMENT TEAM ({author_count} AUTHORS)"
         avatar_px = 76
         monogram_font = 25
@@ -741,7 +755,7 @@ def build_card_context(
         breakthrough_font = 22.5
         breakthrough_pad = "20px 24px"
     elif author_count == 2:
-        series_label = f"JOINT ACU RESEARCH • {post_id}"
+        series_label = f"PATHWAY 02 · RESEARCH SPOTLIGHT • JOINT • {post_id}"
         author_eyebrow = "ACU RESEARCHERS (JOINT STUDY)"
         avatar_px = 94
         monogram_font = 30
@@ -754,7 +768,7 @@ def build_card_context(
         breakthrough_font = 24
         breakthrough_pad = "22px 26px"
     else:
-        series_label = f"FROM OUR LABS • {post_id}"
+        series_label = f"PATHWAY 02 · RESEARCH SPOTLIGHT • {post_id}"
         author_eyebrow = "ACU RESEARCHER"
         avatar_px = 132
         monogram_font = 40

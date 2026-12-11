@@ -128,8 +128,8 @@ TEMPLATES_P4_P6: dict[str, str] = {
 <body>
 <div class="canvas grain">
   <div class="top">
-    <span class="q-tag">FORMULATION CHALLENGE // #12</span>
-    <span class="counter">STUDENT CORNER &bull; ACU</span>
+    <span class="q-tag" style="background:#E8563A;color:#FFFFFF;">PATHWAY 04 &middot; STUDENT CORNER // QUIZ #12</span>
+    <span class="counter" style="color:#C8F542;">FORMULATION CHALLENGE &bull; ACU</span>
   </div>
 
   <div>
@@ -637,8 +637,8 @@ TEMPLATES_P4_P6: dict[str, str] = {
 <body>
 <div class="canvas">
   <div class="top">
-    <span class="tag">RESEARCH SKILLS // PLAYBOOK 06</span>
-    <span style="font-family:'JetBrains Mono',monospace;font-size:12px;font-weight:700;color:#8A6216;">SAVE THIS GUIDE</span>
+    <span class="tag" style="background:#C59B43;color:#07261D;">PATHWAY 05 &middot; CAREER &amp; SKILLS // PLAYBOOK 06</span>
+    <span style="font-family:'JetBrains Mono',monospace;font-size:12.5px;font-weight:700;color:#0B3D2E;">SAVE THIS GUIDE</span>
   </div>
 
   <h1 class="headline">Read any scientific paper in <span>10 minutes flat.</span></h1>
@@ -794,6 +794,7 @@ TEMPLATES_P4_P6: dict[str, str] = {
   <div class="photo-top">
     <img src="{{ media.desk }}" alt="Pharmacy Student Study Desk">
     <div class="bar">
+      <span class="free-pill" style="background:#C59B43;color:#07261D;">PATHWAY 05 &middot; CAREER &amp; SKILLS</span>
       <span class="free-pill">FREE STUDENT MINI-COURSE</span>
     </div>
   </div>
@@ -1143,7 +1144,7 @@ TEMPLATES_P4_P6: dict[str, str] = {
     <img class="hero" src="{{ media.students }}" alt="ACU Pharmacy Students in Lab">
     <div class="cover-scrim"></div>
     <div class="issue-seal">
-      <div class="v1">INAUGURAL</div>
+      <div class="v1">PATHWAY 06 &middot; MAGAZINE</div>
       <div class="v2">ISSUE 01</div>
     </div>
 
@@ -1252,8 +1253,8 @@ TEMPLATES_P4_P6: dict[str, str] = {
 <div class="canvas grain">
   <div class="top-stripe">
     <div class="dept-pill">
-      <div class="red-bar"></div>
-      <span class="dept-txt">DEPARTMENT HIGHLIGHTS &bull; STUDENT EDITORIAL TEAM</span>
+      <span style="background:#9E2A2B;color:#FFFFFF;font-family:'JetBrains Mono',monospace;font-size:13px;font-weight:700;padding:7px 14px;border-radius:6px;letter-spacing:0.08em;">PATHWAY 06 &middot; DEPARTMENT HIGHLIGHTS</span>
+      <span class="dept-txt">STUDENT EDITORIAL TEAM</span>
     </div>
     <span style="font-family:'JetBrains Mono',monospace;font-size:12px;color:#9E2A2B;font-weight:700;">fb.com/acu.pharmaceutx.hub.2026</span>
   </div>

@@ -407,6 +407,14 @@ def load_all_media_uris() -> dict[str, str]:
         "hplc": "photo_hplc_instrument.jpg",
         "wellcome": "photo_wellcome_archival.jpg",
         "archival_lab": "photo_modern_lab_real.jpg",
+        "green_ai": "photo_green_ai_nanotech.jpg",
+        "pulmonary": "photo_pulmonary_inhaler.jpg",
+        "transdermal": "photo_transdermal_dermal.jpg",
+        "intranasal": "photo_intranasal_cns.jpg",
+        "colon_capsules": "photo_coated_capsules_colon.jpg",
+        "pharma_3d": "photo_3d_printed_pharma.jpg",
+        "nebulizer": "photo_nebulizer_oncology.jpg",
+        "topical_gel": "photo_scleroderma_topical_gel.jpg",
     }
     for key, fname in photo_map.items():
         p = PHOTOS_DIR / fname
