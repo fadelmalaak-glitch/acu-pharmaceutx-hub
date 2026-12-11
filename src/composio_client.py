@@ -189,6 +189,109 @@ class ComposioClient:
         )
         return str(data.get("post_id") or data.get("id") or "")
 
+    def publish_multi_photo_post(self, caption: str, image_paths: list[Path]) -> dict[str, Any]:
+        """Publish a multi-photo Facebook Page post via official Meta Graph API (Composio OAuth token in RAM)."""
+        pid = self.resolve_page_id()
+        page_token = self._get_ephemeral_page_token(pid)
+        if not page_token:
+            raise RuntimeError("Could not obtain ephemeral Page OAuth token from Composio.")
+        version = os.getenv("META_GRAPH_API_VERSION", "v21.0").strip()
+        media_ids: list[str] = []
+        for idx, img_path in enumerate(image_paths, start=1):
+            if not img_path.exists():
+                raise FileNotFoundError(f"Slide {idx} not found: {img_path}")
+            mime = "image/jpeg" if img_path.suffix.lower() in (".jpg", ".jpeg") else "image/png"
+            with img_path.open("rb") as fh:
+                resp = requests.post(
+                    f"https://graph.facebook.com/{version}/{pid}/photos",
+                    data={"published": "false", "access_token": page_token},
+                    files={"source": (img_path.name, fh, mime)},
+                    timeout=60,
+                )
+            if not resp.ok:
+                raise RuntimeError(f"Failed uploading slide {idx} ({img_path.name}): {resp.status_code} {resp.text}")
+            mid = str(resp.json().get("id") or "")
+            if not mid:
+                raise RuntimeError(f"No media id returned for slide {idx} ({img_path.name}).")
+            media_ids.append(mid)
+
+        feed_data: dict[str, Any] = {"message": caption, "access_token": page_token}
+        for i, mid in enumerate(media_ids):
+            feed_data[f"attached_media[{i}]"] = json.dumps({"media_fbid": mid})
+
+        feed_resp = requests.post(
+            f"https://graph.facebook.com/{version}/{pid}/feed",
+            data=feed_data,
+            timeout=60,
+        )
+        if not feed_resp.ok:
+            raise RuntimeError(f"Failed publishing multi-photo feed post: {feed_resp.status_code} {feed_resp.text}")
+        post_id = str(feed_resp.json().get("id") or "")
+
+        permalink = ""
+        if post_id:
+            chk = requests.get(
+                f"https://graph.facebook.com/{version}/{post_id}",
+                params={"fields": "id,permalink_url", "access_token": page_token},
+                timeout=REQUEST_TIMEOUT,
+            )
+            if chk.ok:
+                permalink = str(chk.json().get("permalink_url") or "")
+        return {"post_id": post_id, "permalink_url": permalink, "media_ids": media_ids}
+
+    def update_page_profile_picture(self, image_path: Path) -> dict[str, Any]:
+        """Update Facebook Page profile picture via official Meta Graph API /{page_id}/picture."""
+        pid = self.resolve_page_id()
+        page_token = self._get_ephemeral_page_token(pid)
+        if not page_token:
+            raise RuntimeError("Could not obtain ephemeral Page OAuth token from Composio.")
+        version = os.getenv("META_GRAPH_API_VERSION", "v21.0").strip()
+        mime = "image/jpeg" if image_path.suffix.lower() in (".jpg", ".jpeg") else "image/png"
+        with image_path.open("rb") as fh:
+            resp = requests.post(
+                f"https://graph.facebook.com/{version}/{pid}/picture",
+                data={"access_token": page_token},
+                files={"source": (image_path.name, fh, mime)},
+                timeout=60,
+            )
+        return {"status_code": resp.status_code, "ok": resp.ok, "body": resp.json() if resp.content else {}}
+
+    def update_page_cover_photo(self, image_path: Path) -> dict[str, Any]:
+        """Update Facebook Page cover photo via official Meta Graph API (unpublished upload + Page cover update)."""
+        pid = self.resolve_page_id()
+        page_token = self._get_ephemeral_page_token(pid)
+        if not page_token:
+            raise RuntimeError("Could not obtain ephemeral Page OAuth token from Composio.")
+        version = os.getenv("META_GRAPH_API_VERSION", "v21.0").strip()
+        mime = "image/jpeg" if image_path.suffix.lower() in (".jpg", ".jpeg") else "image/png"
+        with image_path.open("rb") as fh:
+            up = requests.post(
+                f"https://graph.facebook.com/{version}/{pid}/photos",
+                data={"published": "false", "no_story": "true", "access_token": page_token},
+                files={"source": (image_path.name, fh, mime)},
+                timeout=60,
+            )
+        if not up.ok:
+            return {"step": "upload_photo", "status_code": up.status_code, "ok": False, "body": up.json() if up.content else {}}
+        photo_id = str(up.json().get("id") or "")
+        upd = requests.post(
+            f"https://graph.facebook.com/{version}/{pid}",
+            data={
+                "cover": photo_id,
+                "offset_y": "50",
+                "no_feed_story": "true",
+                "access_token": page_token,
+            },
+            timeout=60,
+        )
+        return {
+            "step": "set_cover",
+            "photo_id": photo_id,
+            "status_code": upd.status_code,
+            "ok": upd.ok,
+            "body": upd.json() if upd.content else {},
+        }
+
     def get_post_comments(self, fb_post_id: str, limit: int = 25) -> list[dict[str, Any]]:
         pid = self.resolve_page_id()
         object_id = fb_post_id if "_" in fb_post_id else f"{pid}_{fb_post_id}"
