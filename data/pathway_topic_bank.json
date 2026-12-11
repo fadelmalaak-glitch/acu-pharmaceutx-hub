@@ -1,0 +1,521 @@
+{
+  "description": "Master ACU PharmaceutX Hub editorial curriculum bank across Pathways P01, P03, P04, P05, and P06 (derived from Pharmaceutics Review Editorial Magazine.docx). Pathway P02 pulls automatically from acu_pharmaceutics_queue.csv (105 verified ACU faculty papers).",
+  "P01": [
+    {
+      "bank_id": "P01-03",
+      "series_label": "PHARM FUTURE // 03",
+      "topic": "Dissolving Microneedles for Pain-Free Drug & Vaccine Delivery",
+      "template_code": "P1_T1",
+      "photo_key": "transdermal",
+      "photo_caption": "FIG 03 — PAINLESS TRANSDERMAL MICRONEEDLE PATCHES",
+      "headline_html": "What if a vaccine felt <span class=\"ink\">like applying a bandage?</span>",
+      "stat_k": "CLINICAL EDGE",
+      "stat_big": "< 1 mm",
+      "stat_desc": "Dissolving polymeric microneedles cross the stratum corneum without reaching deeper pain nerves.",
+      "takeaway_lbl": "STORAGE WIN",
+      "takeaway_text": "Solid-state microneedle patches reduce cold-chain dependence and eliminate sharps waste in mass campaigns.",
+      "fallback_caption": "Traditional hypodermic injections trigger needle anxiety, require trained personnel, and create biohazard sharps waste. Dissolving polymeric microneedle patches offer a practical pharmaceutical alternative that crosses the skin's outer stratum corneum barrier without stimulating deeper pain receptors.\n\nEach array holds hundreds of microscopic needles under one millimeter tall made from water-soluble biocompatible polymers that dissolve inside interstitial fluid within minutes, releasing biologics, peptides, or vaccines directly to skin immune cells. Solid-state stabilization also reduces cold-chain strain compared with liquid vials.\n\nWould you prefer a self-applied microneedle patch over a standard flu shot if efficacy were identical? Tell us below.\n\n#ACUPharmaceutXHub #ACUPharmacy #Microneedles #DrugDelivery"
+    },
+    {
+      "bank_id": "P01-04",
+      "series_label": "PHARM FUTURE // 04",
+      "topic": "Long-Acting Injectables (LAIs): From Daily Pills to Monthly Dosing",
+      "template_code": "P1_T1",
+      "photo_key": "tablets",
+      "photo_caption": "FIG 04 — DEPOT FORMULATIONS & CONTROLLED RELEASE",
+      "headline_html": "Replacing 90 daily pills <span class=\"ink\">with a single smart depot dose.</span>",
+      "stat_k": "PATIENT ADHERENCE",
+      "stat_big": "1–3 Mo.",
+      "stat_desc": "PLGA microspheres & nanocrystal depots maintain steady plasma drug levels for weeks or months.",
+      "takeaway_lbl": "FORMULATION KEY",
+      "takeaway_text": "Balancing initial burst release against slow polymer erosion keeps concentrations safely inside the therapeutic window.",
+      "fallback_caption": "For chronic neurological, psychiatric, hormonal, and infectious conditions, missing daily oral doses is one of the biggest reasons therapies fail in real life. Long-acting injectables (LAIs) tackle adherence directly at the formulation level.\n\nBy suspending drug nanocrystals or encapsulating active molecules inside biodegradable PLGA microspheres or in-situ forming gels, formulators create a localized depot that meters drug into circulation over one to three months. Engineering a controlled release profile without a dangerous initial burst spike remains one of the most rewarding challenges in modern pharmaceutics.\n\nWhich chronic therapy do you think benefits most from long-acting depot formulations? Share your thoughts below.\n\n#ACUPharmaceutXHub #ACUPharmacy #Pharmaceutics #ControlledRelease"
+    },
+    {
+      "bank_id": "P01-05",
+      "series_label": "PHARM FUTURE // 05",
+      "topic": "Nose-to-Brain Nanocarriers Bypassing the Blood-Brain Barrier",
+      "template_code": "P1_T1",
+      "photo_key": "intranasal",
+      "photo_caption": "FIG 05 — OLFACTORY & TRIGEMINAL CNS DELIVERY",
+      "headline_html": "Reaching the brain <span class=\"ink\">without fighting the blood-brain barrier.</span>",
+      "stat_k": "CNS HURDLE",
+      "stat_big": "> 98%",
+      "stat_desc": "Of small-molecule CNS candidates fail to cross the blood-brain barrier efficiently from systemic blood.",
+      "takeaway_lbl": "NASAL PATHWAY",
+      "takeaway_text": "Mucoadhesive nanocarriers sprayed onto the olfactory epithelium follow direct neural pathways toward brain tissue.",
+      "fallback_caption": "Over 98 percent of candidate central nervous system drugs struggle to cross the tightly sealed blood-brain barrier after oral or intravenous dosing. Intranasal nose-to-brain delivery gives formulation scientists a direct anatomical bridge via the olfactory and trigeminal nerve pathways.\n\nTo make this route work, formulations must overcome rapid mucociliary clearance inside the nasal cavity. Mucoadhesive polymers like chitosan, in-situ gelling systems, and lipid nanocarriers extend residence time on the nasal mucosa while protecting labile molecules on their way toward CNS targets — an active research focus right here at ACU Pharmaceutics.\n\nDo you think intranasal nanomedicines will become first-line options for neurodegenerative care? Join the discussion.\n\n#ACUPharmaceutXHub #ACUPharmacy #NoseToBrain #Nanomedicine"
+    },
+    {
+      "bank_id": "P01-06",
+      "series_label": "PHARM FUTURE // 06",
+      "topic": "Smart pH- & Enzyme-Responsive Colon-Targeted Capsules",
+      "template_code": "P1_T1",
+      "photo_key": "colon_capsules",
+      "photo_caption": "FIG 06 — DUAL-TRIGGER ENTERIC COATED CAPSULES",
+      "headline_html": "Capsules engineered to wait <span class=\"ink\">until they reach the exact GI zone.</span>",
+      "stat_k": "SITE SPECIFICITY",
+      "stat_big": "pH 7.0+",
+      "stat_desc": "Enteric polymer coats survive stomach acid (pH 1.2) and release payloads right at the ileocecal junction.",
+      "takeaway_lbl": "MULTI-TRIGGER DESIGN",
+      "takeaway_text": "Combining pH-responsive Eudragit coats with microbiota-degradable polysaccharides guards against premature release.",
+      "fallback_caption": "Getting an oral drug safely past strong stomach acid and upper intestinal enzymes all the way to the colon is a classic biopharmaceutics puzzle. Modern colon-targeted capsules combine smart polymer chemistry with gastrointestinal physiology to release their payload right where local action is needed.\n\nFormulators pair pH-sensitive enteric coatings (such as Eudragit S100 or L100) with time-dependent matrices or polysaccharide layers degraded selectively by colonic microflora. The result is higher local concentration for inflammatory bowel diseases or colonic infections with substantially lower systemic exposure.\n\nWhat formulation variable do you think is trickiest to control across different patients' GI tracts? Drop your answer below.\n\n#ACUPharmaceutXHub #ACUPharmacy #ColonTargeting #Pharmaceutics"
+    },
+    {
+      "bank_id": "P01-07",
+      "series_label": "PHARM FUTURE // 07",
+      "topic": "Continuous Manufacturing vs. Traditional Batch Tablet Production",
+      "template_code": "P1_T1",
+      "photo_key": "archival_lab",
+      "photo_caption": "FIG 07 — REAL-TIME PAT QUALITY CONTROL LINES",
+      "headline_html": "Why pharma factories are <span class=\"ink\">moving from batch to non-stop flow.</span>",
+      "stat_k": "PAT MONITORING",
+      "stat_big": "Real-Time",
+      "stat_desc": "Inline NIR & Raman probes verify blend uniformity and tablet content continuously during production.",
+      "takeaway_lbl": "SUPPLY RESILIENCE",
+      "takeaway_text": "Compact continuous lines shrink factory footprints, reduce drug shortages, and cut scale-up delays dramatically.",
+      "fallback_caption": "For decades, pharmaceutical manufacturing ran in discrete start-stop batches: mix, hold for QC testing, granulate, hold, compress, and hold again. Continuous manufacturing replaces those stops with an integrated end-to-end production line monitored continuously by Process Analytical Technology (PAT).\n\nInline near-infrared and Raman sensors track blend uniformity, moisture, and potency in real time, automatically diverting any out-of-specification material without discarding an entire multi-ton batch. Both the FDA and EMA actively encourage continuous lines to improve quality consistency and reduce global medicine shortages.\n\nHave you encountered PAT or Quality by Design in your Industrial Pharmacy coursework yet? Tell us below.\n\n#ACUPharmaceutXHub #ACUPharmacy #IndustrialPharmacy #Pharmaceutics"
+    },
+    {
+      "bank_id": "P01-08",
+      "series_label": "PHARM FUTURE // 08",
+      "topic": "Inhaled Biologics & Dry Powder Nanocarriers for Lung Diseases",
+      "template_code": "P1_T1",
+      "photo_key": "pulmonary",
+      "photo_caption": "FIG 08 — AERODYNAMIC PARTICLE ENGINEERING (1–5 µm)",
+      "headline_html": "Delivering biologics straight <span class=\"ink\">to deep alveoli in a single breath.</span>",
+      "stat_k": "SWEET SPOT",
+      "stat_big": "1–5 µm",
+      "stat_desc": "Aerodynamic diameter determines whether inhaled powder reaches deep lung tissue instead of the throat.",
+      "takeaway_lbl": "NANO-IN-MICRO",
+      "takeaway_text": "Spray-drying nanoparticles into hollow 2–4 µm microparticles solves exhalation loss while preserving nano-scale uptake.",
+      "fallback_caption": "The human lung offers an enormous absorptive surface area, thin epithelial barrier, and direct local access for respiratory diseases — yet delivering nanoparticles there is surprisingly counterintuitive. Particles smaller than 0.5 micrometers are mostly exhaled right back out, while particles larger than 5 micrometers impact the throat.\n\nFormulation scientists solve this with nano-in-micro engineering: spray-drying or freeze-drying drug nanocarriers into low-density microparticles with an aerodynamic diameter right inside the 1 to 5 micrometer window. Once deposited on moist lung fluid, the carrier matrix dissolves and frees the nanoparticles locally.\n\nWhat excites you more in pulmonary pharmaceutics — dry powder inhalers or nebulized nanocarriers? Share below.\n\n#ACUPharmaceutXHub #ACUPharmacy #PulmonaryDelivery #Pharmaceutics"
+    }
+  ],
+  "P03": [
+    {
+      "bank_id": "P03-03",
+      "series_label": "FORMULATION 101 // CHEAT-SHEET #02",
+      "topic": "Particle Size & Polydispersity Index (PDI) Explained",
+      "template_code": "P3_T1",
+      "badge_text": "PATHWAY 03 · LEARNING 101 // CHEAT-SHEET #02",
+      "title_html": "Particle Size <span>&amp;</span> PDI",
+      "subtitle": "Two Zetasizer numbers that predict stability, uptake &amp; batch quality.",
+      "left_name": "Z-Average Size",
+      "left_metric": "10–300 nm",
+      "left_label": "HYDRODYNAMIC DIAMETER",
+      "left_facts": [
+        "<strong>Measures:</strong> Intensity-weighted mean size in liquid",
+        "<strong>Impact:</strong> Smaller size raises surface area &amp; dissolution",
+        "<strong>Target:</strong> Usually &lt; 200 nm for cellular/EPR uptake"
+      ],
+      "right_name": "PDI Value",
+      "right_metric": "< 0.30",
+      "right_label": "SIZE UNIFORMITY INDEX",
+      "right_facts": [
+        "<strong>Range:</strong> 0.0 (perfectly uniform) to 1.0 (broad/clumped)",
+        "<strong>Ideal:</strong> &lt; 0.20 monodisperse; &lt; 0.30 acceptable lipid",
+        "<strong>Red Flag:</strong> &gt; 0.50 signals aggregation or poor mixing"
+      ],
+      "exam_rule": "Great mean size with PDI 0.70 is STILL a failed batch — always report BOTH numbers together!",
+      "fallback_caption": "Save this cheat-sheet before your next Nanomedicine or Physical Pharmacy exam. Every Dynamic Light Scattering (DLS) printout gives two headline numbers that must always be read side by side: Z-average particle size and Polydispersity Index (PDI).\n\nZ-average tells you the hydrodynamic diameter of your nanoparticles in dispersion — critically shaping dissolution rate, mucosal penetration, and biological clearance. PDI tells you how uniform that population is on a scale from 0 to 1. Values below 0.20 to 0.30 indicate a tight, reproducible dispersion, whereas a PDI above 0.50 warns of multiple size peaks or early clumping.\n\nBookmark this card for your lab reports and tag a classmate prepping for practicals.\n\n#ACUPharmaceutXHub #ACUPharmacy #Formulation101 #Nanomedicine"
+    },
+    {
+      "bank_id": "P03-04",
+      "series_label": "LAB INSTRUMENTS // ZETASIZER EXPLAINED",
+      "topic": "Zetasizer (DLS & ELS) — Measuring Size, PDI & Surface Charge",
+      "template_code": "P3_T3",
+      "badge_text": "PATHWAY 03 · LAB INSTRUMENTS // ZETASIZER",
+      "spec_tag": "SPEC 03 • ACU LAB HARDWARE",
+      "inst_name": "DLS",
+      "inst_sub": "Zetasizer (Dynamic &amp; Electrophoretic Light Scattering) — profiling nanocarriers in minutes.",
+      "photo_key": "archival_lab",
+      "hud_tag": "LASER SCATTERING • SIZE, PDI & ZETA POTENTIAL",
+      "specs": [
+        {"k": "01 // SIZE & PDI", "v": "Brownian Motion", "d": "Small nanoparticles jitter faster in laser light; autocorrelation calculates size."},
+        {"k": "02 // ZETA CHARGE", "v": "±30 mV Rule", "d": "Strong positive or negative surface charge keeps droplets repelling each other."},
+        {"k": "03 // LAB TIP", "v": "Dilute Cleanly", "d": "Always filter diluent & avoid dust/bubbles—one dust speck skews intensity peaks."}
+      ],
+      "fallback_caption": "Walk into any nanomedicine formulation lab and the Zetasizer is usually the busiest benchtop instrument in the room. Using Dynamic Light Scattering (DLS) and Electrophoretic Light Scattering (ELS), it characterizes three essential nanocarrier attributes in a single cuvette.\n\nFirst, by tracking how rapidly particles diffuse via Brownian motion through a laser beam, it computes mean hydrodynamic size and PDI. Next, by applying an electric field inside a folded capillary cell, it measures Zeta potential — the surface charge that predicts whether your dispersion will resist aggregation on storage. Remember to dilute concentrated samples carefully and filter your dispersion medium so dust never distorts the scattering intensity.\n\nSave this hardware card for your characterization notes. Which instrument do you want next: DSC, XRD, or TEM?\n\n#ACUPharmaceutXHub #ACUPharmacy #Zetasizer #Pharmaceutics"
+    },
+    {
+      "bank_id": "P03-05",
+      "series_label": "FORMULATION 101 // CHEAT-SHEET #03",
+      "topic": "SLN vs. NLC — First- vs. Second-Generation Lipid Nanoparticles",
+      "template_code": "P3_T1",
+      "badge_text": "PATHWAY 03 · LEARNING 101 // CHEAT-SHEET #03",
+      "title_html": "SLN <span>vs.</span> NLC",
+      "subtitle": "Why adding liquid lipid fixes crystal expulsion in solid lipid carriers.",
+      "left_name": "SLN",
+      "left_metric": "100% Solid",
+      "left_label": "SOLID LIPID NANOPARTICLE",
+      "left_facts": [
+        "<strong>Core:</strong> Solid lipid only (e.g. Compritol, stearic acid)",
+        "<strong>Structure:</strong> Tightly ordered crystal lattice over time",
+        "<strong>Limitation:</strong> Lower drug loading &amp; possible drug expulsion"
+      ],
+      "right_name": "NLC",
+      "right_metric": "Solid + Liquid",
+      "right_label": "NANOSTRUCTURED LIPID CARRIER",
+      "right_facts": [
+        "<strong>Core:</strong> Blend of solid lipid + liquid oil (e.g. oleic acid)",
+        "<strong>Structure:</strong> Imperfect amorphous matrix with drug pockets",
+        "<strong>Advantage:</strong> Higher payload &amp; stronger long-term stability"
+      ],
+      "exam_rule": "NLC = Imperfect crystal matrix = MORE room for drug molecules &amp; LESS leakage during storage!",
+      "fallback_caption": "Both Solid Lipid Nanoparticles (SLNs) and Nanostructured Lipid Carriers (NLCs) protect poorly water-soluble drugs using biocompatible physiological lipids — so why did NLCs become the second-generation favorite in topical, oral, and nose-to-brain research?\n\nIn a pure SLN, the solid lipid gradually reorganizes into a highly ordered crystal lattice on storage, leaving very little empty space and sometimes squeezing encapsulated drug out. By blending a small fraction of liquid lipid into the solid core, NLCs deliberately introduce structural imperfections that create extra molecular pockets — boosting entrapment efficiency while minimizing shelf-life leakage.\n\nBookmark this side-by-side comparison for your Nanomedicine notes.\n\n#ACUPharmaceutXHub #ACUPharmacy #Formulation101 #LipidNanoparticles"
+    },
+    {
+      "bank_id": "P03-06",
+      "series_label": "LAB INSTRUMENTS // DSC EXPLAINED",
+      "topic": "DSC (Differential Scanning Calorimetry) — Spotting Amorphous Conversions",
+      "template_code": "P3_T3",
+      "badge_text": "PATHWAY 03 · LAB INSTRUMENTS // DSC",
+      "spec_tag": "SPEC 04 • THERMAL ANALYSIS",
+      "inst_name": "DSC",
+      "inst_sub": "Differential Scanning Calorimetry — measuring melting peaks, glass transitions &amp; drug-excipient compatibility.",
+      "photo_key": "hplc",
+      "hud_tag": "THERMOGRAM • MELTING ENDOTHERM & CRYSTALLINITY",
+      "specs": [
+        {"k": "01 // SHARP PEAK", "v": "Crystalline Drug", "d": "A sharp endothermic melting peak confirms intact crystalline structure."},
+        {"k": "02 // PEAK GONE", "v": "Amorphous / Trapped", "d": "Disappearance in nanocarriers shows molecular dispersion inside the matrix."},
+        {"k": "03 // COMPATIBILITY", "v": "Excipient Check", "d": "Unexpected peak shifts warn of chemical or physical incompatibilities early."}
+      ],
+      "fallback_caption": "Whenever you read a solid dispersion, lyophilized tablet, or nanoparticle formulation paper, you will almost certainly see a Differential Scanning Calorimetry (DSC) thermogram. Here is how to read it in thirty seconds.\n\nDSC heats your tiny sealed sample pan alongside an empty reference pan at a constant rate and measures heat flow. A pure crystalline drug produces a sharp downward melting endotherm at its characteristic melting point. When that drug is successfully dispersed molecularly inside a polymer or lipid nanocarrier in an amorphous state, that sharp melting peak disappears or broadens dramatically — confirming loss of crystallinity and supporting faster dissolution.\n\nSave this thermal analysis card for exams and thesis defenses.\n\n#ACUPharmaceutXHub #ACUPharmacy #DSC #Pharmaceutics"
+    },
+    {
+      "bank_id": "P03-07",
+      "series_label": "FORMULATION 101 // CHEAT-SHEET #04",
+      "topic": "Zero-Order vs. First-Order vs. Higuchi Release Kinetics",
+      "template_code": "P3_T1",
+      "badge_text": "PATHWAY 03 · LEARNING 101 // CHEAT-SHEET #04",
+      "title_html": "Zero-Order <span>vs.</span> Higuchi",
+      "subtitle": "Decoding how your dosage form releases drug over time.",
+      "left_name": "Zero-Order",
+      "left_metric": "Q = Q₀ + k₀t",
+      "left_label": "CONSTANT RATE RELEASE",
+      "left_facts": [
+        "<strong>Rate:</strong> Same mg released per hour regardless of dose left",
+        "<strong>Plot:</strong> Cumulative % released vs. Time (straight line)",
+        "<strong>Examples:</strong> Osmotic pumps &amp; ideal transdermal patches"
+      ],
+      "right_name": "Higuchi Model",
+      "right_metric": "Q = kₕ · √t",
+      "right_label": "DIFFUSION-CONTROLLED MATRIX",
+      "right_facts": [
+        "<strong>Rate:</strong> Slows progressively as diffusion path lengthens",
+        "<strong>Plot:</strong> Cumulative % released vs. Square Root of Time (√t)",
+        "<strong>Examples:</strong> Insoluble matrix tablets &amp; many gels/patches"
+      ],
+      "exam_rule": "Use Korsmeyer–Peppas slope (n) to separate Fickian diffusion (n ≤ 0.45) from anomalous transport!",
+      "fallback_caption": "In vitro dissolution curves are more than pretty graphs — fitting them to mathematical release models reveals the physical mechanism governing how your medicine escapes its carrier.\n\nZero-order kinetics is the gold standard for sustained delivery because the dosage form releases an equal amount of drug per unit time (plotting straight against t), keeping plasma levels remarkably steady. In matrix tablets and semi-solid gels, release often follows the Higuchi diffusion model (plotting straight against the square root of time, √t) as drug molecules travel deeper diffusion paths out of the carrier.\n\nSave this release-kinetics card before Biopharmaceutics exams and lab kinetics analysis.\n\n#ACUPharmaceutXHub #ACUPharmacy #Biopharmaceutics #ReleaseKinetics"
+    },
+    {
+      "bank_id": "P03-08",
+      "series_label": "FORMULATION 101 // CHEAT-SHEET #05",
+      "topic": "Entrapment Efficiency (%EE) vs. Drug Loading (%DL)",
+      "template_code": "P3_T1",
+      "badge_text": "PATHWAY 03 · LEARNING 101 // CHEAT-SHEET #05",
+      "title_html": "EE% <span>vs.</span> DL%",
+      "subtitle": "Why 95% entrapment efficiency can still mean a tiny dose per milligram.",
+      "left_name": "Entrapment (EE%)",
+      "left_metric": "Trapped / Total Drug",
+      "left_label": "PROCESS CAPTURE RATIO",
+      "left_facts": [
+        "<strong>Formula:</strong> (Loaded Drug ÷ Initial Drug Added) × 100",
+        "<strong>Tells You:</strong> How much added drug was NOT wasted",
+        "<strong>Caveat:</strong> High EE% is easy if you add very little drug"
+      ],
+      "right_name": "Drug Loading (DL%)",
+      "right_metric": "Trapped / Total Carrier",
+      "right_label": "PAYLOAD CONCENTRATION",
+      "right_facts": [
+        "<strong>Formula:</strong> (Loaded Drug ÷ Total Nanoparticle Weight) × 100",
+        "<strong>Tells You:</strong> How much carrier mass a patient must receive",
+        "<strong>Reality:</strong> Many nanocarriers sit around 5–15% DL"
+      ],
+      "exam_rule": "EE% measures manufacturing efficiency; DL% determines clinical dose feasibility. Always calculate both!",
+      "fallback_caption": "One of the most common mistakes in postgraduate proposals and student journal clubs is celebrating 95 percent Entrapment Efficiency (EE%) without checking Drug Loading (DL%).\n\nEntrapment Efficiency divides the mass of encapsulated drug by the total drug you initially put into the batch — telling you how little active ingredient went to waste. Drug Loading divides encapsulated drug by the total weight of nanoparticles (drug plus lipids or polymers). If DL% is only 1 percent, delivering a 100 mg clinical dose would require administering 10 grams of nanocarrier.\n\nSave this formula reminder before your next formulation calculation or thesis defense.\n\n#ACUPharmaceutXHub #ACUPharmacy #Formulation101 #Nanocarriers"
+    }
+  ],
+  "P04": [
+    {
+      "bank_id": "P04-03",
+      "series_label": "STUDENT CORNER // QUIZ #03",
+      "topic": "Dosage Form Quiz: Solution vs. Suspension vs. Emulsion",
+      "template_code": "P4_T1",
+      "quiz_tag": "PATHWAY 04 · STUDENT CORNER // QUIZ #03",
+      "series_meta": "DOSAGE FORM BASICS • ACU",
+      "prompt_size": 58,
+      "prompt_html": "A liquid oral product <span>separates into two liquid layers</span> on standing. What is it?",
+      "context_line": "Identify the dispersed system showing creaming / phase separation:",
+      "options": [
+        {"letter": "A", "title": "True Solution", "sub": "Molecularly dissolved single-phase homogeneous liquid."},
+        {"letter": "B", "title": "Coarse Suspension", "sub": "Insoluble solid drug particles dispersed in a vehicle."},
+        {"letter": "C", "title": "Liquid Emulsion", "sub": "Two immiscible liquids stabilized by an emulsifying agent."},
+        {"letter": "D", "title": "Aromatic Elixir", "sub": "Clear hydroalcoholic sweetened single-phase solution."}
+      ],
+      "cta_text": "Drop A, B, C, or D in the comments — plus name the instability!",
+      "cta_hash": "#PHARMQUIZ",
+      "fallback_caption": "Student Corner Quiz 03 for first- through fifth-year pharmacy students: you pick up an oral liquid formulation from the stability shelf and notice two distinct liquid layers forming at the top and bottom.\n\nWhich pharmaceutical dosage form are you looking at — and bonus points if you can name the difference between reversible creaming and irreversible cracking in the comments!\n\nDrop A, B, C, or D below and challenge a classmate.\n\n#ACUPharmaceutXHub #ACUPharmacy #PharmQuiz #PhysicalPharmacy"
+    },
+    {
+      "bank_id": "P04-04",
+      "series_label": "STUDENT CORNER // QUIZ #04",
+      "topic": "Dissolution Challenge: Why Sink Conditions Matter",
+      "template_code": "P4_T1",
+      "quiz_tag": "PATHWAY 04 · STUDENT CORNER // QUIZ #04",
+      "series_meta": "BIOPHARMACEUTICS • ACU",
+      "prompt_size": 58,
+      "prompt_html": "Why must USP dissolution tests maintain <span>sink conditions</span>?",
+      "context_line": "Select the accurate biopharmaceutics definition of sink conditions:",
+      "options": [
+        {"letter": "A", "title": "Medium Volume ≥ 3–10× Sat.", "sub": "Enough medium so drug saturation never artificially slows release."},
+        {"letter": "B", "title": "Tablet Must Sink Fast", "sub": "Preventing dosage forms from floating on the basket."},
+        {"letter": "C", "title": "Keep pH Strictly Neutral", "sub": "Running every oral test exclusively in pH 7.4 buffer."},
+        {"letter": "D", "title": "Zero Stirring / Paddle Off", "sub": "Letting drug diffuse statically without agitation."}
+      ],
+      "cta_text": "Comment A, B, C, or D — bonus: how do you maintain sink for insoluble drugs?",
+      "cta_hash": "#PHARMQUIZ",
+      "fallback_caption": "Student Corner Quiz 04: every Biopharmaceutics and dissolution protocol insists on maintaining sink conditions — yet it is one of the most frequently misunderstood terms in practical exams.\n\nRead all four options carefully and pick the true pharmacopeial reason behind sink conditions. Bonus question for senior students and postgrads: what safe additive is often added to the dissolution medium when testing a poorly water-soluble BCS Class II drug?\n\nDrop A, B, C, or D in the comments below.\n\n#ACUPharmaceutXHub #ACUPharmacy #PharmQuiz #Biopharmaceutics"
+    },
+    {
+      "bank_id": "P04-05",
+      "series_label": "STUDENT CORNER // QUIZ #05",
+      "topic": "Tableting Defect Challenge: Capping & Lamination",
+      "template_code": "P4_T1",
+      "quiz_tag": "PATHWAY 04 · STUDENT CORNER // QUIZ #05",
+      "series_meta": "INDUSTRIAL PHARMACY • ACU",
+      "prompt_size": 58,
+      "prompt_html": "Your compressed tablets <span>split cleanly off at the top crown</span> right out of the die. Why?",
+      "context_line": "Identify this classic tablet defect and its primary root cause:",
+      "options": [
+        {"letter": "A", "title": "Mottling — Dye Migration", "sub": "Uneven surface color from wet drying migration."},
+        {"letter": "B", "title": "Capping — Air Entrapment", "sub": "Trapped air & excess fines causing elastic recovery split."},
+        {"letter": "C", "title": "Sticking — Excess Moisture", "sub": "Granules adhering tightly to punch face engravings."},
+        {"letter": "D", "title": "Picking — Worn Die Wall", "sub": "Small letters lifting out of embossed punch tips."}
+      ],
+      "cta_text": "Drop A, B, C, or D in the comments — plus 1 fix you'd try on the press!",
+      "cta_hash": "#PHARMQUIZ",
+      "fallback_caption": "Student Corner Quiz 05 — Industrial Pharmacy Edition: you are supervising a rotary tablet press run when freshly ejected tablets suddenly lose their upper horizontal cap cleanly right after compression.\n\nWhich classic tablet manufacturing defect is occurring, and what is the primary physical mechanism behind it? Bonus points if you comment one practical adjustment (speed, fines, pre-compression, or binder) that fixes it on the production floor.\n\nComment A, B, C, or D below.\n\n#ACUPharmaceutXHub #ACUPharmacy #PharmQuiz #IndustrialPharmacy"
+    },
+    {
+      "bank_id": "P04-06",
+      "series_label": "STUDENT CORNER // QUIZ #06",
+      "topic": "Sterile Dosage Forms: Freeze-Drying (Lyophilization) Cryoprotectants",
+      "template_code": "P4_T1",
+      "quiz_tag": "PATHWAY 04 · STUDENT CORNER // QUIZ #06",
+      "series_meta": "LYOPHILIZATION • ACU",
+      "prompt_size": 58,
+      "prompt_html": "Why do formulators add <span>mannitol or trehalose</span> before freeze-drying nanocarriers?",
+      "context_line": "Choose the main protective function of cryoprotectants during lyophilization:",
+      "options": [
+        {"letter": "A", "title": "Prevent Aggregation & Fusion", "sub": "Form a glassy matrix spacing nanoparticles apart during ice removal."},
+        {"letter": "B", "title": "Raise Boiling Point", "sub": "Speed up liquid evaporation inside the oven."},
+        {"letter": "C", "title": "Act as Antimicrobial Preservative", "sub": "Sterilize the vial without terminal filtration."},
+        {"letter": "D", "title": "Increase Drug Lipophilicity", "sub": "Shift logP upward to help membrane binding."}
+      ],
+      "cta_text": "Drop A, B, C, or D in the comments — what happens if you skip it?",
+      "cta_hash": "#PHARMQUIZ",
+      "fallback_caption": "Student Corner Quiz 06: freeze-drying (lyophilization) extends the shelf life of sensitive liposomes, polymeric nanoparticles, and biologics — yet freezing a nanosuspension bare without protective sugars almost always ruins redispersion.\n\nWhy are sugars like trehalose, sucrose, or mannitol added before freezing? Pick the right formulation mechanism from A, B, C, or D and drop your answer in the comments.\n\n#ACUPharmaceutXHub #ACUPharmacy #PharmQuiz #Lyophilization"
+    },
+    {
+      "bank_id": "P04-07",
+      "series_label": "STUDENT CORNER // QUIZ #07",
+      "topic": "HLB Scale Quiz: Choosing an O/W Emulsifier",
+      "template_code": "P4_T1",
+      "quiz_tag": "PATHWAY 04 · STUDENT CORNER // QUIZ #07",
+      "series_meta": "SURFACTANTS & HLB • ACU",
+      "prompt_size": 58,
+      "prompt_html": "You need a stable <span>Oil-in-Water (O/W)</span> cream. Which HLB surfactant range fits best?",
+      "context_line": "Apply Griffin's Hydrophilic–Lipophilic Balance (HLB) scale:",
+      "options": [
+        {"letter": "A", "title": "HLB 1 – 3", "sub": "Strong lipophilic antifoaming agents."},
+        {"letter": "B", "title": "HLB 3 – 6", "sub": "Water-in-Oil (W/O) emulsifiers like Span 80."},
+        {"letter": "C", "title": "HLB 8 – 16", "sub": "Oil-in-Water (O/W) emulsifiers like Tween 80."},
+        {"letter": "D", "title": "HLB 0.5 Only", "sub": "Pure non-polar mineral hydrocarbon phase."}
+      ],
+      "cta_text": "Comment A, B, C, or D — bonus: what is Tween 80's exact HLB?",
+      "cta_hash": "#PHARMQUIZ",
+      "fallback_caption": "Student Corner Quiz 07: Griffin's HLB scale shows up everywhere from Physical Pharmacy midterms to real cosmetic and pharmaceutical emulsion benches.\n\nIf you are formulating a washable Oil-in-Water (O/W) topical cream, which surfactant HLB range belongs in your beaker? Drop A, B, C, or D in the comments — and bonus credit if you remember Tween 80's classic HLB number.\n\n#ACUPharmaceutXHub #ACUPharmacy #PharmQuiz #PhysicalPharmacy"
+    },
+    {
+      "bank_id": "P04-08",
+      "series_label": "STUDENT CORNER // QUIZ #08",
+      "topic": "Analytical Characterization Quiz: DSC vs. XRD vs. FTIR",
+      "template_code": "P4_T1",
+      "quiz_tag": "PATHWAY 04 · STUDENT CORNER // QUIZ #08",
+      "series_meta": "CHARACTERIZATION • ACU",
+      "prompt_size": 58,
+      "prompt_html": "You want to check if <span>new chemical bonds</span> formed between drug and polymer. Which tool?",
+      "context_line": "Match the characterization question to the right analytical instrument:",
+      "options": [
+        {"letter": "A", "title": "FTIR Spectroscopy", "sub": "Detects functional-group vibrations & hydrogen bonding shifts."},
+        {"letter": "B", "title": "Viscometer Only", "sub": "Measures shear stress and rheological flow behavior."},
+        {"letter": "C", "title": "Friability Tester", "sub": "Evaluates mechanical tablet chipping during tumbling."},
+        {"letter": "D", "title": "Sieve Shaker", "sub": "Separates coarse granule size fractions mechanically."}
+      ],
+      "cta_text": "Comment A, B, C, or D — which peak shift do you inspect first?",
+      "cta_hash": "#PHARMQUIZ",
+      "fallback_caption": "Student Corner Quiz 08: before scaling up a new drug-polymer solid dispersion, tablet granulation, or polymeric nanocarrier, formulation scientists must confirm there is no destructive chemical interaction altering the active drug's core functional groups.\n\nReview the four laboratory instruments on the card carefully. Which analytical technique directly fingerprints functional-group vibrations, hydroxyl stretches, carbonyl bands, and hydrogen-bonding shifts when you compare pure drug against a physical mixture and the final formulation?\n\nDrop A, B, C, or D in the comments along with the wavenumber region you inspect first.\n\n#ACUPharmaceutXHub #ACUPharmacy #PharmQuiz #PharmaceuticalAnalysis"
+    }
+  ],
+  "P05": [
+    {
+      "bank_id": "P05-03",
+      "series_label": "RESEARCH SKILLS // PLAYBOOK #03",
+      "topic": "What Is a DOI, Impact Factor & Quartile (Q1–Q4)?",
+      "template_code": "P5_T1",
+      "playbook_tag": "PATHWAY 05 · CAREER & SKILLS // PLAYBOOK 03",
+      "headline_size": 58,
+      "headline_html": "Decode <span>DOI, Impact Factor &amp; Q1–Q4</span> in 60 seconds.",
+      "steps": [
+        {"num": "01", "title": "DOI = Permanent Paper Fingerprint", "desc": "A Digital Object Identifier links to an article permanently even if websites change."},
+        {"num": "02", "title": "Impact Factor (IF) = 2-Year Citation Average", "desc": "Measures average citations to recent articles in a journal — varies sharply by field."},
+        {"num": "03", "title": "Quartiles (Q1–Q4) = Rank Inside a Field", "desc": "Q1 means top 25% of journals in its exact subject category (e.g. Pharmacology/Pharmaceutics)."},
+        {"num": "04", "title": "Always Judge the Study, Not Just the Metric", "desc": "Verify experimental controls, reproducibility, and ethics—never rely on IF alone."}
+      ],
+      "pro_tip": "Never compare an IF across two different scientific disciplines—always check the subject Quartile first.",
+      "fallback_caption": "When students start writing graduation projects or reading faculty research highlights, terms like DOI, Impact Factor, and Q1 pop up everywhere — often without a clear explanation of what they actually measure.\n\nA DOI is a permanent link that resolves to the official published record forever. Impact Factor reflects a journal's two-year average citation count, whereas Quartiles (Q1 to Q4) rank journals fairly within their own subject field so pharmaceutics is not compared blindly against clinical oncology. Most importantly, metrics are a starting filter — rigorous methods and honest data always come first.\n\nSave this quick academic literacy card for your next research seminar.\n\n#ACUPharmaceutXHub #ACUPharmacy #ResearchSkills #AcademicLiteracy"
+    },
+    {
+      "bank_id": "P05-04",
+      "series_label": "RESEARCH SKILLS // PLAYBOOK #04",
+      "topic": "Design of Experiments (DoE) in Pharmaceutics — 4-Step Starter",
+      "template_code": "P5_T1",
+      "playbook_tag": "PATHWAY 05 · CAREER & SKILLS // PLAYBOOK 04",
+      "headline_size": 58,
+      "headline_html": "Why <span>Design of Experiments</span> beats one-factor-at-a-time.",
+      "steps": [
+        {"num": "01", "title": "Define Critical Factors (X) & Responses (Y)", "desc": "Pick key inputs (lipid %, surfactant %, sonication) & measurable outputs (size, PDI, EE%)."},
+        {"num": "02", "title": "Choose Box–Behnken or Central Composite", "desc": "Response Surface designs map interactions in 15–20 runs instead of 80+ guesses."},
+        {"num": "03", "title": "Check R², Adjusted R² & Lack of Fit", "desc": "Ensure Adjusted and Predicted R² sit within 0.2 of each other before trusting predictions."},
+        {"num": "04", "title": "Run a Real Wet-Lab Checkpoint Batch", "desc": "Always prepare the software-predicted optimum and compare actual vs. predicted error (<10%)."}
+      ],
+      "pro_tip": "DoE software never replaces wet-lab validation—your checkpoint batch proves the model truly works.",
+      "fallback_caption": "Changing one excipient at a time (OFAT) misses factor interactions and wastes weeks of laboratory reagents. That is why modern pharmaceutics labs and FDA Quality by Design guidelines rely on Design of Experiments (DoE).\n\nWhether you use Box–Behnken, Central Composite, or D-optimal mixture designs, four disciplined steps make your optimization publishable: select meaningful independent variables and responses, capture factor interactions systematically, audit Adjusted versus Predicted R² alongside Lack of Fit, and always validate the predicted optimal formula at the bench.\n\nSave this DoE roadmap if you are planning a graduation or MSc formulation study.\n\n#ACUPharmaceutXHub #ACUPharmacy #QualityByDesign #ResearchSkills"
+    },
+    {
+      "bank_id": "P05-05",
+      "series_label": "CAREER // PLAYBOOK #05",
+      "topic": "5 High-Impact Career Paths in Pharmaceutics & Pharma Technology",
+      "template_code": "P5_T1",
+      "playbook_tag": "PATHWAY 05 · CAREER & SKILLS // PLAYBOOK 05",
+      "headline_size": 58,
+      "headline_html": "Where a <span>Pharmaceutics</span> mindset can take your career.",
+      "steps": [
+        {"num": "01", "title": "Formulation R&D Scientist", "desc": "Design generic & novel tablets, injectables, topicals, and nanocarriers from lab to pilot."},
+        {"num": "02", "title": "Quality Assurance & Regulatory Affairs (CMC)", "desc": "Author CTD Module 3 dossiers, stability specs & bioequivalence filings for EDA/FDA/EMA."},
+        {"num": "03", "title": "Industrial Production & Technology Transfer", "desc": "Scale formulas safely from 500 g lab batches to commercial high-speed lines."},
+        {"num": "04", "title": "Academic Research & Postgraduate Teaching", "desc": "Pursue MSc/PhD studies in drug delivery, nanomedicine, and next-gen biopharmaceutics."}
+      ],
+      "pro_tip": "Pair strong pharmaceutics fundamentals with hands-on HPLC, dissolution, and GMP documentation skills early.",
+      "fallback_caption": "Many pharmacy students think pharmaceutics lives only inside university compounding labs — in reality, it powers some of the fastest-growing technical careers across the pharmaceutical industry in Egypt and globally.\n\nFrom Formulation R&D and Technology Transfer to Chemistry, Manufacturing, and Controls (CMC) Regulatory Affairs and Postgraduate Research, pharmacists who understand dosage form engineering, stability, and bioequivalence stand out immediately in interviews.\n\nWhich of these four paths interests you most right now? Share your goal in the comments.\n\n#ACUPharmaceutXHub #ACUPharmacy #PharmacyCareers #Pharmaceutics"
+    },
+    {
+      "bank_id": "P05-06",
+      "series_label": "RESEARCH SKILLS // PLAYBOOK #06",
+      "topic": "How to Write a Crisp Scientific Abstract (4-Sentence Architecture)",
+      "template_code": "P5_T1",
+      "playbook_tag": "PATHWAY 05 · CAREER & SKILLS // PLAYBOOK 06",
+      "headline_size": 58,
+      "headline_html": "Write a publication-ready <span>scientific abstract</span> cleanly.",
+      "steps": [
+        {"num": "01", "title": "State the Clinical/Formulation Problem (1–2 lines)", "desc": "Open directly with the exact solubility, stability, or targeting gap—zero filler."},
+        {"num": "02", "title": "Summarize Carrier & Methods Precisely", "desc": "Name the dosage form, preparation technique, optimization design, and test model."},
+        {"num": "03", "title": "Report Concrete Quantitative Results", "desc": "Include exact numbers (size, EE%, release fold-change, bioavailability boost) with stats."},
+        {"num": "04", "title": "Close With an Honest, Grounded Takeaway", "desc": "Match your conclusion strictly to preclinical vs. clinical scope without exaggeration."}
+      ],
+      "pro_tip": "Write the abstract LAST—after your tables, statistics, and figures are completely finalized.",
+      "fallback_caption": "Editors, conference reviewers, and busy scientists often decide whether to read your entire study based solely on your 250-word abstract. Treating it as a structured four-part argument makes your writing sharper immediately.\n\nLead directly with the formulation problem, summarize the carrier and experimental model concisely, put your strongest quantitative metrics front and center, and close with a conclusion proportioned honestly to your evidence. Writing the abstract last ensures every number matches your final results tables.\n\nSave this checklist before submitting your graduation abstract or conference poster.\n\n#ACUPharmaceutXHub #ACUPharmacy #ScientificWriting #ResearchSkills"
+    },
+    {
+      "bank_id": "P05-07",
+      "series_label": "RESEARCH SKILLS // PLAYBOOK #07",
+      "topic": "Starting an MSc or PhD in Pharmaceutics: 4 Practical First Steps",
+      "template_code": "P5_T1",
+      "playbook_tag": "PATHWAY 05 · CAREER & SKILLS // PLAYBOOK 07",
+      "headline_size": 58,
+      "headline_html": "Thinking about an <span>MSc or PhD</span>? Start with these 4 moves.",
+      "steps": [
+        {"num": "01", "title": "Audit Your Department's Active Research Labs", "desc": "Read recent papers by faculty mentors to align your interests with real lab capabilities."},
+        {"num": "02", "title": "Map a Narrow, Solvable Formulation Gap", "desc": "Focus on one drug + one barrier + one testable delivery hypothesis rather than a broad topic."},
+        {"num": "03", "title": "Verify Analytical & Assay Feasibility Early", "desc": "Confirm HPLC/UV methods, excipient sourcing, and ethics approvals before ordering materials."},
+        {"num": "04", "title": "Build a Reproducible Digital Lab Notebook", "desc": "Log batch codes, raw chromatograms, and literature references cleanly from Week 1."}
+      ],
+      "pro_tip": "A clear, well-scoped research question beats an overly ambitious proposal that stalls on unavailable assays.",
+      "fallback_caption": "Transitioning from undergraduate pharmacy exams to independent MSc or PhD research is a big mindset shift — you move from memorizing established answers to designing experiments that test new hypotheses.\n\nStarting smart saves months of rework: read recent faculty publications to see active research tracks, narrow your proposal to a sharp formulation gap, verify analytical assay feasibility early, and organize your raw data cleanly from day one.\n\nAre you considering postgraduate studies in Pharmaceutics? Let us know what questions you have in the comments.\n\n#ACUPharmaceutXHub #ACUPharmacy #PostgraduateResearch #Pharmaceutics"
+    },
+    {
+      "bank_id": "P05-08",
+      "series_label": "RESEARCH SKILLS // PLAYBOOK #08",
+      "topic": "How to Interpret an FTIR Spectrum Without Guessing",
+      "template_code": "P5_T1",
+      "playbook_tag": "PATHWAY 05 · CAREER & SKILLS // PLAYBOOK 08",
+      "headline_size": 58,
+      "headline_html": "Read an <span>FTIR spectrum</span> step by step without guessing.",
+      "steps": [
+        {"num": "01", "title": "Check Diagnostic Region First (4000–1500 cm⁻¹)", "desc": "Spot broad O–H/N–H stretches (~3300) and sharp C=O carbonyl bands (~1700 cm⁻¹)."},
+        {"num": "02", "title": "Compare Pure Drug vs. Physical Mixture", "desc": "A simple 1:1 physical mixture is your baseline control showing both sets of peaks."},
+        {"num": "03", "title": "Inspect Final Formulation for Peak Retention", "desc": "Intact characteristic drug peaks confirm chemical compatibility inside the carrier."},
+        {"num": "04", "title": "Spot Broadening vs. Disappearance Carefully", "desc": "Mild broadening suggests H-bonding/encapsulation; brand-new peaks signal reaction."}
+      ],
+      "pro_tip": "Never skip the 1:1 physical mixture spectrum—it separates benign dilution from genuine chemical incompatibility.",
+      "fallback_caption": "FTIR spectra look intimidating at first glance, yet a disciplined four-step scan lets any pharmacy student evaluate drug-excipient compatibility accurately.\n\nFocus first on the diagnostic region above 1500 cm⁻¹ where hydroxyl, amine, and carbonyl bands stand out clearly, always compare your pure drug against a 1:1 physical mixture baseline, and distinguish mild hydrogen-bonding shifts from unexpected peak formation. Including that physical mixture control is what separates clear analytical proof from guesswork.\n\nSave this FTIR workflow for your practical characterization labs.\n\n#ACUPharmaceutXHub #ACUPharmacy #FTIR #PharmaceuticalAnalysis"
+    }
+  ],
+  "P06": [
+    {
+      "bank_id": "P06-03",
+      "series_label": "DEPARTMENT HIGHLIGHTS // MENTORSHIP",
+      "topic": "Inside ACU Pharmaceutics: Bridging Lectures & Real Bench Science",
+      "template_code": "P6_T2",
+      "badge_text": "PATHWAY 06 · DEPARTMENT HIGHLIGHTS",
+      "sub_tag": "TEACHING & MENTORSHIP",
+      "photo_key": "desk",
+      "loc_stamp": "FACULTY OF PHARMACY • AHRAM CANADIAN UNIVERSITY",
+      "headline": "Every great formulator starts with curiosity at the bench.",
+      "body_text": "From undergraduate compounding exercises to MSc and PhD drug delivery studies, our 25-member department supports students at every stage of their pharmacy training.",
+      "fallback_caption": "Behind every clear lecture slide and every Q1 publication from our department is daily mentorship between professors, assistant lecturers, teaching assistants, and curious ACU pharmacy students.\n\nWhether a student is learning emulsion stability for the first time or troubleshooting a nanocarrier dissolution profile for a graduation project, the Department of Pharmaceutics and Pharmaceutical Technology is committed to hands-on scientific training rooted in evidence and academic integrity.\n\nWhat was the first pharmaceutics lab experiment that made formulation science click for you? Share your memory in the comments.\n\n#ACUPharmaceutXHub #ACUPharmacy #AhramCanadianUniversity #PharmacyEducation"
+    },
+    {
+      "bank_id": "P06-04",
+      "series_label": "DEPARTMENT HIGHLIGHTS // RESEARCH CULTURE",
+      "topic": "105+ Peer-Reviewed Papers & Counting: ACU Pharmaceutics Research Footprint",
+      "template_code": "P6_T2",
+      "badge_text": "PATHWAY 06 · RESEARCH FOOTPRINT",
+      "sub_tag": "ACU PHARMACEUTICS",
+      "photo_key": "nci",
+      "loc_stamp": "DRUG DELIVERY & NANOTECHNOLOGY • ACU",
+      "headline": "Over 105 published studies driving drug delivery innovation at ACU.",
+      "body_text": "Our faculty research spans green nanomedicine, inhalable chitosomes, nose-to-brain nanovesicles, transdermal carriers, and colon-targeted capsules published in leading Q1 & Q2 journals.",
+      "fallback_caption": "Across more than 105 peer-reviewed publications — including joint multi-author collaborations across our department — ACU Pharmaceutics faculty are tackling real formulation hurdles from pulmonary hypertension and neurodegenerative disorders to targeted oncology and antifungal delivery.\n\nThrough ACU PharmaceutX Hub, our non-commercial Scientific Magazine brings these discoveries directly to undergraduate students, postgraduate researchers, alumni, and scientific peers in clear, accessible formats every month.\n\nWhich research area in our department would you like us to spotlight next? Let us know below.\n\n#ACUPharmaceutXHub #ACUPharmacy #AhramCanadianUniversity #DrugDelivery"
+    },
+    {
+      "bank_id": "P06-05",
+      "series_label": "SCIENTIFIC MAGAZINE // ISSUE 02 CALL",
+      "topic": "Quarterly Scientific Magazine — Open Call for Student & Faculty Highlights",
+      "template_code": "P6_T2",
+      "badge_text": "PATHWAY 06 · SCIENTIFIC MAGAZINE",
+      "sub_tag": "COMMUNITY & ARCHIVE",
+      "photo_key": "wellcome",
+      "loc_stamp": "ACU PHARMACEUTX HUB • QUARTERLY ARCHIVE",
+      "headline": "Building a lasting departmental archive for students and scholars.",
+      "body_text": "Each quarterly edition curates our best research summaries, study cheat-sheets, instrument guides, and standout student graduation work into one permanent digital issue.",
+      "fallback_caption": "Social media feeds move fast, which is why ACU PharmaceutX Hub pairs twice-weekly Facebook science posts with our quarterly digital Scientific Magazine archive.\n\nEvery quarter, we bring together the department's featured peer-reviewed publications, saveable student cheat-sheets, laboratory instrument breakdowns, and standout student projects into a structured departmental issue designed to serve ACU students and alumni year-round.\n\nHave a graduation project highlight, scientific topic request, or workshop idea for our upcoming issue? Share it in the comments.\n\n#ACUPharmaceutXHub #ACUPharmacy #AhramCanadianUniversity #Pharmaceutics"
+    },
+    {
+      "bank_id": "P06-06",
+      "series_label": "DEPARTMENT HIGHLIGHTS // COLLABORATION",
+      "topic": "Joint Research & Scientific Collaboration Across Pharmaceutics",
+      "template_code": "P6_T2",
+      "badge_text": "PATHWAY 06 · COLLABORATION",
+      "sub_tag": "INTERDISCIPLINARY SCIENCE",
+      "photo_key": "students",
+      "loc_stamp": "PHARMACEUTICS DEPT. • AHRAM CANADIAN UNIVERSITY",
+      "headline": "Stronger science happens when labs think and publish together.",
+      "body_text": "Many of our highest-impact Q1 publications unite two or three ACU Pharmaceutics faculty members alongside clinical, analytical, and international research collaborators.",
+      "fallback_caption": "Modern pharmaceutical technology rarely succeeds in isolation — turning an active molecule into a safe, stable, bioavailable medicine demands formulation scientists, analytical chemists, pharmacologists, and clinicians working side by side.\n\nAcross our department, collaborative multi-author studies regularly combine complementary expertise in nanotechnology, Quality by Design, polymer science, and biopharmaceutics, giving postgraduate students richer mentorship and stronger experimental rigor.\n\nTag a lab partner or research teammate who makes bench work better every week.\n\n#ACUPharmaceutXHub #ACUPharmacy #AhramCanadianUniversity #ScientificCollaboration"
+    }
+  ]
+}

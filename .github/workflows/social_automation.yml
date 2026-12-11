@@ -10,6 +10,9 @@ on:
     # Safe Facebook comment polling every 4 hours at :17 past the hour (never on-the-hour)
     - cron: "17 */4 * * *"
 
+  issue_comment:
+    types: [created]
+
   workflow_dispatch:
     inputs:
       mode:
@@ -22,17 +25,84 @@ on:
           - publish
           - comments
           - approve_pending
+          - prepare_next_batch
 
 permissions:
   contents: write
+  issues: write
 
 concurrency:
   group: acu-pharmaceutx-facebook
   cancel-in-progress: false
 
 jobs:
+  # ===========================================================================
+  # 1. ONE-REPLY PHONE/EMAIL APPROVAL VIA GITHUB ISSUE COMMENT (OWNER ONLY)
+  # ===========================================================================
+  approve_from_issue_reply:
+    name: Approve 12-Post Batch From Owner Issue Reply
+    if: >-
+      github.event_name == 'issue_comment' &&
+      !github.event.issue.pull_request &&
+      github.event.issue.state == 'open' &&
+      github.event.comment.author_association == 'OWNER' &&
+      startsWith(github.event.issue.title, '[Batch ') &&
+      contains(format(' {0} ', github.event.comment.body), 'approve') &&
+      !contains(format(' {0} ', github.event.comment.body), 'reject') &&
+      !contains(format(' {0} ', github.event.comment.body), 'hold')
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install Python dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+
+      - name: Validate & approve all PENDING_APPROVAL posts
+        run: |
+          python src/approve_weekly.py --all-pending
+          python src/sync_schedule.py
+
+      - name: Commit approved batch back to main
+        run: |
+          git config user.name "ACU PharmaceutX Bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add weekly_editorial_queue.csv acu_pharmaceutics_queue.xlsx
+          if ! git diff --cached --quiet; then
+            git commit -m "chore(approve): owner approved next 12-post batch via GitHub Issue #${{ github.event.issue.number }}"
+            git push
+          fi
+
+      - name: Confirm approval and close reminder issue
+        uses: actions/github-script@v7
+        with:
+          script: |
+            await github.rest.issues.createComment({
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              issue_number: context.issue.number,
+              body: "✅ **Approved & Live in Cloud Queue!**\n\nAll 12 posts in this batch passed validation and are now marked `APPROVED` in `weekly_editorial_queue.csv`. GitHub Actions will continue publishing automatically every **Monday & Thursday (7:00–8:30 PM Cairo time + 7–38 min jitter)** with zero PC needed.\n\nI will automatically prepare the following 12-post batch and open a new reminder issue 1 week before this batch finishes."
+            });
+            await github.rest.issues.update({
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              issue_number: context.issue.number,
+              state: "closed"
+            });
+
+  # ===========================================================================
+  # 2. MANUAL ONE-CLICK APPROVE BUTTON (GITHUB MOBILE / ACTIONS UI)
+  # ===========================================================================
   approve_weekly_batch:
-    name: Approve Pending 6-Pathway Weekly Posts (Phone/Web Trigger)
+    name: Approve Pending 6-Pathway Weekly Posts (Actions UI Trigger)
     if: github.event_name == 'workflow_dispatch' && inputs.mode == 'approve_pending'
     runs-on: ubuntu-latest
     timeout-minutes: 10
@@ -45,24 +115,29 @@ jobs:
         with:
           python-version: "3.12"
 
-      - name: Install lightweight dependencies
+      - name: Install Python dependencies
         run: |
           python -m pip install --upgrade pip
           pip install -r requirements.txt
 
       - name: Validate & approve PENDING_APPROVAL weekly posts
-        run: python src/approve_weekly.py --all-pending
+        run: |
+          python src/approve_weekly.py --all-pending
+          python src/sync_schedule.py
 
       - name: Commit approved status back to repository
         run: |
           git config user.name "ACU PharmaceutX Bot"
           git config user.email "actions@users.noreply.github.com"
-          git add weekly_editorial_queue.csv
+          git add weekly_editorial_queue.csv acu_pharmaceutics_queue.xlsx
           if ! git diff --cached --quiet; then
             git commit -m "chore(approve): approve 6-pathway weekly schedule batch via GitHub Actions"
             git push
           fi
 
+  # ===========================================================================
+  # 3. TWICE-WEEKLY CLOUD FACEBOOK PUBLISHER (MON & THU · 7:00-8:30 PM CAIRO)
+  # ===========================================================================
   publish_facebook_posts:
     name: Publish Approved 6-Pathway Facebook Post (Max 1/run, 2/week)
     if: >-
@@ -119,6 +194,105 @@ jobs:
             git push
           fi
 
+  # ===========================================================================
+  # 4. AUTO-REPLENISH NEXT 12 POSTS & OPEN GITHUB REMINDER ISSUE (ZERO PC!)
+  #    Triggers automatically 1 week before the current 12-post batch ends
+  #    (when <= 2 APPROVED posts remain and 0 PENDING_APPROVAL exist).
+  # ===========================================================================
+  prepare_next_12_batch_and_remind:
+    name: Auto-Prepare Next 12 Posts & Send Approval Reminder
+    needs: [publish_facebook_posts]
+    if: >-
+      always() && (
+        (github.event_name == 'schedule' && github.event.schedule == '0 17 * * 1,4' && needs.publish_facebook_posts.result == 'success') ||
+        (github.event_name == 'workflow_dispatch' && inputs.mode == 'prepare_next_batch')
+      )
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    env:
+      GEMINI_MODEL: gemini-3.5-flash-lite
+      TIMEZONE: Africa/Cairo
+      GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+    steps:
+      - name: Checkout latest main branch
+        uses: actions/checkout@v4
+        with:
+          ref: main
+
+      - name: Check whether next 12-post batch is needed (fast check)
+        id: check
+        run: |
+          python3 - <<'PY'
+          import csv, os
+          force = "${{ inputs.mode }}" == "prepare_next_batch"
+          approved = pending = 0
+          with open("weekly_editorial_queue.csv", encoding="utf-8") as fh:
+              for row in csv.DictReader(fh):
+                  st = (row.get("Approval_Status") or "").strip().upper()
+                  fb = (row.get("FB_Post_ID") or "").strip()
+                  if st == "PENDING_APPROVAL":
+                      pending += 1
+                  elif st == "APPROVED" and not fb:
+                      approved += 1
+          need = (pending == 0 and (approved <= 2 or force))
+          print(f"approved_remaining={approved} pending={pending} force={force} -> need_batch={need}")
+          with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as out:
+              out.write(f"need_batch={'true' if need else 'false'}\n")
+          PY
+
+      - name: Set up Python 3.12
+        if: steps.check.outputs.need_batch == 'true'
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install Python dependencies & Playwright Chromium
+        if: steps.check.outputs.need_batch == 'true'
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+          python -m playwright install chromium --with-deps
+
+      - name: Generate next 12 HD posts (all 6 pathways) & visual review board
+        id: prep
+        if: steps.check.outputs.need_batch == 'true'
+        run: |
+          if [ "${{ inputs.mode }}" = "prepare_next_batch" ]; then
+            python src/prepare_next_batch.py --force
+          else
+            python src/prepare_next_batch.py --threshold 2
+          fi
+
+      - name: Commit new 12-post HD batch & review board to main
+        if: steps.prep.outputs.batch_created == 'true'
+        run: |
+          git config user.name "ACU PharmaceutX Bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add weekly_editorial_queue.csv acu_pharmaceutics_queue.csv acu_pharmaceutics_queue.xlsx data/enriched_papers.json output/weekly_calendar_preview.html output/weekly_images/*_hd.jpg output/weekly_images/WEEKLY_BATCH_*_REVIEW_BOARD.png output/images/*_facebook_hd.jpg
+          if ! git diff --cached --quiet; then
+            git commit -m "chore(batch): auto-prepare Batch ${{ steps.prep.outputs.batch_num }} (12 HD posts awaiting owner approval)"
+            git push
+          fi
+
+      - name: Open GitHub Reminder Issue with Visual Board & 1-Reply Approval
+        if: steps.prep.outputs.batch_created == 'true'
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const fs = require("fs");
+            const body = fs.readFileSync("output/next_batch_issue.md", "utf8");
+            const title = "${{ steps.prep.outputs.issue_title }}";
+            await github.rest.issues.create({
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              title,
+              body,
+              assignees: [context.repo.owner]
+            });
+
+  # ===========================================================================
+  # 5. 24/7 SAFE COMMENT CLASSIFIER & FACULTY ESCALATION (EVERY 4 HOURS)
+  # ===========================================================================
   poll_facebook_comments:
     name: Safe Facebook Comment Classifier & Faculty Escalation
     if: >-
