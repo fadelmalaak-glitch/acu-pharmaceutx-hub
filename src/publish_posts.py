@@ -1,13 +1,19 @@
 """Official Facebook API / Composio MCP publisher with strict human approval & anti-bot controls.
 
 Platform: Facebook ONLY (https://www.facebook.com/acu.pharmaceutx.hub.2026/)
+Supports BOTH:
+  - Unified 6-Pathway Master Weekly Schedule: weekly_editorial_queue.csv (default when present)
+  - Research Paper Catalog Fallback:          acu_pharmaceutics_queue.csv
+
 NON-NEGOTIABLE SAFETY GATES:
   1. Official Meta Graph API / verified Composio MCP ONLY (never browser automation).
   2. HUMAN APPROVAL GATE: Only publishes rows where Approval_Status == 'APPROVED'.
-  3. Cairo-time schedule enforcement (Africa/Cairo) + randomized 7-38 min jitter.
-  4. Hard caps: max 1 Facebook post per run, max 2 posts per rolling 7-day week.
-  5. Logs FB_Post_ID back to acu_pharmaceutics_queue.csv, refreshes acu_pharmaceutics_queue.xlsx,
-     and appends a secret-free audit record to output/publish_audit.jsonl.
+  3. Cairo-time schedule enforcement (Africa/Cairo, Mon & Thu) + randomized 7-38 min jitter.
+  4. Hard caps: max 1 Facebook post per run, max 2 automated posts per rolling 7-day week
+     (persisted across stateless GitHub Actions runs in data/publish_history.json).
+  5. Writes FB_Post_ID & Permalink_URL back to weekly_editorial_queue.csv, mirrors Pathway 02
+     paper IDs back into acu_pharmaceutics_queue.csv + acu_pharmaceutics_queue.xlsx, and appends
+     secret-free audit records to data/publish_history.json & output/publish_audit.jsonl.
 """
 
 from __future__ import annotations
@@ -23,6 +29,7 @@ from typing import Any
 
 import requests
 
+from composio_client import ComposioClient
 from config import (
     ALLOWED_PUBLISH_WEEKDAYS,
     FACEBOOK_PAGE_URL,
@@ -32,31 +39,45 @@ from config import (
     MAX_POSTS_PER_PLATFORM_PER_RUN,
     MAX_POSTS_PER_WEEK,
     PUBLISH_AUDIT_LOG_PATH,
+    PUBLISH_HISTORY_PATH,
     ROOT_DIR,
+    WEEKLY_QUEUE_CSV_PATH,
     cairo_now,
     ensure_dirs,
     get_logger,
     load_queue,
+    load_weekly_queue,
     parse_planned_date,
     save_queue,
+    save_weekly_queue,
 )
 
 logger = get_logger("publish_posts")
 
-REQUEST_TIMEOUT = 30
+REQUEST_TIMEOUT = 45
+
+
+def load_publish_history() -> list[dict[str, Any]]:
+    if not PUBLISH_HISTORY_PATH.exists():
+        return []
+    try:
+        data = json.loads(PUBLISH_HISTORY_PATH.read_text(encoding="utf-8"))
+        return data if isinstance(data, list) else []
+    except Exception:
+        return []
+
+
+def save_publish_history(history: list[dict[str, Any]]) -> None:
+    ensure_dirs()
+    PUBLISH_HISTORY_PATH.write_text(json.dumps(history, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
 
 
 def count_published_last_7_days() -> int:
-    if not PUBLISH_AUDIT_LOG_PATH.exists():
-        return 0
+    """Count automated weekly posts published in the rolling last 7 days (cloud-persistent)."""
     cutoff = datetime.now(timezone.utc) - timedelta(days=7)
     recent_posts: set[str] = set()
-    for line in PUBLISH_AUDIT_LOG_PATH.read_text(encoding="utf-8").splitlines():
-        line = line.strip()
-        if not line:
-            continue
+    for rec in load_publish_history():
         try:
-            rec = json.loads(line)
             if rec.get("dry_run") or rec.get("status") != "PUBLISHED":
                 continue
             ts = datetime.fromisoformat(rec["timestamp_utc"])
@@ -71,16 +92,13 @@ def append_audit(record: dict[str, Any]) -> None:
     ensure_dirs()
     with PUBLISH_AUDIT_LOG_PATH.open("a", encoding="utf-8") as fh:
         fh.write(json.dumps(record, ensure_ascii=False) + "\n")
+    if not record.get("dry_run") and record.get("status") == "PUBLISHED":
+        history = load_publish_history()
+        history.append(record)
+        save_publish_history(history)
 
 
-def resolve_facebook_image(row: dict[str, Any]) -> Path | None:
-    post_id = str(row["Post_ID"]).strip()
-    hd_jpg = IMAGES_DIR / f"{post_id}_facebook_hd.jpg"
-    if hd_jpg.exists():
-        return hd_jpg
-    candidate = IMAGES_DIR / f"{post_id}_facebook.png"
-    if candidate.exists():
-        return candidate
+def resolve_facebook_image(row: dict[str, Any], post_id: str) -> Path | None:
     raw = str(row.get("Image_Path", "")).strip()
     if raw:
         p = Path(raw)
@@ -88,14 +106,39 @@ def resolve_facebook_image(row: dict[str, Any]) -> Path | None:
             p = ROOT_DIR / p
         if p.exists():
             return p
+    for candidate in (
+        IMAGES_DIR / f"{post_id}_facebook_hd.jpg",
+        IMAGES_DIR / f"{post_id}_facebook.png",
+    ):
+        if candidate.exists():
+            return candidate
     return None
-
-
-from composio_client import ComposioClient
 
 
 def _composio_configured() -> bool:
     return ComposioClient().is_configured
+
+
+def _fetch_permalink(fb_post_id: str) -> str:
+    if not fb_post_id or fb_post_id.startswith("DRYRUN_"):
+        return ""
+    try:
+        client = ComposioClient()
+        if client.is_configured:
+            pid = client.resolve_page_id()
+            tok = client._get_ephemeral_page_token(pid)
+            if tok:
+                ver = os.getenv("META_GRAPH_API_VERSION", "v21.0").strip()
+                r = requests.get(
+                    f"https://graph.facebook.com/{ver}/{fb_post_id}",
+                    params={"fields": "permalink_url", "access_token": tok},
+                    timeout=20,
+                )
+                if r.ok:
+                    return str(r.json().get("permalink_url") or "")
+    except Exception:
+        pass
+    return ""
 
 
 def publish_facebook_via_composio_mcp(caption: str, image_path: Path | None, post_id: str, link_url: str = "") -> str:
@@ -109,16 +152,17 @@ def publish_facebook_direct(caption: str, image_path: Path | None) -> str:
     version = os.getenv("META_GRAPH_API_VERSION", "v21.0").strip()
     if not page_id or not token:
         raise RuntimeError(
-            "Facebook publishing requires COMPOSIO_MCP_URL+COMPOSIO_API_KEY or META_PAGE_ID+META_PAGE_ACCESS_TOKEN in .env."
+            "Facebook publishing requires COMPOSIO_MCP_URL+COMPOSIO_API_KEY or META_PAGE_ID+META_PAGE_ACCESS_TOKEN in environment."
         )
 
     if image_path and image_path.exists():
+        mime = "image/jpeg" if image_path.suffix.lower() in (".jpg", ".jpeg") else "image/png"
         url = f"https://graph.facebook.com/{version}/{page_id}/photos"
         with image_path.open("rb") as img_fh:
             resp = requests.post(
                 url,
                 data={"caption": caption, "published": "true", "access_token": token},
-                files={"source": (image_path.name, img_fh, "image/png")},
+                files={"source": (image_path.name, img_fh, mime)},
                 timeout=REQUEST_TIMEOUT,
             )
     else:
@@ -153,17 +197,23 @@ def publish_to_facebook(caption: str, image_path: Path | None, post_id: str, dry
         try:
             return publish_facebook_via_composio_mcp(caption, image_path, post_id), "composio_mcp"
         except Exception as exc:
-            logger.warning("Composio MCP failed (%s); falling back to official Meta Graph API.", exc)
+            logger.warning("Composio MCP failed (%s); falling back to direct Meta Graph API.", exc)
 
     return publish_facebook_direct(caption, image_path), "meta_graph_api"
 
 
 def main() -> None:
     parser = argparse.ArgumentParser(
-        description="Publish APPROVED posts to ACU PharmaceutX Hub Facebook Page via official API/MCP."
+        description="Publish APPROVED 6-pathway posts to ACU PharmaceutX Hub Facebook Page via official API/MCP."
     )
     parser.add_argument("--dry-run", action="store_true", help="Simulate publishing without API calls or sleep.")
-    parser.add_argument("--post-id", help="Optionally restrict to a single specific Post_ID.")
+    parser.add_argument("--post-id", help="Optionally restrict to a single specific Schedule_ID / Post_ID.")
+    parser.add_argument(
+        "--queue",
+        choices=["weekly", "papers"],
+        default="weekly" if WEEKLY_QUEUE_CSV_PATH.exists() else "papers",
+        help="Queue source: 'weekly' (6-pathway master calendar) or 'papers' (legacy paper CSV).",
+    )
     parser.add_argument(
         "--ignore-schedule-window",
         action="store_true",
@@ -176,7 +226,8 @@ def main() -> None:
     now_cairo = cairo_now()
     weekday_short = now_cairo.strftime("%a")
     logger.info(
-        "Facebook Publisher started | Page=%s | Cairo=%s (%s) | dry_run=%s | days=%s",
+        "Facebook Publisher started | Queue=%s | Page=%s | Cairo=%s (%s) | dry_run=%s | days=%s",
+        args.queue,
         FACEBOOK_PAGE_URL,
         now_cairo.strftime("%Y-%m-%d %H:%M %Z"),
         weekday_short,
@@ -184,23 +235,37 @@ def main() -> None:
         ",".join(ALLOWED_PUBLISH_WEEKDAYS),
     )
 
+    if args.dry_run and _composio_configured():
+        try:
+            pages = ComposioClient().list_managed_pages(include_token=False)
+            logger.info("[DRY-RUN] Verified Composio OAuth connection (%d managed page(s): %s)", len(pages), [p.get("name") for p in pages])
+        except Exception as exc:
+            logger.warning("[DRY-RUN] Composio OAuth health check warning: %s", exc)
+
     weekly_count = count_published_last_7_days()
-    logger.info("Rolling 7-day published count: %d / %d max", weekly_count, MAX_POSTS_PER_WEEK)
+    logger.info("Rolling 7-day automated published count: %d / %d max", weekly_count, MAX_POSTS_PER_WEEK)
     if weekly_count >= MAX_POSTS_PER_WEEK:
         logger.info("Weekly cap (%d posts/week) reached. Stopping safely.", MAX_POSTS_PER_WEEK)
         return
 
     if weekday_short not in ALLOWED_PUBLISH_WEEKDAYS and not args.ignore_schedule_window:
         if args.dry_run:
-            logger.info("[DRY-RUN] Today (%s) is outside configured publish days (%s). Continuing dry-run inspection.", weekday_short, ",".join(ALLOWED_PUBLISH_WEEKDAYS))
+            logger.info(
+                "[DRY-RUN] Today (%s) is outside configured publish days (%s). Continuing dry-run inspection.",
+                weekday_short,
+                ",".join(ALLOWED_PUBLISH_WEEKDAYS),
+            )
         else:
             logger.info("Today (%s) is not a scheduled publishing day (%s). Exiting cleanly.", weekday_short, ",".join(ALLOWED_PUBLISH_WEEKDAYS))
             return
 
-    df = load_queue()
+    using_weekly = args.queue == "weekly" and WEEKLY_QUEUE_CSV_PATH.exists()
+    df = load_weekly_queue() if using_weekly else load_queue()
+    id_col = "Schedule_ID" if using_weekly else "Post_ID"
+
     candidates: list[int] = []
     for idx, row in df.iterrows():
-        post_id = str(row["Post_ID"]).strip()
+        post_id = str(row[id_col]).strip()
         status = str(row.get("Approval_Status", "")).strip().upper()
         if args.post_id and post_id.upper() != args.post_id.strip().upper():
             continue
@@ -211,21 +276,30 @@ def main() -> None:
 
         planned = parse_planned_date(row.get("Planned_Publish_Date", ""))
         if planned and planned.date() > now_cairo.date() and not args.ignore_schedule_window:
-            logger.info("Skipping %s (APPROVED, but Planned_Publish_Date %s is in the future).", post_id, planned.strftime("%Y-%m-%d"))
+            logger.info(
+                "Skipping %s (%s — APPROVED, but Planned_Publish_Date %s is in the future).",
+                post_id,
+                row.get("Pathway_Code", "P02"),
+                planned.strftime("%Y-%m-%d"),
+            )
             continue
 
         candidates.append(idx)
 
     if not candidates:
-        pending_review = int((df["Approval_Status"].str.strip().str.upper() == "PENDING_APPROVAL").sum())
+        statuses = df["Approval_Status"].str.strip().str.upper()
+        pending_review = int((statuses == "PENDING_APPROVAL").sum())
+        approved_future = int((statuses == "APPROVED").sum())
         logger.info(
-            "Human Approval Gate verified: 0 APPROVED Facebook posts due right now (%d post(s) in PENDING_APPROVAL). Nothing published.",
+            "Human Approval Gate verified: 0 APPROVED Facebook posts due right now "
+            "(%d PENDING_APPROVAL, %d APPROVED for future dates). Nothing published.",
             pending_review,
+            approved_future,
         )
         if args.dry_run:
             jitter_min = round(random.uniform(JITTER_MIN_MINUTES, JITTER_MAX_MINUTES), 1)
             logger.info(
-                "[DRY-RUN] Anti-bot jitter check OK (would delay %.1f min within %d-%d min window once APPROVED).",
+                "[DRY-RUN] Anti-bot jitter check OK (would delay %.1f min within %d-%d min window once APPROVED & due).",
                 jitter_min,
                 JITTER_MIN_MINUTES,
                 JITTER_MAX_MINUTES,
@@ -237,7 +311,9 @@ def main() -> None:
         logger.info("Found %d APPROVED due posts; enforcing hard cap of %d post per run.", len(candidates), MAX_POSTS_PER_PLATFORM_PER_RUN)
 
     row = df.loc[selected_idx].to_dict()
-    post_id = str(row["Post_ID"]).strip()
+    post_id = str(row[id_col]).strip()
+    pathway = str(row.get("Pathway_Code", "P02")).strip()
+    topic = str(row.get("Topic") or row.get("Title") or "").strip()
     caption = str(row.get("Facebook_Caption", "")).strip()
     if not caption:
         logger.warning("Cannot publish %s: Facebook_Caption is empty.", post_id)
@@ -246,23 +322,28 @@ def main() -> None:
     jitter_seconds = random.uniform(JITTER_MIN_MINUTES * 60, JITTER_MAX_MINUTES * 60)
     jitter_minutes = jitter_seconds / 60.0
     if args.dry_run or args.no_jitter:
-        logger.info("[%s] Computed randomized anti-bot jitter: %.1f min (sleep skipped).", post_id, jitter_minutes)
+        logger.info("[%s | %s] Computed randomized anti-bot jitter: %.1f min (sleep skipped).", post_id, pathway, jitter_minutes)
     else:
-        logger.info("[%s] Applying human-like anti-bot jitter: waiting %.1f min before Facebook API publish...", post_id, jitter_minutes)
+        logger.info("[%s | %s] Applying human-like anti-bot jitter: waiting %.1f min before Facebook API publish...", post_id, pathway, jitter_minutes)
         time.sleep(jitter_seconds)
 
-    img_path = resolve_facebook_image(row)
+    img_path = resolve_facebook_image(row, post_id)
     remote_id, backend = publish_to_facebook(caption, img_path, post_id, dry_run=args.dry_run)
+    permalink = "" if args.dry_run else _fetch_permalink(remote_id)
+    now_utc_iso = datetime.now(timezone.utc).isoformat()
 
     append_audit(
         {
-            "timestamp_utc": datetime.now(timezone.utc).isoformat(),
+            "timestamp_utc": now_utc_iso,
             "cairo_time": cairo_now().isoformat(),
             "post_id": post_id,
+            "pathway_code": pathway,
+            "topic": topic,
             "platform": "facebook",
             "page_url": FACEBOOK_PAGE_URL,
             "backend": backend,
             "remote_post_id": remote_id,
+            "permalink_url": permalink,
             "jitter_minutes": round(jitter_minutes, 2),
             "dry_run": args.dry_run,
             "status": "DRY_RUN_OK" if args.dry_run else "PUBLISHED",
@@ -272,13 +353,40 @@ def main() -> None:
     if not args.dry_run and remote_id:
         df.at[selected_idx, "FB_Post_ID"] = remote_id
         df.at[selected_idx, "Approval_Status"] = "PUBLISHED"
-        save_queue(df)
+        if using_weekly:
+            df.at[selected_idx, "Permalink_URL"] = permalink
+            df.at[selected_idx, "Published_At_UTC"] = now_utc_iso
+            save_weekly_queue(df)
+
+            # Mirror Pathway 02 paper FB_Post_ID back into acu_pharmaceutics_queue.csv
+            source_pid = str(row.get("Source_Post_ID", "")).strip()
+            if source_pid:
+                pdf = load_queue()
+                mask = pdf["Post_ID"].str.strip().str.upper() == source_pid.upper()
+                if mask.any():
+                    pdf.loc[mask, "FB_Post_ID"] = remote_id
+                    pdf.loc[mask, "Approval_Status"] = "PUBLISHED"
+                    save_queue(pdf)
+        else:
+            save_queue(df)
+
         try:
             from sync_schedule import export_excel_workbook
             export_excel_workbook()
         except Exception as exc:
             logger.warning("Could not refresh Excel workbook after publish: %s", exc)
-        logger.info("Published %s to Facebook -> FB_Post_ID=%s", post_id, remote_id)
+
+        remaining_approved = int((df["Approval_Status"].str.strip().str.upper() == "APPROVED").sum())
+        logger.info(
+            "Published %s (%s) to Facebook -> FB_Post_ID=%s | Permalink=%s | Remaining APPROVED=%d",
+            post_id,
+            pathway,
+            remote_id,
+            permalink or "n/a",
+            remaining_approved,
+        )
+        if remaining_approved <= 2:
+            logger.warning("LOW QUEUE NOTICE: Only %d APPROVED post(s) remain in %s — prepare next 6-week batch!", remaining_approved, WEEKLY_QUEUE_CSV_PATH.name)
     else:
         logger.info("[DRY-RUN] Queue CSV/Excel left untouched. Simulated FB_Post_ID=%s", remote_id)
 

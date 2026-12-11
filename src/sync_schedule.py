@@ -22,10 +22,12 @@ from config import (
     FACULTY_DIRECTORY_PATH,
     QUEUE_CSV_PATH,
     QUEUE_XLSX_PATH,
+    WEEKLY_QUEUE_CSV_PATH,
     ensure_dirs,
     get_logger,
     load_faculty_directory,
     load_queue,
+    load_weekly_queue,
     parse_researchers_and_degrees,
     save_queue,
 )
@@ -390,6 +392,69 @@ def export_excel_workbook(xlsx_path: Path = QUEUE_XLSX_PATH) -> Path:
     for idx, w in enumerate(fac_widths, start=1):
         ws_fac.column_dimensions[get_column_letter(idx)].width = w
     ws_fac.freeze_panes = "B3"
+
+    # Sheet 3 (placed first): Weekly 6-Pathway Cloud Calendar
+    if WEEKLY_QUEUE_CSV_PATH.exists():
+        wdf = load_weekly_queue()
+        ws_wk = wb.create_sheet("Weekly_6Pathway_Calendar", 0)
+        ws_wk.views.sheetView[0].showGridLines = True
+        wk_cols = [
+            "Schedule_ID",
+            "Week",
+            "Day",
+            "Planned_Publish_Date",
+            "Pathway_Code",
+            "Pathway_Name",
+            "Template_Code",
+            "Source_Post_ID",
+            "Topic",
+            "Approval_Status",
+            "Facebook_Caption",
+            "Image_Path",
+            "FB_Post_ID",
+            "Permalink_URL",
+        ]
+        ws_wk.merge_cells(start_row=1, start_column=1, end_row=1, end_column=len(wk_cols))
+        t_cell = ws_wk.cell(
+            row=1,
+            column=1,
+            value=f"ACU PharmaceutX Hub — Cloud 6-Pathway Weekly Calendar (Mon & Thu · 7:00–8:30 PM Cairo) | {FACEBOOK_PAGE_URL}",
+        )
+        t_cell.font = Font(name="Calibri", size=13, bold=True, color="FFFFFF")
+        t_cell.fill = PatternFill("solid", fgColor="0B3D2E")
+        t_cell.alignment = Alignment(horizontal="left", vertical="center")
+        ws_wk.row_dimensions[1].height = 30
+
+        ws_wk.row_dimensions[2].height = 24
+        for ci, col_name in enumerate(wk_cols, start=1):
+            hc = ws_wk.cell(row=2, column=ci, value=col_name.replace("_", " "))
+            hc.font = Font(name="Calibri", size=10, bold=True, color="FFFFFF")
+            hc.fill = PatternFill("solid", fgColor="145A44")
+            hc.alignment = Alignment(horizontal="center", vertical="center", wrap_text=True)
+            hc.border = thin_border
+
+        for ri, wrow in enumerate(wdf.to_dict(orient="records"), start=3):
+            ws_wk.row_dimensions[ri].height = 46
+            st = str(wrow.get("Approval_Status", "")).strip().upper()
+            for ci, col_name in enumerate(wk_cols, start=1):
+                val = str(wrow.get(col_name, ""))
+                c = ws_wk.cell(row=ri, column=ci, value=val)
+                c.font = bold_font if col_name in ("Schedule_ID", "Pathway_Code", "Approval_Status") else body_font
+                c.border = thin_border
+                c.alignment = Alignment(
+                    horizontal="center" if col_name in ("Schedule_ID", "Week", "Day", "Planned_Publish_Date", "Pathway_Code", "Template_Code", "Source_Post_ID", "Approval_Status") else "left",
+                    vertical="center",
+                    wrap_text=True,
+                )
+                if col_name == "Approval_Status" and st in status_fills:
+                    c.fill = status_fills[st]
+                elif ri % 2 == 1:
+                    c.fill = zebra_fill
+
+        wk_widths = [13, 10, 7, 15, 11, 26, 12, 12, 38, 18, 52, 30, 22, 32]
+        for idx, w in enumerate(wk_widths, start=1):
+            ws_wk.column_dimensions[get_column_letter(idx)].width = w
+        ws_wk.freeze_panes = "B3"
 
     try:
         wb.save(xlsx_path)

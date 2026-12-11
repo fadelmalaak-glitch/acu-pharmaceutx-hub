@@ -18,20 +18,25 @@ from dotenv import load_dotenv
 ROOT_DIR = Path(__file__).resolve().parent.parent
 QUEUE_CSV_PATH = ROOT_DIR / "acu_pharmaceutics_queue.csv"
 QUEUE_XLSX_PATH = ROOT_DIR / "acu_pharmaceutics_queue.xlsx"
+WEEKLY_QUEUE_CSV_PATH = ROOT_DIR / "weekly_editorial_queue.csv"
 STYLE_GUIDE_PATH = ROOT_DIR / "STYLE_GUIDE.md"
 HUMAN_VOICE_RULES_PATH = ROOT_DIR / ".antigravity" / "rules" / "human-voice.md"
 BRAND_DIR = ROOT_DIR / "brand"
 DATA_DIR = ROOT_DIR / "data"
 OUTPUT_DIR = ROOT_DIR / "output"
 IMAGES_DIR = OUTPUT_DIR / "images"
+WEEKLY_IMAGES_DIR = OUTPUT_DIR / "weekly_images"
 
 FACULTY_DIRECTORY_PATH = DATA_DIR / "faculty_directory.json"
 ENRICHED_PAPERS_PATH = DATA_DIR / "enriched_papers.json"
+PUBLISH_HISTORY_PATH = DATA_DIR / "publish_history.json"
+CLOUD_PROCESSED_COMMENTS_PATH = DATA_DIR / "processed_comments.json"
 REVIEW_PREVIEW_PATH = OUTPUT_DIR / "review_preview.html"
+WEEKLY_PREVIEW_PATH = OUTPUT_DIR / "weekly_calendar_preview.html"
 FACULTY_REVIEW_QUEUE_PATH = OUTPUT_DIR / "faculty_review_queue.md"
 PUBLISH_AUDIT_LOG_PATH = OUTPUT_DIR / "publish_audit.jsonl"
 COMMENT_AUDIT_LOG_PATH = OUTPUT_DIR / "comment_audit.jsonl"
-PROCESSED_COMMENTS_PATH = OUTPUT_DIR / "processed_comments.json"
+PROCESSED_COMMENTS_PATH = CLOUD_PROCESSED_COMMENTS_PATH
 
 BRAND_LOGO_PATH = BRAND_DIR / "logo_pharmaceutx_hub.png"
 BRAND_BANNER_PATH = BRAND_DIR / "banner_pharmaceutx_hub.png"
@@ -86,6 +91,25 @@ QUEUE_COLUMNS = [
     "FB_Post_ID",
 ]
 
+WEEKLY_QUEUE_COLUMNS = [
+    "Schedule_ID",
+    "Week",
+    "Day",
+    "Planned_Publish_Date",
+    "Pathway_Code",
+    "Pathway_Name",
+    "Template_Code",
+    "Source_Post_ID",
+    "Series_Label",
+    "Topic",
+    "Approval_Status",
+    "Facebook_Caption",
+    "Image_Path",
+    "FB_Post_ID",
+    "Permalink_URL",
+    "Published_At_UTC",
+]
+
 SECRET_ENV_KEYS = (
     "GEMINI_API_KEY",
     "COMPOSIO_API_KEY",
@@ -124,7 +148,7 @@ def get_logger(name: str) -> logging.Logger:
 
 
 def ensure_dirs() -> None:
-    for d in (DATA_DIR, OUTPUT_DIR, IMAGES_DIR, BRAND_DIR):
+    for d in (DATA_DIR, OUTPUT_DIR, IMAGES_DIR, WEEKLY_IMAGES_DIR, BRAND_DIR):
         d.mkdir(parents=True, exist_ok=True)
 
 
@@ -173,6 +197,21 @@ def save_queue(df: pd.DataFrame, csv_path: Path = QUEUE_CSV_PATH) -> None:
             csv_path.name,
             alt_path.name,
         )
+
+
+def load_weekly_queue(csv_path: Path = WEEKLY_QUEUE_CSV_PATH) -> pd.DataFrame:
+    """Load the unified 6-pathway weekly editorial schedule CSV safely."""
+    df = pd.read_csv(csv_path, dtype=str, keep_default_na=False)
+    for col in WEEKLY_QUEUE_COLUMNS:
+        if col not in df.columns:
+            df[col] = ""
+    return df[WEEKLY_QUEUE_COLUMNS].copy()
+
+
+def save_weekly_queue(df: pd.DataFrame, csv_path: Path = WEEKLY_QUEUE_CSV_PATH) -> None:
+    """Write the unified 6-pathway weekly editorial schedule CSV cleanly."""
+    cols = [c for c in WEEKLY_QUEUE_COLUMNS if c in df.columns]
+    df[cols].to_csv(csv_path, index=False, encoding="utf-8")
 
 
 def normalize_doi(raw_doi: str) -> str:

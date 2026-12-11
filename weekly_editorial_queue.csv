@@ -1,0 +1,83 @@
+Schedule_ID,Week,Day,Planned_Publish_Date,Pathway_Code,Pathway_Name,Template_Code,Source_Post_ID,Series_Label,Topic,Approval_Status,Facebook_Caption,Image_Path,FB_Post_ID,Permalink_URL,Published_At_UTC
+W01-MON,Week 01,Mon,2026-12-14,P02,Research Spotlight,P2_T1,PHX-001,PAPER SPOTLIGHT // PHX-001,AI & Green Nanomedicine (Fady Adel Malaak & Nabil A. Shoman),PENDING_APPROVAL,"Ass. Prof. Fady Adel Malaak and Assoc. Prof. Nabil A. Shoman from our Department of Pharmaceutics and Pharmaceutical Technology have published a new review in the International Journal of Pharmaceutics (2026). Their work explores how the convergence of artificial intelligence, green chemistry, and nanocarrier-based drug delivery is reshaping pharmaceutical research toward sustainable and precision-oriented design.
+
+The review evaluates machine learning, generative modeling, and Bayesian optimization in guiding the rational development of biodegradable and bioresponsive nanocarriers. It examines green synthesis strategies, bioresponsive release mechanisms, and life cycle assessment methodologies adapted for nanomedicine, while addressing key structural barriers and translational challenges in scalable manufacturing.
+
+We invite our students, alumni, and colleagues to read the full study here: https://doi.org/10.1016/j.ijpharm.2026.127490.
+
+#ACUPharmaceutXHub #ACUPharmacy #Pharmaceutics #DrugDelivery",output/weekly_images/W01-MON_P02_hd.jpg,,,
+W01-THU,Week 01,Thu,2026-12-17,P03,Learning 101 & Lab Instruments,P3_T1,,FORMULATION 101 // CHEAT-SHEET #01,"Liposome vs. Niosome — Bilayer Structure, Stability & Cost",PENDING_APPROVAL,"Save this card before your next Pharmaceutics quiz. Both liposomes and niosomes form microscopic spherical vesicles capable of carrying hydrophilic drugs in their aqueous core and lipophilic drugs inside their bilayer wall — yet one material choice separates them completely.
+
+Liposomes rely on natural or synthetic phospholipids paired with cholesterol, which gives excellent biocompatibility but increases sensitivity to oxidative degradation and cold-chain costs. Niosomes replace phospholipids with non-ionic surfactants such as Span or Tween alongside cholesterol, producing vesicles with stronger chemical stability, longer shelf life, and simpler industrial scale-up.
+
+Quick exam anchor: Niosome = Non-ionic surfactant. Bookmark this comparison for revision and tag a classmate who always mixes the two up.
+
+#ACUPharmaceutXHub #ACUPharmacy #Formulation101 #Pharmaceutics",output/weekly_images/W01-THU_P03_hd.jpg,,,
+W02-MON,Week 02,Mon,2026-12-21,P01,Future Frontiers,P1_T1,,PHARM FUTURE // 01,3D-Printed Medicines & Personalized Dosage Forms,PENDING_APPROVAL,"What if a hospital pharmacy could print a tablet tailored to one patient's exact dose and release curve instead of splitting a standard factory pill? Three-dimensional printing in pharmaceutics is moving additive manufacturing from prototypes into clinical reality.
+
+Using techniques like binder jetting and fused deposition modeling, formulators can deposit active ingredients layer by layer to control porosity, disintegration speed, and even multi-drug combinations inside a single polypill. FDA-approved levetiracetam (Spritam) proved that porous 3D-printed tablets can disperse in seconds with a sip of water — a major advantage for pediatric and dysphagic patients.
+
+Do you see hospital-side 3D printing becoming standard pharmacy practice within the next decade? Share your view below.
+
+#ACUPharmaceutXHub #ACUPharmacy #Pharmaceutics #3DPrintedMedicine",output/weekly_images/W02-MON_P01_hd.jpg,,,
+W02-THU,Week 02,Thu,2026-12-24,P04,Student Corner & Quizzes,P4_T1,,STUDENT CORNER // QUIZ #01,Formulation Challenge: BCS Class II Dissolution Rate,PENDING_APPROVAL,"Formulation Challenge 01 for our ACU Pharmacy students and graduates: your candidate drug is BCS Class II — high permeability, but stubbornly low water solubility — so dissolution is your rate-limiting step for oral absorption.
+
+Three of the four formulation tactics on the card genuinely improve dissolution performance. One of them actually slows water penetration and hurts disintegration when overused. Read all four tiles carefully and drop A, B, C, or D in the comments with a one-line explanation.
+
+We will share the full pharmaceutical rationale in the comments later tonight.
+
+#ACUPharmaceutXHub #ACUPharmacy #PharmQuiz #Pharmaceutics",output/weekly_images/W02-THU_P04_hd.jpg,,,
+W03-MON,Week 03,Mon,2026-12-28,P05,Career & Research Skills,P5_T1,,RESEARCH SKILLS // PLAYBOOK #01,How to Read Any Scientific Paper in 10 Minutes Flat,PENDING_APPROVAL,"Most undergraduate and MSc students lose hours trying to read a 14-page pharmaceutics paper from line one to the final reference like a novel. Experienced researchers read strategically in passes so they evaluate the real evidence before committing an hour to fine details.
+
+Start with the title, abstract, and key figures (2 minutes) to verify whether the data actually matches the claim. Next, jump straight to the final paragraph of the Introduction to identify the exact formulation gap. Spend 3 minutes auditing controls, sample size, and preclinical models, then finish with the limitations and conclusion to separate measured wins from future speculation.
+
+Save this 4-step workflow for your next seminar, graduation project, or literature review.
+
+#ACUPharmaceutXHub #ACUPharmacy #ResearchSkills #PharmacyStudents",output/weekly_images/W03-MON_P05_hd.jpg,,,
+W03-THU,Week 03,Thu,2026-12-31,P06,Department & Magazine,P6_T1,,SCIENTIFIC MAGAZINE // ISSUE 01 PREVIEW,ACU PharmaceutX Hub — Vol. 01 · Issue 01 (January 2027 Preview),PENDING_APPROVAL,"As we close out 2026, our department is curating the inaugural quarterly digital edition of ACU PharmaceutX Hub — the non-commercial Scientific Magazine of the Department of Pharmaceutics and Pharmaceutical Technology, Faculty of Pharmacy, Ahram Canadian University.
+
+Issue 01 brings together our strongest 2026 faculty research highlights in green nanomedicine, pulmonary chitosomes, and targeted drug delivery alongside student formulation challenges, laboratory instrument guides, and our upcoming 2027 workshop calendar — creating a permanent departmental archive accessible to students, alumni, and colleagues.
+
+Which pharmaceutics topic or lab skill would you like featured in Issue 01 this January? Let us know in the comments.
+
+#ACUPharmaceutXHub #ACUPharmacy #AhramCanadianUniversity #Pharmaceutics",output/weekly_images/W03-THU_P06_hd.jpg,,,
+W04-MON,Week 04,Mon,2027-01-04,P02,Research Spotlight,P2_T1,PHX-002,PAPER SPOTLIGHT // PHX-002,Inhalable Ambrisentan Chitosomes (Moustafa Said Ibrahim Ali),PENDING_APPROVAL,"Ass. Prof. Moustafa Said Ibrahim Ali from our Department of Pharmaceutics and Pharmaceutical Technology recently published original research in the International Journal of Pharmaceutics exploring targeted inhalation therapy for pulmonary arterial hypertension. Oral administration of endothelin receptor antagonists like ambrisentan often leads to systemic side effects due to untargeted distribution. To address this formulation challenge, the study developed an inhalable nano-in-micro dry powder system encapsulating ambrisentan in chitosan-coated liposomes using nano spray drying.
+
+Preclinical evaluations demonstrated that these optimized chitosomes achieved favorable aerodynamic performance and sustained drug release. Furthermore, pharmacokinetic studies in rats showed significantly higher pulmonary accumulation and reduced systemic exposure compared to oral delivery. We invite our students, alumni, and colleagues to read the full study here: https://doi.org/10.1016/j.ijpharm.2025.126370.
+
+#ACUPharmaceutXHub #ACUPharmacy #Pharmaceutics #DrugDelivery",output/weekly_images/W04-MON_P02_hd.jpg,,,
+W04-THU,Week 04,Thu,2027-01-07,P03,Learning 101 & Lab Instruments,P3_T3,,LAB INSTRUMENTS // HPLC EXPLAINED,"HPLC Basics — Retention Time, Peak Area & Assay Precision",PENDING_APPROVAL,"If you plan to work in pharmaceutical R&D, quality control, or postgraduate formulation labs, HPLC (High-Performance Liquid Chromatography) is the instrument you will meet almost every day.
+
+HPLC pumps a liquid mobile phase under high pressure through a packed stationary-phase column, separating mixture components based on their affinity for each phase. Two outputs answer almost every analytical question: retention time identifies which compound is eluting, while peak area quantifies exact drug concentration — from tablet dissolution samples to nanocarrier entrapment assays.
+
+Save this hardware breakdown for practical exams and pharma QC interview prep. Which instrument should we break down next: Zetasizer, DSC, or FTIR?
+
+#ACUPharmaceutXHub #ACUPharmacy #HPLC #PharmaceuticalAnalysis",output/weekly_images/W04-THU_P03_hd.jpg,,,
+W05-MON,Week 05,Mon,2027-01-11,P01,Future Frontiers,P1_T1,,PHARM FUTURE // 02,AI & Machine Learning in Pharmaceutical Formulation Design,PENDING_APPROVAL,"Traditional formulation optimization often requires dozens of trial-and-error wet-lab batches, high solvent consumption, and weeks of stability screening. Today, machine learning models paired with Quality by Design (QbD) are changing how pharmaceutics teams narrow down excipient ratios before preparing their first beaker.
+
+By training algorithms on physicochemical descriptors — molecular weight, logP, solubility, and polymer compatibility — researchers can predict particle size, entrapment efficiency, and dissolution behavior in silico. Wet-lab validation remains essential, of course, but predictive screening lets formulators focus laboratory time on the strongest candidates while cutting material waste.
+
+Would you take a hands-on department workshop combining Design of Experiments with Python/ML tools? Tell us in the comments.
+
+#ACUPharmaceutXHub #ACUPharmacy #Pharmaceutics #FormulationDesign",output/weekly_images/W05-MON_P01_hd.jpg,,,
+W05-THU,Week 05,Thu,2027-01-14,P04,Student Corner & Quizzes,P4_T1,,STUDENT CORNER // QUIZ #02,Nanocarrier Stability Quiz: Zeta Potential & Polydispersity Index (PDI),PENDING_APPROVAL,"Student Corner Quiz 02: you just ran four freshly prepared nanosuspensions on the Zetasizer. Two measurements tell you immediately whether your nanoparticles will stay evenly dispersed or clump together on the shelf: Zeta potential (electrostatic repulsion) and PDI (size uniformity).
+
+Look carefully at all four Zetasizer readouts on the card — and watch out for the sign trap on Zeta potential! Which batch is heading straight for rapid aggregation and sedimentation?
+
+Comment A, B, C, or D along with your reasoning. Full explanation drops in the comments tonight.
+
+#ACUPharmaceutXHub #ACUPharmacy #PharmQuiz #Nanomedicine",output/weekly_images/W05-THU_P04_hd.jpg,,,
+W06-MON,Week 06,Mon,2027-01-18,P05,Career & Research Skills,P5_T1,,RESEARCH SKILLS // PLAYBOOK #02,Master PubMed Search in 5 Minutes (4-Step Student Playbook),PENDING_APPROVAL,"Typing a full sentence into PubMed usually returns either zero relevant papers or 40,000 noisy hits. A structured search string takes less than five minutes to build and gives you cleaner references for graduation projects, assignments, and postgraduate proposals.
+
+Break your topic into 2 or 3 core concepts (drug, carrier, and disease), pair synonyms with OR inside parentheses, connect concepts with AND, and append [tiab] so PubMed prioritizes titles and abstracts. Finally, apply the 5-year and Review filters when you want a fast orientation before reading original experimental articles.
+
+Save this PubMed playbook for your next literature assignment and share it with your project team.
+
+#ACUPharmaceutXHub #ACUPharmacy #PubMed #ResearchSkills",output/weekly_images/W06-MON_P05_hd.jpg,,,
+W06-THU,Week 06,Thu,2027-01-21,P06,Department & Magazine,P6_T2,,FROM OUR LABS // STUDENT COMMUNITY,Where Textbook Pharmaceutics Turns Into Real Lab Craftsmanship,PENDING_APPROVAL,"Formulation science really clicks the moment a student moves from equations on a slide to preparing, evaluating, and troubleshooting a real dosage form at the laboratory bench.
+
+Across the Department of Pharmaceutics and Pharmaceutical Technology at Ahram Canadian University, our faculty and teaching assistants mentor undergraduate and postgraduate students through practical compounding, nanocarrier characterization, dissolution testing, and scientific writing — building both technical precision and clear scientific communication.
+
+Interested in joining future student science-communication initiatives or graduation research projects with our department? Drop your academic year in the comments and stay tuned for our next call.
+
+#ACUPharmaceutXHub #ACUPharmacy #AhramCanadianUniversity #PharmacyEducation",output/weekly_images/W06-THU_P06_hd.jpg,,,

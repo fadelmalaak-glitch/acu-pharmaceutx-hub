@@ -33,12 +33,21 @@ from config import (
     FACEBOOK_PAGE_URL,
     FACULTY_REVIEW_QUEUE_PATH,
     PROCESSED_COMMENTS_PATH,
+    WEEKLY_QUEUE_CSV_PATH,
     cairo_now,
     canonical_paper_url,
     ensure_dirs,
     get_logger,
     load_queue,
+    load_weekly_queue,
 )
+
+# Live introductory launch posts monitored alongside weekly & paper schedules
+MONITORED_LAUNCH_POSTS: list[tuple[str, str]] = [
+    ("LAUNCH-001", "1558936497292928_122104892475572808"),
+    ("LAUNCH-002", "1558936497292928_122104894053572808"),
+]
+MAX_SAFE_REPLIES_PER_RUN = 5
 
 logger = get_logger("handle_comments")
 
@@ -266,6 +275,7 @@ def fetch_facebook_comments(fb_post_id: str, post_id: str) -> list[dict[str, Any
                 "platform": "facebook",
                 "post_id": post_id,
                 "remote_post_id": fb_post_id,
+                "author_id": str((item.get("from") or {}).get("id", "")),
                 "author_name": (item.get("from") or {}).get("name", "Facebook User"),
                 "text": item.get("message", ""),
             }
@@ -371,24 +381,46 @@ def main() -> None:
     }
     processed = load_processed_ids()
 
-    fetched: list[dict[str, Any]] = []
+    monitored: dict[str, str] = {}
+    for lp_id, lp_fb_id in MONITORED_LAUNCH_POSTS:
+        monitored[lp_fb_id] = lp_id
+    if WEEKLY_QUEUE_CSV_PATH.exists():
+        wdf = load_weekly_queue()
+        for _, wrow in wdf.iterrows():
+            fb_id = str(wrow.get("FB_Post_ID", "")).strip()
+            sid = str(wrow.get("Schedule_ID", "")).strip()
+            src_pid = str(wrow.get("Source_Post_ID", "")).strip()
+            if fb_id:
+                monitored[fb_id] = sid
+                if src_pid and src_pid in url_by_post:
+                    url_by_post[sid] = url_by_post[src_pid]
     for _, row in df.iterrows():
         post_id = str(row["Post_ID"]).strip()
         fb_id = str(row.get("FB_Post_ID", "")).strip()
-        if fb_id:
-            try:
-                fetched.extend(fetch_facebook_comments(fb_id, post_id))
-            except Exception as exc:
-                logger.warning("Facebook comment fetch failed for %s: %s", post_id, exc)
+        if fb_id and fb_id not in monitored:
+            monitored[fb_id] = post_id
+
+    page_id_self = os.getenv("META_PAGE_ID", "1558936497292928").strip()
+    fetched: list[dict[str, Any]] = []
+    for fb_id, post_id in monitored.items():
+        try:
+            for item in fetch_facebook_comments(fb_id, post_id):
+                # Never auto-reply to comments posted by our own Facebook Page
+                if item.get("author_id") == page_id_self or item.get("author_name", "").strip().lower() == "acu pharmaceutx hub":
+                    continue
+                fetched.append(item)
+        except Exception as exc:
+            logger.warning("Facebook comment fetch failed for %s: %s", post_id, exc)
 
     using_samples = False
     if not fetched and args.dry_run:
         using_samples = True
         fetched = sample_dry_run_comments()
-        logger.info("[DRY-RUN] No live published FB_Post_IDs/tokens yet — running built-in 4-comment Facebook safety test suite.")
+        logger.info("[DRY-RUN] No unprocessed live comments found — running built-in 4-comment Facebook safety test suite.")
 
     escalated_batch: list[tuple[dict[str, Any], dict[str, str]]] = []
     replied_count = 0
+    initial_delay_applied = False
 
     for comment in fetched:
         cid = comment["comment_id"]
@@ -403,13 +435,21 @@ def main() -> None:
             append_faculty_escalation(comment, verdict)
             escalated_batch.append((comment, verdict))
         else:
+            if replied_count >= MAX_SAFE_REPLIES_PER_RUN and not args.dry_run:
+                logger.info("Reached per-run safe reply cap (%d); deferring remaining safe comments to next poll.", MAX_SAFE_REPLIES_PER_RUN)
+                continue
             delay_min = round(random.uniform(COMMENT_DELAY_MIN_MINUTES, COMMENT_DELAY_MAX_MINUTES), 1)
             reply_text = draft_safe_reply(verdict["category"], url_by_post.get(comment["post_id"], ""))
             if args.dry_run:
                 logger.info("[DRY-RUN] Randomized human delay: %.1f min (within %d-%d min window).", delay_min, COMMENT_DELAY_MIN_MINUTES, COMMENT_DELAY_MAX_MINUTES)
-            else:
-                logger.info("Waiting %.1f minutes before posting safe Facebook reply...", delay_min)
+            elif not initial_delay_applied:
+                logger.info("Waiting %.1f minutes before posting first safe Facebook reply in this run...", delay_min)
                 time.sleep(delay_min * 60)
+                initial_delay_applied = True
+            else:
+                short_gap = random.uniform(45, 110)
+                logger.info("Waiting %.0f seconds before posting next safe Facebook reply...", short_gap)
+                time.sleep(short_gap)
 
             post_facebook_reply_official(comment, reply_text, dry_run=args.dry_run)
             replied_count += 1
