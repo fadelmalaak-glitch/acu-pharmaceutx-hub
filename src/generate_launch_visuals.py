@@ -1061,32 +1061,49 @@ POST2_SLIDE02_TMPL = (
   }
   .prof-grid {
     flex: 1;
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 22px;
     min-height: 0;
   }
   .prof-card {
+    flex: 1;
     background: #FFFFFF;
     border: 1.5px solid #D7D3C7;
     border-radius: 22px;
     overflow: hidden;
     display: flex;
-    flex-direction: column;
+    flex-direction: row;
+    align-items: stretch;
     box-shadow: 0 8px 24px rgba(11, 61, 46, 0.06);
+    position: relative;
+  }
+  .prof-num {
+    position: absolute;
+    top: 16px;
+    left: 16px;
+    z-index: 3;
+    background: #0B3D2E;
+    color: #C8F542;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 13px;
+    font-weight: 700;
+    padding: 4px 10px;
+    border-radius: 7px;
   }
   .prof-photo-stage {
-    height: 452px;
+    width: 248px;
+    flex-shrink: 0;
     background: linear-gradient(180deg, #E8EFEA 0%, #D9E5DF 100%);
     display: flex;
     align-items: flex-end;
     justify-content: center;
-    padding: 20px 18px 0;
-    border-bottom: 3px solid #0B3D2E;
+    padding: 16px 16px 0;
+    border-right: 4px solid #0B3D2E;
     overflow: hidden;
   }
   .prof-photo-stage img {
-    height: 100%;
+    height: 96%;
     max-width: 92%;
     object-fit: contain;
     object-position: bottom center;
@@ -1094,33 +1111,50 @@ POST2_SLIDE02_TMPL = (
   }
   .prof-info {
     flex: 1;
-    padding: 20px 26px;
+    padding: 24px 32px;
     display: flex;
     flex-direction: column;
     justify-content: center;
   }
+  .prof-kicker {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    color: #B48A34;
+    text-transform: uppercase;
+  }
   .prof-name {
+    margin-top: 8px;
     font-family: 'Bricolage Grotesque', sans-serif;
-    font-size: 32px;
+    font-size: 36px;
     font-weight: 800;
-    line-height: 1.12;
+    line-height: 1.1;
     letter-spacing: -0.02em;
     color: #0B3D2E;
   }
   .prof-title {
     margin-top: 8px;
-    font-size: 19px;
+    font-size: 20px;
     font-weight: 600;
     color: #4E5F59;
   }
+  .prof-focus {
+    margin-top: 10px;
+    font-size: 16px;
+    font-weight: 500;
+    line-height: 1.4;
+    color: #5C6D67;
+  }
   .admin-badge {
     margin-top: 12px;
+    align-self: flex-start;
     background: #0B3D2E;
     color: #F6F3EC;
     border-left: 4px solid #C59B43;
     border-radius: 8px;
-    padding: 9px 13px;
-    font-size: 14.5px;
+    padding: 9px 15px;
+    font-size: 15px;
     font-weight: 700;
     line-height: 1.3;
   }
@@ -1164,21 +1198,26 @@ POST2_SLIDE02_TMPL = (
   <div class="prof-grid">
     {% for m in professors %}
     <div class="prof-card">
+      <span class="prof-num">{{ m.rank_idx }}</span>
       <div class="prof-photo-stage">
         {% if m.photo_uri %}
         <img src="{{ m.photo_uri }}" alt="{{ m.display_name }}">
         {% else %}
         <div class="monogram-stage" style="border-radius: 12px; margin-bottom: 14px;">
-          <div class="monogram-initials" style="font-size: 92px;">{{ m.initials }}</div>
+          <div class="monogram-initials" style="font-size: 76px;">{{ m.initials }}</div>
           <div class="monogram-sub">PROFESSOR</div>
         </div>
         {% endif %}
       </div>
       <div class="prof-info">
+        <div class="prof-kicker">{{ m.rank_idx }} &middot; PROFESSOR &middot; PH.D.</div>
         <div class="prof-name">{{ m.display_name }}</div>
         <div class="prof-title">{{ m.academic_title }}</div>
         {% if m.administrative_role %}
         <div class="admin-badge">{{ m.administrative_role }}</div>
+        {% endif %}
+        {% if m.research_focus %}
+        <div class="prof-focus">{{ m.research_focus }}</div>
         {% endif %}
       </div>
     </div>
@@ -2209,24 +2248,47 @@ def generate_all(artifact_preview_dir: Path | None = None) -> dict[str, Any]:
         if lp.exists():
             lp.unlink()
 
+    fb_hd_dir = LAUNCH_DIR / "fb_hd"
+    fb_hd_dir.mkdir(parents=True, exist_ok=True)
+    from PIL import ImageCms, ImageFilter
+    srgb_icc = ImageCms.ImageCmsProfile(ImageCms.createProfile("sRGB")).tobytes()
+    HD_SIZE = (1638, 2048)  # Exact 4:5 portrait at Facebook's 2048px maximum HD tier
+
     output_paths: list[Path] = []
     with sync_playwright() as p:
         browser = p.chromium.launch(headless=True)
-        context = browser.new_context(device_scale_factor=1)
+        context = browser.new_context(device_scale_factor=2)
         try:
             for fname, tmpl in renders:
                 html = env.from_string(tmpl).render(**ctx)
                 out_png = LAUNCH_DIR / fname
+                raw_2x = LAUNCH_DIR / f"_tmp_2x_{fname}"
                 page = context.new_page()
                 page.set_viewport_size({"width": W, "height": H})
                 try:
                     page.set_content(html, wait_until="load")
                     page.evaluate("() => document.fonts.ready")
-                    page.screenshot(path=str(out_png), type="png")
+                    page.screenshot(path=str(raw_2x), type="png")
                 finally:
                     page.close()
+
+                im = Image.open(raw_2x).convert("RGB").resize(HD_SIZE, Image.Resampling.LANCZOS)
+                im = im.filter(ImageFilter.UnsharpMask(radius=0.8, percent=35, threshold=2))
+                im.save(out_png, format="PNG", optimize=True, icc_profile=srgb_icc)
+                out_jpg = fb_hd_dir / f"{out_png.stem}.jpg"
+                im.save(
+                    out_jpg,
+                    format="JPEG",
+                    quality=95,
+                    subsampling=0,
+                    optimize=True,
+                    progressive=True,
+                    icc_profile=srgb_icc,
+                )
+                raw_2x.unlink(missing_ok=True)
+
                 output_paths.append(out_png)
-                logger.info("Rendered %s (%dx%d)", out_png.name, W, H)
+                logger.info("Rendered %s (%dx%d HD PNG + 4:4:4 sRGB JPG %.0f KB)", out_png.name, HD_SIZE[0], HD_SIZE[1], out_jpg.stat().st_size / 1024)
         finally:
             context.close()
             browser.close()

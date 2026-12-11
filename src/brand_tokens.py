@@ -368,40 +368,35 @@ def load_all_media_uris() -> dict[str, str]:
     edition_c_seal = BRAND_DIR / "logo_edition_c_seal_transparent.png"
     if edition_c_seal.exists():
         emblem = Image.open(edition_c_seal).convert("RGBA")
-        emblem.thumbnail((240, 240), Image.Resampling.LANCZOS)
+        emblem.thumbnail((512, 512), Image.Resampling.LANCZOS)
         media["logo_emblem"] = _img_to_uri(emblem, "PNG")
     elif BRAND_LOGO_PATH.exists():
         logo = Image.open(BRAND_LOGO_PATH).convert("RGBA")
         w, h = logo.size
         emblem = logo.crop((int(w * 0.14), int(h * 0.11), int(w * 0.86), int(h * 0.60)))
-        emblem.thumbnail((260, 180), Image.Resampling.LANCZOS)
+        emblem.thumbnail((520, 360), Image.Resampling.LANCZOS)
         media["logo_emblem"] = _img_to_uri(emblem, "PNG")
 
-    # Official transparent University & Faculty logos supplied by the department
+    # Official transparent University & Faculty logos at FULL native resolution for 2x Retina renders
     if BRAND_ACU_UNI_FULL_PATH.exists():
         im = Image.open(BRAND_ACU_UNI_FULL_PATH).convert("RGBA")
-        im.thumbnail((520, 220), Image.Resampling.LANCZOS)
         media["acu_uni_full"] = _img_to_uri(im, "PNG")
 
     if BRAND_ACU_UNI_WHITE_PATH.exists():
         im = Image.open(BRAND_ACU_UNI_WHITE_PATH).convert("RGBA")
-        im.thumbnail((520, 220), Image.Resampling.LANCZOS)
         media["acu_uni_white"] = _img_to_uri(im, "PNG")
 
     if BRAND_ACU_CREST_PATH.exists():
         im = Image.open(BRAND_ACU_CREST_PATH).convert("RGBA")
-        im.thumbnail((180, 240), Image.Resampling.LANCZOS)
         media["acu_crest"] = _img_to_uri(im, "PNG")
     elif BRAND_BANNER_PATH.exists():
         banner = Image.open(BRAND_BANNER_PATH).convert("RGBA")
         bw, bh = banner.size
         crest = banner.crop((int(bw * 0.012), int(bh * 0.03), int(bw * 0.068), int(bh * 0.23)))
-        crest.thumbnail((140, 160), Image.Resampling.LANCZOS)
         media["acu_crest"] = _img_to_uri(crest, "PNG")
 
     if BRAND_FACULTY_SEAL_PATH.exists():
         im = Image.open(BRAND_FACULTY_SEAL_PATH).convert("RGBA")
-        im.thumbnail((240, 240), Image.Resampling.LANCZOS)
         media["faculty_seal"] = _img_to_uri(im, "PNG")
 
     photo_map = {

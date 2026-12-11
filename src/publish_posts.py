@@ -75,6 +75,9 @@ def append_audit(record: dict[str, Any]) -> None:
 
 def resolve_facebook_image(row: dict[str, Any]) -> Path | None:
     post_id = str(row["Post_ID"]).strip()
+    hd_jpg = IMAGES_DIR / f"{post_id}_facebook_hd.jpg"
+    if hd_jpg.exists():
+        return hd_jpg
     candidate = IMAGES_DIR / f"{post_id}_facebook.png"
     if candidate.exists():
         return candidate

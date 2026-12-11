@@ -127,7 +127,10 @@ def main() -> None:
     args = parser.parse_args()
 
     spec = LAUNCH_POSTS[args.post]
-    slides: list[Path] = spec["slides"]
+    slides: list[Path] = []
+    for p in spec["slides"]:
+        hd_jpg = LAUNCH_DIR / "fb_hd" / f"{p.stem}.jpg"
+        slides.append(hd_jpg if hd_jpg.exists() else p)
     missing = [str(p) for p in slides if not p.exists()]
     if missing:
         raise FileNotFoundError(f"Missing slide(s): {missing}")

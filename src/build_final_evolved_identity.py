@@ -26,10 +26,11 @@ from pathlib import Path
 
 import numpy as np
 from jinja2 import Environment
-from PIL import Image, ImageEnhance, ImageFilter
+from PIL import Image, ImageCms, ImageEnhance, ImageFilter
 from playwright.sync_api import sync_playwright
 
-from build_luxury_brand_identity import BASE_LUX_CSS, load_luxury_fonts_css
+from brand_tokens import load_all_media_uris
+from build_luxury_brand_identity import BASE_LUX_CSS, COVER_C2_TMPL, PHOTOS_DIR, load_luxury_fonts_css
 from config import BRAND_LOGO_PATH, OUTPUT_DIR, get_logger
 
 logger = get_logger("build_final_evolved_identity")
@@ -789,25 +790,55 @@ LIVE_PAIRING_TMPL = (
 )
 
 
+def _save_fb_hd_pair(raw_png: Path, target_size: tuple[int, int], out_png: Path, out_jpg: Path) -> None:
+    """Downsample a 2x Retina Playwright render cleanly to Facebook's 2048px HD tier
+    as both lossless PNG and sRGB 4:4:4 (subsampling=0) high-quality JPEG."""
+    srgb_icc = ImageCms.ImageCmsProfile(ImageCms.createProfile("sRGB")).tobytes()
+    im = Image.open(raw_png).convert("RGB")
+    if im.size != target_size:
+        im = im.resize(target_size, Image.Resampling.LANCZOS)
+    im = im.filter(ImageFilter.UnsharpMask(radius=0.8, percent=38, threshold=2))
+    im.save(out_png, format="PNG", optimize=True, icc_profile=srgb_icc)
+    im.save(
+        out_jpg,
+        format="JPEG",
+        quality=96,
+        subsampling=0,
+        optimize=True,
+        progressive=True,
+        icc_profile=srgb_icc,
+    )
+
+
 def build_final(artifact_dir: Path | None = None) -> dict[str, Path]:
     FINAL_DIR.mkdir(parents=True, exist_ok=True)
     emblem_uri, _ = extract_and_polish_original_emblem(BRAND_LOGO_PATH)
     font_css = load_luxury_fonts_css()
+    media = load_all_media_uris()
+    cover_iv_uri = _file_uri(PHOTOS_DIR / "photo_cover_editorial_ivory.jpg")
     env = Environment(autoescape=True)
 
-    # Copy approved Archival Ivory Cover verbatim as the final cover banner
     final_cover = FINAL_DIR / "facebook_cover_banner_FINAL.png"
-    shutil.copy2(APPROVED_COVER_SRC, final_cover)
+    final_cover_jpg = FINAL_DIR / "facebook_cover_banner_FINAL_FB_HD.jpg"
+    final_profile = FINAL_DIR / "facebook_profile_logo_FINAL.png"
+    final_profile_jpg = FINAL_DIR / "facebook_profile_logo_FINAL_FB_HD.jpg"
 
-    outputs: dict[str, Path] = {"cover_final": final_cover}
+    outputs: dict[str, Path] = {
+        "cover_final": final_cover,
+        "cover_final_jpg": final_cover_jpg,
+        "profile_final": final_profile,
+        "profile_final_jpg": final_profile_jpg,
+    }
 
     with sync_playwright() as p:
         browser = p.chromium.launch(headless=True)
-        context = browser.new_context(device_scale_factor=1)
+        context_2x = browser.new_context(device_scale_factor=2)
+        context_1x = browser.new_context(device_scale_factor=1)
         try:
-            def snap(html: str, w: int, h: int, fname: str) -> Path:
+            def snap(html: str, w: int, h: int, fname: str, dpr: int = 1) -> Path:
                 out_p = FINAL_DIR / fname
-                pg = context.new_page()
+                ctx = context_2x if dpr == 2 else context_1x
+                pg = ctx.new_page()
                 pg.set_viewport_size({"width": w, "height": h})
                 try:
                     pg.set_content(html, wait_until="load")
@@ -815,13 +846,39 @@ def build_final(artifact_dir: Path | None = None) -> dict[str, Path]:
                     pg.screenshot(path=str(out_p), type="png")
                 finally:
                     pg.close()
-                logger.info("Rendered %s (%dx%d)", fname, w, h)
+                logger.info("Rendered %s (%dx%d @ %dx)", fname, w, h, dpr)
                 return out_p
 
-            outputs["ed_a"] = snap(env.from_string(EDITION_A_TMPL).render(font_css=font_css, emblem_uri=emblem_uri), 1080, 1080, "logo_edition_A_archival_ivory.png")
-            outputs["ed_b"] = snap(env.from_string(EDITION_B_TMPL).render(font_css=font_css, emblem_uri=emblem_uri), 1080, 1080, "logo_edition_B_university_seal.png")
-            outputs["ed_c"] = snap(env.from_string(EDITION_C_TMPL).render(font_css=font_css, emblem_uri=emblem_uri), 1080, 1080, "logo_edition_C_emerald_bezel.png")
-            outputs["master_horiz"] = snap(env.from_string(MASTER_HORIZ_TMPL).render(font_css=font_css, emblem_uri=emblem_uri), 2000, 760, "logo_master_print_lockup.png")
+            # Render Approved Archival Ivory Cover at 2x Retina (3280x1248) -> Facebook HD 2048x780
+            raw_cover = snap(
+                env.from_string(COVER_C2_TMPL).render(font_css=font_css, media=media, cover_iv_uri=cover_iv_uri),
+                1640,
+                624,
+                "_tmp_cover_2x.png",
+                dpr=2,
+            )
+            _save_fb_hd_pair(raw_cover, (2048, 780), final_cover, final_cover_jpg)
+            raw_cover.unlink(missing_ok=True)
+            shutil.copy2(final_cover, APPROVED_COVER_SRC)
+
+            outputs["ed_a"] = snap(env.from_string(EDITION_A_TMPL).render(font_css=font_css, emblem_uri=emblem_uri), 1080, 1080, "logo_edition_A_archival_ivory.png", dpr=1)
+            outputs["ed_b"] = snap(env.from_string(EDITION_B_TMPL).render(font_css=font_css, emblem_uri=emblem_uri), 1080, 1080, "logo_edition_B_university_seal.png", dpr=1)
+
+            # Render Locked Edition C Profile Picture at 2x Retina (2160x2160) -> Facebook HD 2048x2048
+            raw_ed_c = snap(
+                env.from_string(EDITION_C_TMPL).render(font_css=font_css, emblem_uri=emblem_uri),
+                1080,
+                1080,
+                "_tmp_ed_c_2x.png",
+                dpr=2,
+            )
+            ed_c_out = FINAL_DIR / "logo_edition_C_emerald_bezel.png"
+            _save_fb_hd_pair(raw_ed_c, (2048, 2048), ed_c_out, final_profile_jpg)
+            raw_ed_c.unlink(missing_ok=True)
+            shutil.copy2(ed_c_out, final_profile)
+            outputs["ed_c"] = ed_c_out
+
+            outputs["master_horiz"] = snap(env.from_string(MASTER_HORIZ_TMPL).render(font_css=font_css, emblem_uri=emblem_uri), 2000, 760, "logo_master_print_lockup.png", dpr=1)
 
             outputs["evolution_board"] = snap(
                 env.from_string(EVOLUTION_BOARD_TMPL).render(
@@ -834,6 +891,7 @@ def build_final(artifact_dir: Path | None = None) -> dict[str, Path]:
                 1880,
                 1140,
                 "FINAL_LOGO_EVOLUTION_BOARD.png",
+                dpr=1,
             )
 
             welcome_uri = _file_uri(OUTPUT_DIR / "launch_posts/post1_slide01_welcome_cover.png")
@@ -848,9 +906,11 @@ def build_final(artifact_dir: Path | None = None) -> dict[str, Path]:
                 1800,
                 1410,
                 "FINAL_FACEBOOK_LIVE_PREVIEW.png",
+                dpr=1,
             )
         finally:
-            context.close()
+            context_2x.close()
+            context_1x.close()
             browser.close()
 
     if artifact_dir is not None:

@@ -858,10 +858,13 @@ def render_cards(
         if limit is not None:
             indices = indices[:limit]
 
+    from PIL import Image, ImageCms, ImageFilter
+    srgb_icc = ImageCms.ImageCmsProfile(ImageCms.createProfile("sRGB")).tobytes()
+
     rendered = 0
     with sync_playwright() as p:
         browser = p.chromium.launch(headless=True)
-        context = browser.new_context(device_scale_factor=1)
+        context = browser.new_context(device_scale_factor=2)
         try:
             for idx in indices:
                 row = df.loc[idx].to_dict()
@@ -876,14 +879,30 @@ def render_cards(
                 ctx = build_card_context(row, enriched_cache.get(post_id, {}), media, font_css)
                 rendered_html = tmpl.render(**ctx)
 
+                raw_2x = IMAGES_DIR / f"_tmp_2x_{post_id}.png"
                 page = context.new_page()
                 page.set_viewport_size({"width": FB_WIDTH, "height": FB_HEIGHT})
                 try:
                     page.set_content(rendered_html, wait_until="load")
                     page.evaluate("() => document.fonts.ready")
-                    page.screenshot(path=str(out_path), type="png")
+                    page.screenshot(path=str(raw_2x), type="png")
                 finally:
                     page.close()
+
+                im = Image.open(raw_2x).convert("RGB").resize((2048, 2048), Image.Resampling.LANCZOS)
+                im = im.filter(ImageFilter.UnsharpMask(radius=0.8, percent=35, threshold=2))
+                im.save(out_path, format="PNG", optimize=True, icc_profile=srgb_icc)
+                out_jpg = IMAGES_DIR / f"{post_id}_facebook_hd.jpg"
+                im.save(
+                    out_jpg,
+                    format="JPEG",
+                    quality=95,
+                    subsampling=0,
+                    optimize=True,
+                    progressive=True,
+                    icc_profile=srgb_icc,
+                )
+                raw_2x.unlink(missing_ok=True)
 
                 rel = out_path.relative_to(ROOT_DIR).as_posix()
                 df.at[idx, "Image_Path"] = rel

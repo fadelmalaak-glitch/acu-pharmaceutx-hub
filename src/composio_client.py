@@ -167,11 +167,12 @@ class ComposioClient:
             if page_token:
                 version = os.getenv("META_GRAPH_API_VERSION", "v21.0").strip()
                 graph_url = f"https://graph.facebook.com/{version}/{pid}/photos"
+                mime = "image/jpeg" if image_path.suffix.lower() in (".jpg", ".jpeg") else "image/png"
                 with image_path.open("rb") as img_fh:
                     resp = requests.post(
                         graph_url,
                         data={"caption": caption, "published": "true", "access_token": page_token},
-                        files={"source": (image_path.name, img_fh, "image/png")},
+                        files={"source": (image_path.name, img_fh, mime)},
                         timeout=REQUEST_TIMEOUT,
                     )
                 resp.raise_for_status()
@@ -291,6 +292,20 @@ class ComposioClient:
             "ok": upd.ok,
             "body": upd.json() if upd.content else {},
         }
+
+    def delete_post(self, post_id: str) -> dict[str, Any]:
+        """Delete a Page post via official Meta Graph API (e.g., to replace a lower-res draft with HD)."""
+        pid = self.resolve_page_id()
+        page_token = self._get_ephemeral_page_token(pid)
+        if not page_token:
+            raise RuntimeError("Could not obtain ephemeral Page OAuth token from Composio.")
+        version = os.getenv("META_GRAPH_API_VERSION", "v21.0").strip()
+        resp = requests.delete(
+            f"https://graph.facebook.com/{version}/{post_id}",
+            params={"access_token": page_token},
+            timeout=REQUEST_TIMEOUT,
+        )
+        return {"post_id": post_id, "status_code": resp.status_code, "ok": resp.ok, "body": resp.json() if resp.content else {}}
 
     def get_post_comments(self, fb_post_id: str, limit: int = 25) -> list[dict[str, Any]]:
         pid = self.resolve_page_id()
