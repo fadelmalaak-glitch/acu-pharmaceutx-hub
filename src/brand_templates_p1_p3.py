@@ -33,19 +33,20 @@ BASE_RESET = """
     gap: 10px;
   }
   .brand-mini img.emb {
-    width: 34px;
-    height: 34px;
+    width: 42px;
+    height: 42px;
     object-fit: contain;
-    mix-blend-mode: multiply;
+    border-radius: 50%;
+    mix-blend-mode: normal;
   }
   .brand-mini-dark img.emb {
-    width: 34px;
-    height: 34px;
+    width: 42px;
+    height: 42px;
     object-fit: contain;
+    border-radius: 50%;
     mix-blend-mode: normal !important;
-    background: #F6F3EC;
-    border-radius: 7px;
-    padding: 3px;
+    background: transparent;
+    padding: 0;
   }
   .crest-mini {
     height: 36px;

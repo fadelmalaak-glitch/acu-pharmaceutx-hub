@@ -403,14 +403,19 @@ def build_dashboard(post_ids: list[str] | None = None, include_undrafted: bool =
         "lint_pass_pct": int(round(100 * lint_passed / len(items))) if items else 100,
     }
 
+    final_logo = OUTPUT_DIR / "final_brand_identity" / "facebook_profile_logo_FINAL.png"
+    final_banner = OUTPUT_DIR / "final_brand_identity" / "facebook_cover_banner_FINAL.png"
+    active_logo = final_logo if final_logo.exists() else BRAND_LOGO_PATH
+    active_banner = final_banner if final_banner.exists() else BRAND_BANNER_PATH
+
     env = Environment(autoescape=True)
     html_out = env.from_string(DASHBOARD_TEMPLATE).render(
         items=items,
         stats=stats,
         faculty_members=faculty_members,
         facebook_page_url=FACEBOOK_PAGE_URL,
-        logo_rel=_rel_from_output(BRAND_LOGO_PATH),
-        banner_rel=_rel_from_output(BRAND_BANNER_PATH),
+        logo_rel=_rel_from_output(active_logo),
+        banner_rel=_rel_from_output(active_banner),
         generated_at=cairo_now().strftime("%Y-%m-%d %H:%M %Z"),
     )
     REVIEW_PREVIEW_PATH.write_text(html_out, encoding="utf-8")

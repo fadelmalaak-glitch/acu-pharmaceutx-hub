@@ -365,7 +365,12 @@ def load_all_media_uris() -> dict[str, str]:
     """Load official university, faculty, and magazine logos + verified editorial photos as data URIs."""
     media: dict[str, str] = {}
 
-    if BRAND_LOGO_PATH.exists():
+    edition_c_seal = BRAND_DIR / "logo_edition_c_seal_transparent.png"
+    if edition_c_seal.exists():
+        emblem = Image.open(edition_c_seal).convert("RGBA")
+        emblem.thumbnail((240, 240), Image.Resampling.LANCZOS)
+        media["logo_emblem"] = _img_to_uri(emblem, "PNG")
+    elif BRAND_LOGO_PATH.exists():
         logo = Image.open(BRAND_LOGO_PATH).convert("RGBA")
         w, h = logo.size
         emblem = logo.crop((int(w * 0.14), int(h * 0.11), int(w * 0.86), int(h * 0.60)))

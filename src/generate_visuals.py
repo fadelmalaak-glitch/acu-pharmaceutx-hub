@@ -590,10 +590,11 @@ APPROVED_P2_T1_TEMPLATE = """<!DOCTYPE html>
     gap: 10px;
   }
   .brand-mini img.emb {
-    width: 36px;
-    height: 36px;
+    width: 44px;
+    height: 44px;
     object-fit: contain;
-    mix-blend-mode: multiply;
+    border-radius: 50%;
+    mix-blend-mode: normal;
   }
   .brand-name {
     font-weight: 800;
