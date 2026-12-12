@@ -45,7 +45,7 @@ from config import (
 # Live introductory launch posts monitored alongside weekly & paper schedules
 MONITORED_LAUNCH_POSTS: list[tuple[str, str]] = [
     ("LAUNCH-001", "1558936497292928_122104892475572808"),
-    ("LAUNCH-002", "1558936497292928_122104894053572808"),
+    ("LAUNCH-002", "1558936497292928_122105900385572808"),
 ]
 MAX_SAFE_REPLIES_PER_RUN = 5
 

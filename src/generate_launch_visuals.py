@@ -974,15 +974,15 @@ POST2_SLIDE02_TMPL = (
     border-radius: 16px;
     overflow: hidden;
     border: 2px solid #C59B43;
-    background: #07261D;
+    background: radial-gradient(circle at 50% 34%, #155943 0%, #092E22 72%, #062118 100%);
     flex-shrink: 0;
     display: flex;
     align-items: flex-end;
     justify-content: center;
   }
   .hod-visual img {
-    width: 96%;
-    height: 96%;
+    width: 98%;
+    height: 97%;
     object-fit: contain;
     object-position: bottom center;
     display: block;
