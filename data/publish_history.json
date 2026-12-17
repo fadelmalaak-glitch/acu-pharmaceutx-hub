@@ -13,5 +13,20 @@
     "jitter_minutes": 22.41,
     "dry_run": false,
     "status": "PUBLISHED"
+  },
+  {
+    "timestamp_utc": "2026-12-17T21:15:37.966466+00:00",
+    "cairo_time": "2026-12-17T23:15:37.966489+02:00",
+    "post_id": "W01-THU",
+    "pathway_code": "P03",
+    "topic": "Liposome vs. Niosome — Bilayer Structure, Stability & Cost",
+    "platform": "facebook",
+    "page_url": "https://www.facebook.com/acu.pharmaceutx.hub.2026/",
+    "backend": "composio_mcp",
+    "remote_post_id": "1558936497292928_122109202119572808",
+    "permalink_url": "https://www.facebook.com/122104042245572808/posts/122109202119572808",
+    "jitter_minutes": 23.12,
+    "dry_run": false,
+    "status": "PUBLISHED"
   }
 ]
