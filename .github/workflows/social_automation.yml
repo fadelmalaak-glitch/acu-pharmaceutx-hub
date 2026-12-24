@@ -2,10 +2,12 @@ name: ACU PharmaceutX Hub — Cloud 6-Pathway Facebook Automation
 
 on:
   schedule:
-    # Twice-weekly 6-Pathway Facebook publishing (Monday & Thursday — zero PC required!)
-    # 17:00 UTC = 7:00 PM Africa/Cairo (EET winter) / 8:00 PM Africa/Cairo (EEST summer)
-    # Randomized 7-38 min anti-bot jitter fires naturally inside the 7:00-8:30 PM Cairo student peak window.
-    - cron: "0 17 * * 1,4"
+    # Twice-weekly 6-Pathway Facebook publishing (Monday & Thursday — $0 free forever on public repo!)
+    # Off-peak minute (:19) avoids GitHub's congested :00 cron queue:
+    #   Primary slot: 16:19 UTC = 6:19 PM Cairo (EET) / 7:19 PM Cairo (EEST) + 7-38 min jitter
+    #   Backup slot:  18:37 UTC = 8:37 PM Cairo (EET) / 9:37 PM Cairo (EEST) — auto-skips if primary already posted (36h guard)
+    - cron: "19 16 * * 1,4"
+    - cron: "37 18 * * 1,4"
 
     # Safe Facebook comment polling every 4 hours at :17 past the hour (never on-the-hour)
     - cron: "17 */4 * * *"
@@ -143,7 +145,7 @@ jobs:
   publish_facebook_posts:
     name: Publish Approved 6-Pathway Facebook Post (Max 1/run, 2/week)
     if: >-
-      (github.event_name == 'schedule' && github.event.schedule == '0 17 * * 1,4') ||
+      (github.event_name == 'schedule' && (github.event.schedule == '19 16 * * 1,4' || github.event.schedule == '37 18 * * 1,4')) ||
       (github.event_name == 'workflow_dispatch' && (inputs.mode == 'publish' || inputs.mode == 'dry_run'))
     runs-on: ubuntu-latest
     timeout-minutes: 55
@@ -206,7 +208,7 @@ jobs:
     needs: [publish_facebook_posts]
     if: >-
       always() && (
-        (github.event_name == 'schedule' && github.event.schedule == '0 17 * * 1,4' && needs.publish_facebook_posts.result == 'success') ||
+        (github.event_name == 'schedule' && (github.event.schedule == '19 16 * * 1,4' || github.event.schedule == '37 18 * * 1,4') && needs.publish_facebook_posts.result == 'success') ||
         (github.event_name == 'workflow_dispatch' && inputs.mode == 'prepare_next_batch')
       )
     runs-on: ubuntu-latest

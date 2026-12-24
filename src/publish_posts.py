@@ -72,20 +72,59 @@ def save_publish_history(history: list[dict[str, Any]]) -> None:
     PUBLISH_HISTORY_PATH.write_text(json.dumps(history, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
 
 
-def count_published_last_7_days() -> int:
-    """Count automated weekly posts published in the rolling last 7 days (cloud-persistent)."""
-    cutoff = datetime.now(timezone.utc) - timedelta(days=7)
-    recent_posts: set[str] = set()
+MIN_HOURS_BETWEEN_POSTS = 36
+GRACE_NEXT_DAY_MAP = {"Mon": "Tue", "Tue": "Wed", "Wed": "Thu", "Thu": "Fri", "Fri": "Sat", "Sat": "Sun", "Sun": "Mon"}
+GRACE_CUTOFF_HOUR_CAIRO = 8  # Allows delayed Mon/Thu crons to still publish up to 08:00 AM next morning Cairo time
+
+
+def count_published_this_cairo_week(now_cairo: datetime) -> int:
+    """Count automated posts published in the current Africa/Cairo ISO calendar week (Mon-Sun).
+
+    Avoids the rolling 168-hour lockout trap when a Monday post publishes late in the evening.
+    """
+    target_iso = now_cairo.isocalendar()[:2]  # (iso_year, iso_week)
+    tz = now_cairo.tzinfo
+    week_posts: set[str] = set()
+    for rec in load_publish_history():
+        try:
+            if rec.get("dry_run") or rec.get("status") != "PUBLISHED":
+                continue
+            ts = datetime.fromisoformat(rec["timestamp_utc"]).astimezone(tz)
+            if ts.isocalendar()[:2] == target_iso and rec.get("post_id"):
+                week_posts.add(str(rec["post_id"]))
+        except Exception:
+            continue
+    return len(week_posts)
+
+
+def hours_since_last_publish(now_utc: datetime | None = None) -> float | None:
+    """Return hours elapsed since the most recent published automated post (or None)."""
+    now = now_utc or datetime.now(timezone.utc)
+    latest: datetime | None = None
     for rec in load_publish_history():
         try:
             if rec.get("dry_run") or rec.get("status") != "PUBLISHED":
                 continue
             ts = datetime.fromisoformat(rec["timestamp_utc"])
-            if ts >= cutoff and rec.get("post_id"):
-                recent_posts.add(str(rec["post_id"]))
+            if latest is None or ts > latest:
+                latest = ts
         except Exception:
             continue
-    return len(recent_posts)
+    if latest is None:
+        return None
+    return (now - latest).total_seconds() / 3600.0
+
+
+def is_within_publish_window(now_cairo: datetime) -> tuple[bool, str]:
+    """Allow Mon/Thu (any Cairo time) plus early-morning next-day grace window (00:00-07:59 Cairo)
+    so GitHub Actions cron delays crossing midnight never silently drop a scheduled post."""
+    day = now_cairo.strftime("%a")
+    if day in ALLOWED_PUBLISH_WEEKDAYS:
+        return True, f"scheduled day ({day})"
+    grace_days = {GRACE_NEXT_DAY_MAP[d] for d in ALLOWED_PUBLISH_WEEKDAYS if d in GRACE_NEXT_DAY_MAP}
+    if day in grace_days and now_cairo.hour < GRACE_CUTOFF_HOUR_CAIRO:
+        return True, f"midnight cron-delay grace window ({day} {now_cairo.strftime('%H:%M')} Cairo)"
+    return False, f"outside scheduled days ({','.join(ALLOWED_PUBLISH_WEEKDAYS)})"
 
 
 def append_audit(record: dict[str, Any]) -> None:
@@ -242,22 +281,34 @@ def main() -> None:
         except Exception as exc:
             logger.warning("[DRY-RUN] Composio OAuth health check warning: %s", exc)
 
-    weekly_count = count_published_last_7_days()
-    logger.info("Rolling 7-day automated published count: %d / %d max", weekly_count, MAX_POSTS_PER_WEEK)
+    weekly_count = count_published_this_cairo_week(now_cairo)
+    iso_yr, iso_wk = now_cairo.isocalendar()[:2]
+    logger.info("ISO Week %d-W%02d (Cairo Mon-Sun) published count: %d / %d max", iso_yr, iso_wk, weekly_count, MAX_POSTS_PER_WEEK)
     if weekly_count >= MAX_POSTS_PER_WEEK:
-        logger.info("Weekly cap (%d posts/week) reached. Stopping safely.", MAX_POSTS_PER_WEEK)
+        logger.info("Weekly cap (%d posts/week) reached for %d-W%02d. Stopping safely.", MAX_POSTS_PER_WEEK, iso_yr, iso_wk)
         return
 
-    if weekday_short not in ALLOWED_PUBLISH_WEEKDAYS and not args.ignore_schedule_window:
+    elapsed_h = hours_since_last_publish()
+    if elapsed_h is not None and elapsed_h < MIN_HOURS_BETWEEN_POSTS and not args.ignore_schedule_window:
+        if args.dry_run:
+            logger.info("[DRY-RUN] Last automated post was %.1f h ago (< %dh anti-double-post guard). Live run would skip cleanly.", elapsed_h, MIN_HOURS_BETWEEN_POSTS)
+        else:
+            logger.info("Last automated post was %.1f h ago (< %dh spacing guard — backup cron dedup). Exiting cleanly.", elapsed_h, MIN_HOURS_BETWEEN_POSTS)
+            return
+
+    in_window, window_reason = is_within_publish_window(now_cairo)
+    if not in_window and not args.ignore_schedule_window:
         if args.dry_run:
             logger.info(
-                "[DRY-RUN] Today (%s) is outside configured publish days (%s). Continuing dry-run inspection.",
+                "[DRY-RUN] Today (%s) is %s. Continuing dry-run inspection.",
                 weekday_short,
-                ",".join(ALLOWED_PUBLISH_WEEKDAYS),
+                window_reason,
             )
         else:
-            logger.info("Today (%s) is not a scheduled publishing day (%s). Exiting cleanly.", weekday_short, ",".join(ALLOWED_PUBLISH_WEEKDAYS))
+            logger.info("Today (%s) is %s. Exiting cleanly.", weekday_short, window_reason)
             return
+    elif in_window:
+        logger.info("Publish window verified: %s.", window_reason)
 
     using_weekly = args.queue == "weekly" and WEEKLY_QUEUE_CSV_PATH.exists()
     df = load_weekly_queue() if using_weekly else load_queue()
