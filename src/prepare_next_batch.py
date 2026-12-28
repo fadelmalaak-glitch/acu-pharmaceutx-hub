@@ -667,11 +667,35 @@ def main() -> None:
     used_topics = {str(x).strip().lower() for x in wdf["Topic"] if str(x).strip()}
 
     qdf = load_queue()
-    p2_pool = [
-        str(r["Post_ID"]).strip()
-        for _, r in qdf.iterrows()
+    conan_ids: set[str] = set()
+    conan_path = DATA_DIR / "conan_discoveries.json"
+    if conan_path.exists():
+        try:
+            conan_ids = {
+                str(d.get("post_id", "")).strip().upper()
+                for d in json.loads(conan_path.read_text(encoding="utf-8"))
+                if d.get("post_id")
+            }
+        except Exception:
+            pass
+
+    def _p2_sort_key(item: tuple[int, pd.Series]) -> tuple[int, int, int, int]:
+        row_idx, r = item
+        pid = str(r["Post_ID"]).strip().upper()
+        year_raw = str(r.get("Year", "")).strip()
+        year_val = int(year_raw[:4]) if year_raw[:4].isdigit() else 0
+        is_conan = 1 if pid in conan_ids else 0
+        pid_num = int(pid.split("-")[1]) if "-" in pid and pid.split("-")[1].isdigit() else 0
+        # Newest Conan discoveries first, then newest publication year, then preserve original queue order
+        return (-is_conan, -year_val, -pid_num if is_conan else 0, row_idx)
+
+    unused_p2_rows = [
+        (idx, r)
+        for idx, r in qdf.iterrows()
         if str(r["Post_ID"]).strip().upper() not in used_p2 and not str(r.get("FB_Post_ID", "")).strip()
     ]
+    unused_p2_rows.sort(key=_p2_sort_key)
+    p2_pool = [str(r["Post_ID"]).strip() for _, r in unused_p2_rows]
     if len(p2_pool) < 2:
         raise RuntimeError("Fewer than 2 unscheduled ACU papers remain in acu_pharmaceutics_queue.csv.")
     chosen_p2 = p2_pool[:2]
