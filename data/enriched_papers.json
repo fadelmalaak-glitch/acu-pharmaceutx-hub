@@ -655,5 +655,408 @@
       "pubmed"
     ],
     "fetched_at": "2026-12-10T22:44:53.063720+00:00"
+  },
+  "PHX-007": {
+    "post_id": "PHX-007",
+    "title": "Medicagenic Acid–Loaded PEGylated Nanoliposomes Enhance Anti-Lung Cancer Activity via EGFR/PI3K/AKT/mTOR inhibition and p53/Caspase-Associated Apoptosis in A549 Cells",
+    "verified_title": "Medicagenic acid-loaded pegylated nanoliposomes enhance anti-lung cancer activity via EGFR/PI3K/AKT/mTOR inhibition and P53/caspase-associated apoptosis in A549 cells.",
+    "journal": "Nanomedicine: Nanotechnology, Biology, and Medicine",
+    "year": "2026",
+    "pub_date": "2026-11-30",
+    "impact_factor": "4.3",
+    "quartile": "Q2",
+    "doi": "10.1016/j.nano.2026.103067",
+    "canonical_url": "https://doi.org/10.1016/j.nano.2026.103067",
+    "pmid": "43110185",
+    "joint_paper": false,
+    "department_authors_count": 1,
+    "acu_authors": [
+      {
+        "name": "Aya Mohamed Adel Elfouly",
+        "degree": "Ph.D./Ass. Prof.",
+        "prefix": "Ass. Prof.",
+        "role": "Assistant Professor of Pharmaceutics",
+        "titled_name": "Ass. Prof. Aya Mohamed Adel Elfouly",
+        "surname": "Elfouly",
+        "initials": "AE",
+        "orcid": "0000-0001-8397-7025",
+        "photo": "brand/faculty_photos/aya_elfouly.png"
+      }
+    ],
+    "all_authors": [
+      "Mohamed S Nafie",
+      "Nourhan M El Samaloty",
+      "Aya S Ayed",
+      "Alshaymaa Amin Zaki Elbahy",
+      "Aya Adel Fouly",
+      "Nadine Wafik Nabih",
+      "Hatem Mohamed",
+      "Hatem A F M Hassan",
+      "Nour M Abdel-Kader",
+      "Maria Braoudaki",
+      "Sherif Ashraf Fahmy"
+    ],
+    "article_category": "Original Research",
+    "keywords": [
+      "Apoptosis",
+      "Drug delivery",
+      "Lung cancer",
+      "Medicagenic acid",
+      "PEGylated nanoliposomes",
+      "Nanoparticle-Based Drug Delivery",
+      "RNA Interference and Gene Delivery",
+      "Pharmacology and Nanomedicine Research"
+    ],
+    "verified_abstract": "We developed medicagenic acid-loaded PEGylated nanoliposomes (Med@PEG/NLip) by thin-film hydration and extrusion and evaluated their physicochemical properties and in vitro activity against A549 lung cancer cells. The nanoliposomes showed a mean hydrodynamic diameter of 220.7 ± 2.7 nm, a polydispersity index of 0.18, a zeta potential of -25.57 ± 3.01 mV, and an encapsulation efficiency of 86.83 ± 3.72%. Cumulative drug release after 72 h was 39.0% at pH 7.4 and 81.5% at pH 5.5. In A549 cells, the reported IC50 was 0.76 μg/mL for Med@PEG/NLip versus 17.54 μg/mL for free medicagenic acid. Flow-cytometric analyses showed changes consistent with apoptosis-associated cell death. These findings support further investigation of Med@PEG/NLip as an in vitro drug-delivery platform, with additional studies required to establish its efficacy and safety in vivo.",
+    "abstract_source": "pubmed",
+    "abstract_verified": true,
+    "cited_by_count": 0,
+    "is_open_access": true,
+    "open_access_url": "https://doi.org/10.1016/j.nano.2026.103067",
+    "publisher": "Elsevier BV",
+    "sources_used": [
+      "openalex",
+      "crossref",
+      "pubmed"
+    ],
+    "fetched_at": "2026-12-28T21:26:21.977396+00:00"
+  },
+  "PHX-106": {
+    "post_id": "PHX-106",
+    "title": "Epigallocatechin gallate-functionalized mixed-matrix scaffolds for localized terbinafine hydrochloride delivery in vulvovaginal candidiasis",
+    "verified_title": "Epigallocatechin gallate-functionalized mixed-matrix scaffolds for localized terbinafine hydrochloride delivery in vulvovaginal candidiasis",
+    "journal": "Journal of Drug Delivery Science and Technology",
+    "year": "2026",
+    "pub_date": "2026-12-18",
+    "impact_factor": "",
+    "quartile": "",
+    "doi": "10.1016/j.jddst.2026.109276",
+    "canonical_url": "https://doi.org/10.1016/j.jddst.2026.109276",
+    "pmid": "",
+    "joint_paper": true,
+    "department_authors_count": 3,
+    "acu_authors": [
+      {
+        "name": "Rana Refaat Makar",
+        "degree": "Ph.D./Ass. Prof.",
+        "prefix": "Ass. Prof.",
+        "role": "Assistant Professor of Pharmaceutics",
+        "titled_name": "Ass. Prof. Rana Refaat Makar",
+        "surname": "Makar",
+        "initials": "RM",
+        "orcid": "",
+        "photo": "brand/faculty_photos/rana_makar.png"
+      },
+      {
+        "name": "Alaa Hamed Salama",
+        "degree": "Ph.D./Professor",
+        "prefix": "Prof.",
+        "role": "Professor of Pharmaceutics",
+        "titled_name": "Prof. Alaa Hamed Salama",
+        "surname": "Salama",
+        "initials": "AS",
+        "orcid": "0000-0003-0028-2645",
+        "photo": "brand/faculty_photos/alaa_hamed.png"
+      },
+      {
+        "name": "Reem Ragaey Ibrahim",
+        "degree": "Ph.D./Associate Professor",
+        "prefix": "Assoc. Prof.",
+        "role": "Associate Professor of Pharmaceutics",
+        "titled_name": "Assoc. Prof. Reem Ragaey Ibrahim",
+        "surname": "Ibrahim",
+        "initials": "RI",
+        "orcid": "0000-0002-2389-6511",
+        "photo": "brand/faculty_photos/reem_ragaey.png"
+      }
+    ],
+    "all_authors": [
+      "Rana R. Makar",
+      "Alaa Hamed Salama",
+      "Abeer Salama",
+      "Mohamed Azab El‐Liethy",
+      "Riham Omar Bakr",
+      "Reem R. Ibrahim"
+    ],
+    "article_category": "Original Research",
+    "keywords": [
+      "Advanced Drug Delivery Systems",
+      "Hydrogels: synthesis, properties, applications",
+      "Antifungal resistance and susceptibility"
+    ],
+    "verified_abstract": "",
+    "abstract_source": "metadata_only",
+    "abstract_verified": false,
+    "cited_by_count": 0,
+    "is_open_access": false,
+    "open_access_url": "https://doi.org/10.1016/j.jddst.2026.109276",
+    "publisher": "Elsevier BV",
+    "sources_used": [
+      "openalex",
+      "crossref"
+    ],
+    "fetched_at": "2026-12-28T21:27:23.818762+00:00"
+  },
+  "PHX-107": {
+    "post_id": "PHX-107",
+    "title": "Optimization of rivaroxaban biodegradable hollow microparticles for prophylaxis against pulmonary embolism",
+    "verified_title": "Optimization of rivaroxaban biodegradable hollow microparticles for prophylaxis against pulmonary embolism",
+    "journal": "Journal of Drug Delivery Science and Technology",
+    "year": "2026",
+    "pub_date": "2026-12-04",
+    "impact_factor": "",
+    "quartile": "",
+    "doi": "10.1016/j.jddst.2026.109249",
+    "canonical_url": "https://doi.org/10.1016/j.jddst.2026.109249",
+    "pmid": "",
+    "joint_paper": true,
+    "department_authors_count": 3,
+    "acu_authors": [
+      {
+        "name": "Shaymaa Mohamed ElHady",
+        "degree": "Ph.D./Ass. Prof.",
+        "prefix": "Ass. Prof.",
+        "role": "Assistant Professor of Pharmaceutics",
+        "titled_name": "Ass. Prof. Shaymaa Mohamed ElHady",
+        "surname": "ElHady",
+        "initials": "SE",
+        "orcid": "0000-0001-5360-9942",
+        "photo": "brand/faculty_photos/shaymaa_elhady.png"
+      },
+      {
+        "name": "Amal Saber Mohamed Abu El-Enin",
+        "degree": "Ph.D./Professor",
+        "prefix": "Prof.",
+        "role": "Professor of Pharmaceutics",
+        "titled_name": "Prof. Amal Saber Mohamed Abu El-Enin",
+        "surname": "El-Enin",
+        "initials": "AE",
+        "orcid": "0000-0002-6072-564X",
+        "photo": "brand/faculty_photos/amal_saber.png"
+      },
+      {
+        "name": "Samar Mamdouh Kamal Abouelatta",
+        "degree": "Ph.D./Associate Professor",
+        "prefix": "Assoc. Prof.",
+        "role": "Associate Professor of Pharmaceutics",
+        "titled_name": "Assoc. Prof. Samar Mamdouh Kamal Abouelatta",
+        "surname": "Abouelatta",
+        "initials": "SA",
+        "orcid": "0000-0002-9225-7852",
+        "photo": "brand/faculty_photos/samar_mamdouh.png"
+      }
+    ],
+    "all_authors": [
+      "Shaymaa M. El-Hady",
+      "Sally Atef Fahim",
+      "Mohamed H.H. AbouGhaly",
+      "Amal Saber Mohammed Abu El-Enin",
+      "Omaima Naim El-Gazayerly",
+      "Samar M. Abouelatta"
+    ],
+    "article_category": "Original Research",
+    "keywords": [
+      "Inhalation and Respiratory Drug Delivery",
+      "Advanced Drug Delivery Systems",
+      "Nanoparticle-Based Drug Delivery"
+    ],
+    "verified_abstract": "",
+    "abstract_source": "metadata_only",
+    "abstract_verified": false,
+    "cited_by_count": 0,
+    "is_open_access": false,
+    "open_access_url": "https://doi.org/10.1016/j.jddst.2026.109249",
+    "publisher": "Elsevier BV",
+    "sources_used": [
+      "openalex",
+      "crossref"
+    ],
+    "fetched_at": "2026-12-28T21:27:25.391931+00:00"
+  },
+  "PHX-108": {
+    "post_id": "PHX-108",
+    "title": "Effect of Chitosan Phonophoresis on Cervical Pain, Disability and Cervical Range of Motion in Smartphone-Addicted Users Aged 16–19 Years: Randomized Controlled Trial",
+    "verified_title": "Effect of Chitosan Phonophoresis on Cervical Pain, Disability and Cervical Range of Motion in Smartphone-Addicted Users Aged 16-19 Years: Randomized Controlled Trial.",
+    "journal": "Healthcare",
+    "year": "2026",
+    "pub_date": "2026-10-26",
+    "impact_factor": "",
+    "quartile": "",
+    "doi": "10.3390/healthcare14213626",
+    "canonical_url": "https://doi.org/10.3390/healthcare14213626",
+    "pmid": "43028648",
+    "joint_paper": false,
+    "department_authors_count": 1,
+    "acu_authors": [
+      {
+        "name": "Hala Nehad Elshagea",
+        "degree": "Ph.D./Ass. Prof.",
+        "prefix": "Ass. Prof.",
+        "role": "Assistant Professor of Pharmaceutics",
+        "titled_name": "Ass. Prof. Hala Nehad Elshagea",
+        "surname": "Elshagea",
+        "initials": "HE",
+        "orcid": "0000-0002-0873-8662",
+        "photo": "brand/faculty_photos/hala_elshagea.png"
+      }
+    ],
+    "all_authors": [
+      "Samar Salem Korney Ramdan",
+      "Lama Saad El-Din Mahmoud",
+      "Sara Abd El-Wahab Fetoh",
+      "Shahesta Ahmed Osama",
+      "Mohamed A Abdel Ghafar",
+      "Safaa M Elkholi",
+      "Baher A Daihom",
+      "Hala N ElShagea",
+      "Ahmed Sayed Mahmoud Tolba"
+    ],
+    "article_category": "Original Research",
+    "keywords": [
+      "cervical pain",
+      "cervical range of motion",
+      "chitosan",
+      "neck disability",
+      "phonophoresis",
+      "smartphone addiction",
+      "Musculoskeletal pain and rehabilitation",
+      "Ergonomics and Musculoskeletal Disorders",
+      "Myofascial pain diagnosis and treatment"
+    ],
+    "verified_abstract": "Background and Purpose: Prolonged smartphone use may contribute to cervical pain through sustained muscular overload and increased nociceptive input. This study investigated the effects of adding chitosan phonophoresis to conventional physical therapy on pain, disability, and cervical range of motion (ROM) in smartphone-addicted adolescents with cervical pain. Methods: Thirty-two participants aged 16-19 years with smartphone addiction and cervical pain were randomly assigned to a chitosan phonophoresis group or a control group. Outcomes were assessed before and after treatment using the Neck Disability Index (NDI), Visual Analog Scale for Pain (VAS-P), and cervical range-of-motion (CROM) device. Results: Both groups improved significantly after treatment. Compared with the control group, the chitosan phonophoresis group showed greater reductions in VAS-P (MD = -1.00, 95% CI: -1.59 to -0.41; p = 0.002) and NDI (MD = -3.13, 95% CI: -5.00 to -1.23; p = 0.002). Greater improvements were also observed in cervical ROM, including flexion (MD = 5.63°, 95% CI: 2.58 to 8.67), extension (MD = 6.25°, 95% CI: 1.90 to 10.59), right bending (MD = 3.75°, 95% CI: 1.74 to 5.76), left bending (MD = 4.38°, 95% CI: 1.95 to 6.79), right rotation (MD = 6.25°, 95% CI: 3.70 to 8.80), and left rotation (MD = 6.25°, 95% CI: 3.19 to 9.30; all p < 0.001). Conclusions: Adding chitosan phonophoresis to conventional physical therapy produced greater improvements in cervical pain, disability, and ROM. However, between-group differences in pain and disability were below commonly reported thresholds for clinically important change. Chitosan phonophoresis may be a useful adjunct in managing cervical disorders associated with prolonged smartphone use.",
+    "abstract_source": "pubmed",
+    "abstract_verified": true,
+    "cited_by_count": 1,
+    "is_open_access": true,
+    "open_access_url": "https://doi.org/10.3390/healthcare14213626",
+    "publisher": "MDPI AG",
+    "sources_used": [
+      "openalex",
+      "crossref",
+      "pubmed"
+    ],
+    "fetched_at": "2026-12-28T21:27:27.137123+00:00"
+  },
+  "PHX-109": {
+    "post_id": "PHX-109",
+    "title": "A Dual-Action nanoemulsified mucoadhesive polymeric buccal film of curcumin–lidocaine: non-Invasive targeting oral mucositis treatment via MMP-9 and NF-κβ pathways",
+    "verified_title": "A Dual-Action nanoemulsified mucoadhesive polymeric buccal film of curcumin-lidocaine: non-Invasive targeting oral mucositis treatment via MMP-9 and NF-κβ pathways.",
+    "journal": "Journal of drug targeting",
+    "year": "2026",
+    "pub_date": "2026-01-27",
+    "impact_factor": "",
+    "quartile": "",
+    "doi": "10.1080/1061186x.2026.2613056",
+    "canonical_url": "https://doi.org/10.1080/1061186x.2026.2613056",
+    "pmid": "41489596",
+    "joint_paper": false,
+    "department_authors_count": 1,
+    "acu_authors": [
+      {
+        "name": "Shahinaze Amry Aly Fouad",
+        "degree": "Ph.D./Professor",
+        "prefix": "Prof.",
+        "role": "Professor of Pharmaceutics",
+        "titled_name": "Prof. Shahinaze Amry Aly Fouad",
+        "surname": "Fouad",
+        "initials": "SF",
+        "orcid": "0000-0001-8980-4619",
+        "photo": "brand/faculty_photos/shahinaze_amry.png"
+      }
+    ],
+    "all_authors": [
+      "Sammar Fathy Elhabal",
+      "Marwa Saeed Farahat",
+      "Mahmoud H Teaima",
+      "Nahla A Elzohairy",
+      "Shahinaze A Fouad",
+      "Mohamed A El-Nabarawi"
+    ],
+    "article_category": "Original Research",
+    "keywords": [
+      "Mucoadhesive buccal film",
+      "anti-inflammatory therapy",
+      "curcumin",
+      "lidocaine",
+      "nanoemulsion",
+      "oral mucositis",
+      "Advanced Drug Delivery Systems",
+      "Oral health in cancer treatment",
+      "Oral Health Pathology and Treatment"
+    ],
+    "verified_abstract": "Oral mucositis (OM) is a debilitating condition that typically results from chemotherapy or radiotherapy, causing painful ulceration and inflammation in the oral cavity. This work optimised and tested a dual-action mucoadhesive buccal film containing curcumin (CUR) with lidocaine (LID) for the localised targeting treatment of OM to develope an anti-inflammatory and analgesic effects and mucosal healing. Mucoadhesive buccal films were formulated using a solvent casting technique based on nanoemulsion. Buccal films were produced combining plasticisers (PEG 400), hydrophilic polymers (PVA, HPMC, PVP), and permeation enhancers (Tween 80, Transcutol). The optimised formula have high folding endurance (>300 folds), uniform thickness (1.0 ± 0.01 mm), pH compatibility (6.7), and excellent drug content homogeneity (∼97% for LID and ∼96% for CUR). In vitro, the film released 95% of LID and 90% of CUR within 13 min. Ex vivo studies showed higher permeation of LID (95 µg/cm2) compared to CUR (80 µg/cm2). In vivo, the CUR-LID film significantly enhanced ulcer healing (∼95-100% by day 5), with complete mucosal regeneration and normalisation of inflammatory biomarkers to baseline levels. This work supports the CUR-LID buccal film as a prospective non-invasive platform for managing oral mucositis with better therapeutic outcomes, effective drug delivery, and prolonged mucosal contact.",
+    "abstract_source": "pubmed",
+    "abstract_verified": true,
+    "cited_by_count": 14,
+    "is_open_access": false,
+    "open_access_url": "https://doi.org/10.1080/1061186x.2026.2613056",
+    "publisher": "Informa UK Limited",
+    "sources_used": [
+      "openalex",
+      "crossref",
+      "pubmed"
+    ],
+    "fetched_at": "2026-12-28T21:27:28.622735+00:00"
+  },
+  "PHX-110": {
+    "post_id": "PHX-110",
+    "title": "Modulatory Role of Moringa Oleifera-Loaded Silver Nanoparticles on UCP1 and PPARGC1A Genes Expression in an Obesity Rat Model",
+    "verified_title": "Modulatory Role of Moringa Oleifera-Loaded Silver Nanoparticles on UCP1 and PPARGC1A Genes Expression in an Obesity Rat Model.",
+    "journal": "Applied Biochemistry and Biotechnology",
+    "year": "2026",
+    "pub_date": "2026-01-23",
+    "impact_factor": "",
+    "quartile": "",
+    "doi": "10.1007/s12010-025-05511-x",
+    "canonical_url": "https://doi.org/10.1007/s12010-025-05511-x",
+    "pmid": "41575697",
+    "joint_paper": false,
+    "department_authors_count": 1,
+    "acu_authors": [
+      {
+        "name": "Nabil A. Shoman",
+        "degree": "Ph.D./Associate Professor",
+        "prefix": "Assoc. Prof.",
+        "role": "Associate Professor of Pharmaceutics",
+        "titled_name": "Assoc. Prof. Nabil A. Shoman",
+        "surname": "Shoman",
+        "initials": "NS",
+        "orcid": "0000-0002-2817-645X",
+        "photo": "brand/faculty_photos/nabil_shoman.png"
+      }
+    ],
+    "all_authors": [
+      "Omnia Aly",
+      "Ammar S Al Khafaji",
+      "Amal F Gharib",
+      "Hend M Ahmed",
+      "Samar Helmy",
+      "Nabil A Shoman",
+      "Mohamed M Hafez"
+    ],
+    "article_category": "Original Research",
+    "keywords": [
+      "Moringa oleifera",
+      "Obesity",
+      "PPARGC1A",
+      "Silver nanoparticles",
+      "UCP1",
+      "Moringa oleifera research and applications",
+      "Nanoparticles: synthesis and applications",
+      "Natural Antidiabetic Agents Studies"
+    ],
+    "verified_abstract": "Obesity remains a global health crisis, with limited therapeutic options for addressing metabolic dysfunction and inflammation. This study evaluates the therapeutic potential of Moringa Oleifera-loaded silver nanoparticles (MO-AgNPs) in modulating obesity-related biochemical and genetic markers. To optimize the synthesis of MO-AgNPs, Response Surface Methodology (RSM) using Design Expert software was employed to identify the optimal conditions for minimizing particle size, polydispersity index, and maximizing zeta potential. Male albino rats with high-carbohydrate, high-fat diet (HCHFD)-induced obesity were treated with AgNPs, Moringa Oleifera extract, or MO-AgNPs. Key assessments included biochemical markers, lipid profiles, adipokines, and the expression of thermogenic and metabolic genes (UCP1, PPARGC1A), along with histopathological evaluation of liver and pancreatic tissues. Transmission electron microscopy revealed spherical particles with an average size of approximately 40 nm, consistent with dynamic light scattering data. Treatment with MO-AgNPs significantly enhanced insulin sensitivity, improved lipid profiles, and regulated adipokine levels, while upregulating UCP1 and PPARGC1A expression more effectively than other treatments. Histological analysis demonstrated substantial restoration of liver and pancreatic tissue architecture, highlighting the protective effects of MO-AgNPs. Overall, MO-AgNPs represent an innovative therapeutic strategy, combining the bioactive properties of Moringa Oleifera with the enhanced functionality of silver nanoparticles, showing strong potential for addressing obesity and its associated metabolic complications.",
+    "abstract_source": "pubmed",
+    "abstract_verified": true,
+    "cited_by_count": 1,
+    "is_open_access": true,
+    "open_access_url": "https://link.springer.com/content/pdf/10.1007/s12010-025-05511-x.pdf",
+    "publisher": "Springer Science and Business Media LLC",
+    "sources_used": [
+      "openalex",
+      "crossref",
+      "pubmed"
+    ],
+    "fetched_at": "2026-12-28T21:27:29.881444+00:00"
   }
 }

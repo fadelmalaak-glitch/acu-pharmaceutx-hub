@@ -217,7 +217,8 @@ def match_active_authors(
             cname = member["canonical_name"]
             if cname in seen_canonical:
                 continue
-            if a_orcid and member["orcid"] and a_orcid == member["orcid"]:
+            orcid_affil_ok = (not a_affil) or _is_acu_affiliation(a_affil)
+            if a_orcid and member["orcid"] and a_orcid == member["orcid"] and orcid_affil_ok:
                 matched.append(member)
                 seen_canonical.add(cname)
                 break
@@ -276,13 +277,34 @@ def _parse_openalex_work(w: dict[str, Any], from_acu_query: bool) -> dict[str, A
     }
 
 
+def _get_with_retry(
+    sess: requests.Session,
+    url: str,
+    params: dict[str, Any],
+    timeout: int = REQUEST_TIMEOUT,
+    attempts: int = 2,
+) -> requests.Response:
+    """HTTP GET with a short backoff retry for transient DNS/network blips."""
+    last_exc: Exception | None = None
+    for attempt in range(1, attempts + 1):
+        try:
+            return sess.get(url, params=params, timeout=timeout)
+        except requests.RequestException as exc:
+            last_exc = exc
+            if attempt < attempts:
+                time.sleep(1.5)
+    assert last_exc is not None
+    raise last_exc
+
+
 def scan_openalex_orcids(sess: requests.Session, roster: list[dict[str, Any]], since: str) -> list[dict[str, Any]]:
     candidates: list[dict[str, Any]] = []
     orcid_members = [m for m in roster if m["orcid"]]
     logger.info("Conan OpenAlex ORCID scan: checking %d active members since %s...", len(orcid_members), since)
     for m in orcid_members:
         try:
-            resp = sess.get(
+            resp = _get_with_retry(
+                sess,
                 "https://api.openalex.org/works",
                 params={
                     "filter": f"author.orcid:https://orcid.org/{m['orcid']},from_publication_date:{since}",
@@ -290,6 +312,7 @@ def scan_openalex_orcids(sess: requests.Session, roster: list[dict[str, Any]], s
                     "mailto": MAILTO,
                 },
                 timeout=REQUEST_TIMEOUT,
+                attempts=2,
             )
             if resp.status_code == 200:
                 for w in resp.json().get("results", []):
@@ -308,7 +331,8 @@ def scan_openalex_institution(sess: requests.Session, since: str) -> list[dict[s
     candidates: list[dict[str, Any]] = []
     logger.info("Conan OpenAlex ACU affiliation scan since %s...", since)
     try:
-        resp = sess.get(
+        resp = _get_with_retry(
+            sess,
             "https://api.openalex.org/works",
             params={
                 "filter": f"raw_affiliation_strings.search:Ahram Canadian University,from_publication_date:{since}",
@@ -316,6 +340,7 @@ def scan_openalex_institution(sess: requests.Session, since: str) -> list[dict[s
                 "mailto": MAILTO,
             },
             timeout=REQUEST_TIMEOUT,
+            attempts=2,
         )
         if resp.status_code == 200:
             for w in resp.json().get("results", []):
