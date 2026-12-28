@@ -55,6 +55,7 @@ from config import (
     load_queue,
     load_weekly_queue,
     parse_planned_date,
+    parse_pub_date_num,
     save_weekly_queue,
 )
 from draft_posts import lint_caption
@@ -675,61 +676,14 @@ def main() -> None:
         except Exception:
             enriched_map = {}
 
-    _MONTH_MAP = {
-        "jan": 1, "feb": 2, "mar": 3, "apr": 4, "may": 5, "jun": 6,
-        "jul": 7, "aug": 8, "sep": 9, "oct": 10, "nov": 11, "dec": 12,
-    }
-
-    def _parse_pub_date_num(raw_date: str, year_val: int) -> tuple[int, int]:
-        """Return (YYYYMMDD, specificity) where specificity is 3=day, 2=month, 1=year, 0=none."""
-        s = (raw_date or "").strip()
-        if s:
-            # 1. ISO YYYY-MM-DD
-            m = re.match(r"^(\d{4})-(\d{1,2})-(\d{1,2})", s)
-            if m:
-                y, mo, d = int(m.group(1)), int(m.group(2)), int(m.group(3))
-                if 1 <= mo <= 12 and 1 <= d <= 31:
-                    return (y * 10000 + mo * 100 + d, 3)
-            # 2. ISO YYYY-MM
-            m = re.match(r"^(\d{4})-(\d{1,2})$", s)
-            if m:
-                y, mo = int(m.group(1)), int(m.group(2))
-                if 1 <= mo <= 12:
-                    return (y * 10000 + mo * 100 + 1, 2)
-            # 3. D/M/YYYY (explicit day-first; handles e.g. 1/10/2026 = 1 Oct 2026, 13/10/2026)
-            m = re.match(r"^(\d{1,2})/(\d{1,2})/(\d{4})$", s)
-            if m:
-                d, mo, y = int(m.group(1)), int(m.group(2)), int(m.group(3))
-                if 1 <= mo <= 12 and 1 <= d <= 31:
-                    return (y * 10000 + mo * 100 + d, 3)
-            # 4. DD-Mon (e.g. "26-Jan", "25-Oct", where left number is 2-digit year like 2026 or 2025 if matching year_val%100)
-            m = re.match(r"^(\d{1,2})-([A-Za-z]{3,9})$", s)
-            if m and year_val > 0:
-                num, mon_txt = int(m.group(1)), m.group(2).lower()[:3]
-                mo = _MONTH_MAP.get(mon_txt, 0)
-                if mo:
-                    if num == (year_val % 100):
-                        return (year_val * 10000 + mo * 100 + 1, 2)
-                    if 1 <= num <= 31:
-                        return (year_val * 10000 + mo * 100 + num, 3)
-            # 5. Embedded D/M/YYYY (e.g. "Accepted 25/11/2026")
-            m = re.search(r"(\d{1,2})/(\d{1,2})/(\d{4})", s)
-            if m:
-                d, mo, y = int(m.group(1)), int(m.group(2)), int(m.group(3))
-                if 1 <= mo <= 12 and 1 <= d <= 31:
-                    return (y * 10000 + mo * 100 + d, 3)
-        if year_val > 0:
-            return (year_val * 10000 + 101, 1)
-        return (0, 0)
-
     def _p2_sort_key(item: tuple[int, pd.Series]) -> tuple[int, int, int, int]:
         row_idx, r = item
         pid = str(r["Post_ID"]).strip().upper()
         year_raw = str(r.get("Year", "")).strip()
         year_val = int(year_raw[:4]) if year_raw[:4].isdigit() else 0
-        csv_date_num, csv_spec = _parse_pub_date_num(str(r.get("Pub_Date", "")), year_val)
+        csv_date_num, csv_spec = parse_pub_date_num(str(r.get("Pub_Date", "")), year_val)
         enr = enriched_map.get(pid) or {}
-        enr_date_num, enr_spec = _parse_pub_date_num(str(enr.get("publication_date", "") or enr.get("pub_date", "")), year_val)
+        enr_date_num, enr_spec = parse_pub_date_num(str(enr.get("publication_date", "") or enr.get("pub_date", "")), year_val)
         if enr_spec > csv_spec or (enr_spec == csv_spec and enr_date_num > csv_date_num):
             pub_date_num = enr_date_num
         else:

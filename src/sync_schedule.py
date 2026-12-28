@@ -30,6 +30,7 @@ from config import (
     load_weekly_queue,
     parse_researchers_and_degrees,
     save_queue,
+    sort_papers_newest_first,
 )
 
 logger = get_logger("sync_schedule")
@@ -187,8 +188,9 @@ def sync_csv_with_faculty_and_updates() -> int:
         if changed:
             updated_rows += 1
 
+    df = sort_papers_newest_first(df)
     save_queue(df, QUEUE_CSV_PATH)
-    logger.info("Synced %s (%d rows updated, %d total rows, Facebook-only schema).", QUEUE_CSV_PATH.name, updated_rows, len(df))
+    logger.info("Synced & sorted %s newest-to-oldest (%d rows updated, %d total rows, Facebook-only schema).", QUEUE_CSV_PATH.name, updated_rows, len(df))
     return updated_rows
 
 
