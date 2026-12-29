@@ -43,5 +43,20 @@
     "jitter_minutes": 9.59,
     "dry_run": false,
     "status": "PUBLISHED"
+  },
+  {
+    "timestamp_utc": "2026-12-29T01:16:14.902397+00:00",
+    "cairo_time": "2026-12-29T03:16:14.902419+02:00",
+    "post_id": "W02-THU",
+    "pathway_code": "P04",
+    "topic": "Formulation Challenge: BCS Class II Dissolution Rate",
+    "platform": "facebook",
+    "page_url": "https://www.facebook.com/acu.pharmaceutx.hub.2026/",
+    "backend": "composio_mcp",
+    "remote_post_id": "1558936497292928_122112828573572808",
+    "permalink_url": "https://www.facebook.com/122104042245572808/posts/122112828573572808",
+    "jitter_minutes": 35.88,
+    "dry_run": false,
+    "status": "PUBLISHED"
   }
 ]
