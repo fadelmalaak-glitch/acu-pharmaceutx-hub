@@ -58,5 +58,20 @@
     "jitter_minutes": 35.88,
     "dry_run": false,
     "status": "PUBLISHED"
+  },
+  {
+    "timestamp_utc": "2026-12-31T22:10:07.344794+00:00",
+    "cairo_time": "2027-01-01T00:10:07.344812+02:00",
+    "post_id": "W03-MON",
+    "pathway_code": "P05",
+    "topic": "How to Read Any Scientific Paper in 10 Minutes Flat",
+    "platform": "facebook",
+    "page_url": "https://www.facebook.com/acu.pharmaceutx.hub.2026/",
+    "backend": "composio_mcp",
+    "remote_post_id": "1558936497292928_122113659027572808",
+    "permalink_url": "https://www.facebook.com/122104042245572808/posts/122113659027572808",
+    "jitter_minutes": 12.92,
+    "dry_run": false,
+    "status": "PUBLISHED"
   }
 ]
